@@ -2,9 +2,10 @@
   "kind": "commits",
   "repository": "jthingelstad/thingelstad.xyz",
   "url": "https://github.com/jthingelstad/thingelstad.xyz",
-  "observedAt": "2026-11-24T13:10:07.694Z",
+  "observedAt": "2026-11-28T18:54:56.335Z",
   "branch": "main",
   "commits": [
+    {"sha":"b98428a2c62c","date":"2026-11-28T15:20:49.000Z","subject":"Collect: merge its pull request by rebase","by":"agent","agents":["claude"]},
     {"sha":"a7839591f887","date":"2026-11-24T13:09:15.000Z","subject":"The All Things test follows the observations, so the daily collection merges again (#181)","pr":181,"by":"agent","agents":["claude"]},
     {"sha":"ebb0afd48bc2","date":"2026-11-23T00:46:18.000Z","subject":"Planet Kubb Score gadget: read Planet Kubb Notation 2, from the tagged release (#180)","pr":180,"by":"agent","agents":["claude"]},
     {"sha":"f8633705a237","date":"2026-11-21T06:35:19.000Z","subject":"Throwing Wood for iPhone: 0.3 and 0.4 with testers, scenes, and 0.5 on main (#179)","pr":179,"by":"agent","agents":["claude"]},

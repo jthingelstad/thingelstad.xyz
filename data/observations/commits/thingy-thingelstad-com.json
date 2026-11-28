@@ -2,9 +2,10 @@
   "kind": "commits",
   "repository": "jthingelstad/thingy.thingelstad.com",
   "url": "https://github.com/jthingelstad/thingy.thingelstad.com",
-  "observedAt": "2026-11-24T13:10:07.694Z",
+  "observedAt": "2026-11-28T18:54:56.335Z",
   "branch": "main",
   "commits": [
+    {"sha":"8b7d7687695f","date":"2026-11-28T15:28:46.000Z","subject":"Sign-in shows \"We couldn’t confirm you’re not a bot\" when Turnstile refuses","by":"agent","agents":["claude"]},
     {"sha":"f4686bc48a95","date":"2026-11-10T21:15:14.000Z","subject":"End the sites strip with All Things","pr":64,"by":"me"},
     {"sha":"92e7259682b4","date":"2026-11-10T21:03:07.000Z","subject":"End the sites strip with All Things","by":"agent","agents":["claude"]},
     {"sha":"da38688c3ae6","date":"2026-11-10T15:15:36.000Z","subject":"Link Thingy's home from the About page","pr":63,"by":"me"},

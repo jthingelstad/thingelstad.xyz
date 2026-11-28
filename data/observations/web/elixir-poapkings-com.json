@@ -1,15 +1,15 @@
 {
   "kind": "web",
   "url": "https://elixir.poapkings.com/",
-  "observedAt": "2026-11-27T19:56:13.765Z",
+  "observedAt": "2026-11-28T18:54:56.335Z",
   "sitemap": {
     "url": "https://elixir.poapkings.com/sitemap.xml",
-    "pages": 972,
-    "newestModified": "2026-11-26T20:44:31.000Z",
+    "pages": 974,
+    "newestModified": "2026-11-28T15:53:52.000Z",
     "months": [
       { "month": "2026-09", "count": 282 },
       { "month": "2026-10", "count": 218 },
-      { "month": "2026-11", "count": 472 }
+      { "month": "2026-11", "count": 474 }
     ],
     "complete": true
   },
@@ -17,7 +17,7 @@
     "url": "https://elixir.poapkings.com/feed.xml",
     "title": "Elixir updates",
     "items": 50,
-    "newestPublished": "2026-11-26T12:00:00.000Z",
+    "newestPublished": "2026-11-28T12:00:00.000Z",
     "months": [{ "month": "2026-11", "count": 50 }]
   }
 }

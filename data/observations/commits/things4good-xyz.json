@@ -2,9 +2,10 @@
   "kind": "commits",
   "repository": "jthingelstad/things4good.xyz",
   "url": "https://github.com/jthingelstad/things4good.xyz",
-  "observedAt": "2026-11-24T13:10:07.694Z",
+  "observedAt": "2026-11-28T18:54:56.335Z",
   "branch": "main",
   "commits": [
+    {"sha":"83694ca4b4fa","date":"2026-11-28T14:28:16.000Z","subject":"Turnstile step 1: remove the widget after an order, log the pass, count stopped buyers (#73)","pr":73,"by":"agent","agents":["claude"]},
     {"sha":"442252761cb0","date":"2026-11-24T03:08:36.000Z","subject":"Reopen online orders through Nov 30","pr":72,"by":"me"},
     {"sha":"1a2477eaaf41","date":"2026-11-24T03:08:30.000Z","subject":"Reopen online orders for another post-event week, through Nov 30","by":"agent","agents":["claude"]},
     {"sha":"fba128f89811","date":"2026-11-14T21:29:03.000Z","subject":"Give the order page its own share card","pr":71,"by":"me"},
