@@ -2,8 +2,10 @@
   "kind": "publications",
   "url": "https://elixir.poapkings.com/",
   "feed": "https://elixir.poapkings.com/feed.xml",
-  "observedAt": "2026-11-26T20:10:01.800Z",
+  "observedAt": "2026-11-28T18:54:56.335Z",
   "items": [
+    {"url":"https://elixir.poapkings.com/updates/2026-11-28-browsing-elixir-leaves-your-ai-s-limit-alone","title":"Browsing Elixir leaves your AI's limit alone","date":"2026-11-28T12:00:00.000Z"},
+    {"url":"https://elixir.poapkings.com/updates/2026-11-27-your-friends-friendly-battles","title":"Your friends' friendly battles","date":"2026-11-27T12:00:00.000Z"},
     {"url":"https://elixir.poapkings.com/updates/2026-11-26-every-deck-shows-just-the-cards","title":"Every deck shows just the cards","date":"2026-11-26T12:00:00.000Z"},
     {"url":"https://elixir.poapkings.com/updates/2026-11-26-mark-all-read","title":"Mark all read","date":"2026-11-26T12:00:00.000Z"},
     {"url":"https://elixir.poapkings.com/updates/2026-11-26-pick-your-emails-daily-weekly-and-season","title":"Pick your emails: daily, weekly and season","date":"2026-11-26T12:00:00.000Z"},

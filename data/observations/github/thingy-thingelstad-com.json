@@ -2,14 +2,14 @@
   "kind": "github",
   "repository": "jthingelstad/thingy.thingelstad.com",
   "url": "https://github.com/jthingelstad/thingy.thingelstad.com",
-  "observedAt": "2026-11-24T13:10:07.694Z",
+  "observedAt": "2026-11-28T18:54:56.335Z",
   "repositoryCreatedAt": "2026-06-03T23:20:15.000Z",
   "archived": false,
   "description": "Thingy — the standalone web home for Jamie Thingelstad's archive agent: a query surface over the Studio corpus, with a web app and a Discord bridge.",
   "stars": 2,
   "forks": 0,
   "languages": [
-    { "name": "TypeScript", "bytes": 531029 },
+    { "name": "TypeScript", "bytes": 532485 },
     { "name": "JavaScript", "bytes": 213343 },
     { "name": "CSS", "bytes": 125263 },
     { "name": "HTML", "bytes": 98238 }
@@ -20,18 +20,18 @@
       "path": null,
       "branch": "main",
       "since": "2026-08-01T00:00:00.000Z",
-      "until": "2026-11-24T13:10:07.694Z",
-      "count": 225,
+      "until": "2026-11-28T18:54:56.335Z",
+      "count": 226,
       "complete": true,
       "months": [
         { "month": "2026-08", "count": 29 },
         { "month": "2026-09", "count": 93 },
         { "month": "2026-10", "count": 76 },
-        { "month": "2026-11", "count": 27 }
+        { "month": "2026-11", "count": 28 }
       ],
       "latestCommit": {
-        "date": "2026-11-10T21:15:14.000Z",
-        "url": "https://github.com/jthingelstad/thingy.thingelstad.com/commit/f4686bc48a95fd3e5d0b7fe988a26a91082bf44d"
+        "date": "2026-11-28T15:28:46.000Z",
+        "url": "https://github.com/jthingelstad/thingy.thingelstad.com/commit/8b7d7687695fc3ef9bee7cb5ed4adb21612313b4"
       }
     }
   ]

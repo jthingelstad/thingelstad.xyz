@@ -2,9 +2,11 @@
   "kind": "commits",
   "repository": "jthingelstad/yvn-release-notes",
   "url": "https://github.com/jthingelstad/yvn-release-notes",
-  "observedAt": "2026-11-27T19:56:13.765Z",
+  "observedAt": "2026-11-28T18:54:56.335Z",
   "branch": "main",
   "commits": [
+    {"sha":"e4d7d2d858aa","date":"2026-11-28T15:26:50.000Z","subject":"Turnstile: the one refusal sentence every site shows","by":"agent","agents":["claude"]},
+    {"sha":"2c19c5d47a79","date":"2026-11-28T14:27:20.000Z","subject":"Turnstile step 1: check hostname and action, retry Cloudflare errors, log the caller","by":"agent","agents":["claude"]},
     {"sha":"bd6c844bab3a","date":"2026-11-27T13:59:58.000Z","subject":"Guide: the symlinks at the old ~/Projects paths are gone","by":"agent","agents":["claude"]},
     {"sha":"3b96d2c32256","date":"2026-11-10T13:10:37.000Z","subject":"Changelog 0.0.12: the voice memo waveform","by":"agent","agents":["claude"]},
     {"sha":"9ef1b632af86","date":"2026-11-10T12:41:04.000Z","subject":"Format recorder.ts with Prettier","by":"agent","agents":["claude"]},

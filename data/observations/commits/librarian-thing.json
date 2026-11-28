@@ -2,9 +2,11 @@
   "kind": "commits",
   "repository": "jthingelstad/librarian-thing",
   "url": "https://github.com/jthingelstad/librarian-thing",
-  "observedAt": "2026-11-25T20:28:34.168Z",
+  "observedAt": "2026-11-28T18:54:56.335Z",
   "branch": "main",
   "commits": [
+    {"sha":"98ab73b155bd","date":"2026-11-28T15:28:35.000Z","subject":"Say \"We couldn’t confirm you’re not a bot\" when Turnstile refuses","by":"agent","agents":["claude"]},
+    {"sha":"d68c9e951108","date":"2026-11-28T14:27:59.000Z","subject":"Turnstile step 1: invisible fixes to the check (#137)","pr":137,"by":"agent","agents":["claude"]},
     {"sha":"a2ea2ff43749","date":"2026-11-25T13:06:47.000Z","subject":"Hold hono and @hono/node-server at releases a week old","pr":136,"by":"me"},
     {"sha":"7648dc731efb","date":"2026-11-25T13:00:59.000Z","subject":"Hold hono and @hono/node-server at releases a week old","by":"agent","agents":["claude"]},
     {"sha":"4c52a3121c47","date":"2026-11-25T12:59:03.000Z","subject":"Bump soupsieve, hono and @hono/node-server past their advisories","pr":135,"by":"me"},
