@@ -2,11 +2,11 @@
   "kind": "github",
   "repository": "jthingelstad/sync.thingelstad.xyz",
   "url": "https://github.com/jthingelstad/sync.thingelstad.xyz",
-  "observedAt": "2026-11-24T13:10:07.694Z",
+  "observedAt": "2026-11-29T19:13:25.471Z",
   "repositoryCreatedAt": "2026-10-26T21:53:11.000Z",
   "archived": false,
   "description": "The sync page: what each of Jamie Thingelstad's systems holds, how far behind each hop runs",
-  "stars": 0,
+  "stars": 1,
   "forks": 0,
   "languages": [
     { "name": "JavaScript", "bytes": 515522 },
@@ -20,16 +20,16 @@
       "path": null,
       "branch": "main",
       "since": "2026-08-01T00:00:00.000Z",
-      "until": "2026-11-24T13:10:07.694Z",
-      "count": 105,
+      "until": "2026-11-29T19:13:25.471Z",
+      "count": 106,
       "complete": true,
       "months": [
         { "month": "2026-10", "count": 92 },
-        { "month": "2026-11", "count": 13 }
+        { "month": "2026-11", "count": 14 }
       ],
       "latestCommit": {
-        "date": "2026-11-12T16:30:57.000Z",
-        "url": "https://github.com/jthingelstad/sync.thingelstad.xyz/commit/652a6d7cb000b7ad2202c091299a7b30ce7d2bde"
+        "date": "2026-11-29T16:39:56.000Z",
+        "url": "https://github.com/jthingelstad/sync.thingelstad.xyz/commit/6a1e8258d7c1ba270ef64c14217bf123225a38f2"
       }
     }
   ]

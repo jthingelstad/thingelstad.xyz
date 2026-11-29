@@ -2,9 +2,12 @@
   "kind": "commits",
   "repository": "jthingelstad/weekly.thingelstad.com",
   "url": "https://github.com/jthingelstad/weekly.thingelstad.com",
-  "observedAt": "2026-11-28T18:54:56.335Z",
+  "observedAt": "2026-11-29T19:13:25.471Z",
   "branch": "main",
   "commits": [
+    {"sha":"b6791befdac0","date":"2026-11-29T03:27:31.000Z","subject":"Point seven issues' covers at their copies on files.thingelstad.com","by":"agent","agents":["claude"]},
+    {"sha":"e1e7dad5e62a","date":"2026-11-29T02:52:01.000Z","subject":"Point the archive's photos at their copies on files.thingelstad.com","by":"agent","agents":["claude"]},
+    {"sha":"63aa703dfea6","date":"2026-11-29T02:52:01.000Z","subject":"Add the archive photo migration script","by":"agent","agents":["claude"]},
     {"sha":"1c68b242b196","date":"2026-11-28T15:28:51.000Z","subject":"Test the forms against the Librarian's new Turnstile sentence","by":"agent","agents":["claude"]},
     {"sha":"6d8e1fd89986","date":"2026-11-26T21:55:33.000Z","subject":"Refresh librarian graph","by":"me"},
     {"sha":"3d889053bf71","date":"2026-11-26T13:24:13.000Z","subject":"Refresh librarian graph","by":"me"},

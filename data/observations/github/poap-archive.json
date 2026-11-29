@@ -2,11 +2,11 @@
   "kind": "github",
   "repository": "jthingelstad/poap-archive",
   "url": "https://github.com/jthingelstad/poap-archive",
-  "observedAt": "2026-11-05T18:43:59.926Z",
+  "observedAt": "2026-11-29T19:13:25.471Z",
   "repositoryCreatedAt": "2026-10-17T11:31:15.000Z",
   "archived": false,
   "description": "Jamie Thingelstad's POAP time capsule: collecting, issuing, writing, and network, captured after the 2026 protocol sunset",
-  "stars": 0,
+  "stars": 1,
   "forks": 0,
   "languages": [
     { "name": "HTML", "bytes": 5126520 },
@@ -19,7 +19,7 @@
       "path": null,
       "branch": "main",
       "since": "2026-08-01T00:00:00.000Z",
-      "until": "2026-11-05T18:43:59.926Z",
+      "until": "2026-11-29T19:13:25.471Z",
       "count": 25,
       "complete": true,
       "months": [

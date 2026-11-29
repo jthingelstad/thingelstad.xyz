@@ -2,9 +2,10 @@
   "kind": "commits",
   "repository": "jthingelstad/librarian-thing",
   "url": "https://github.com/jthingelstad/librarian-thing",
-  "observedAt": "2026-11-28T18:54:56.335Z",
+  "observedAt": "2026-11-29T19:13:25.471Z",
   "branch": "main",
   "commits": [
+    {"sha":"a02889d64a31","date":"2026-11-29T00:14:27.000Z","subject":"Pin that a pending OAuth row carries no index key","by":"agent","agents":["claude"]},
     {"sha":"98ab73b155bd","date":"2026-11-28T15:28:35.000Z","subject":"Say \"We couldn’t confirm you’re not a bot\" when Turnstile refuses","by":"agent","agents":["claude"]},
     {"sha":"d68c9e951108","date":"2026-11-28T14:27:59.000Z","subject":"Turnstile step 1: invisible fixes to the check (#137)","pr":137,"by":"agent","agents":["claude"]},
     {"sha":"a2ea2ff43749","date":"2026-11-25T13:06:47.000Z","subject":"Hold hono and @hono/node-server at releases a week old","pr":136,"by":"me"},
