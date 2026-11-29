@@ -2,9 +2,10 @@
   "kind": "commits",
   "repository": "Planet-Kubb/pk-kubb-score",
   "url": "https://github.com/Planet-Kubb/pk-kubb-score",
-  "observedAt": "2026-11-24T13:10:07.694Z",
+  "observedAt": "2026-11-29T19:13:25.471Z",
   "branch": "master",
   "commits": [
+    {"sha":"905e9baade6d","date":"2026-11-28T23:16:11.000Z","subject":"Read headers and player lists in linear time (edition 2026.11.1)","by":"agent","agents":["claude"]},
     {"sha":"7c8aaed2df03","date":"2026-11-23T00:46:43.000Z","subject":"Status: the gadget reads notation 2, from the v2-2026.11 release (#12)","pr":12,"by":"agent","agents":["claude"]},
     {"sha":"638c302c32cc","date":"2026-11-23T00:31:59.000Z","subject":"Bring the status up to date: stage three is done, the gadget's sync is owed","by":"agent","agents":["claude"]},
     {"sha":"7060c2ceceb5","date":"2026-11-21T22:04:25.000Z","subject":"Record the v2-2026.11 release","pr":8,"by":"me"},

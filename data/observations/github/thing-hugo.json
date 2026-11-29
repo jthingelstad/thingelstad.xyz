@@ -2,11 +2,11 @@
   "kind": "github",
   "repository": "jthingelstad/thing-hugo",
   "url": "https://github.com/jthingelstad/thing-hugo",
-  "observedAt": "2026-11-24T13:10:07.694Z",
+  "observedAt": "2026-11-29T19:13:25.471Z",
   "repositoryCreatedAt": "2026-04-20T03:24:21.000Z",
   "archived": false,
   "description": "",
-  "stars": 0,
+  "stars": 1,
   "forks": 0,
   "languages": [
     { "name": "HTML", "bytes": 123339 },
@@ -19,7 +19,7 @@
       "path": null,
       "branch": "main",
       "since": "2026-08-01T00:00:00.000Z",
-      "until": "2026-11-24T13:10:07.694Z",
+      "until": "2026-11-29T19:13:25.471Z",
       "count": 97,
       "complete": true,
       "months": [

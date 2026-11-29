@@ -2,9 +2,12 @@
   "kind": "commits",
   "repository": "jthingelstad/links.thingelstad.xyz",
   "url": "https://github.com/jthingelstad/links.thingelstad.xyz",
-  "observedAt": "2026-11-28T18:54:56.335Z",
+  "observedAt": "2026-11-29T19:13:25.471Z",
   "branch": "main",
   "commits": [
+    {"sha":"582398df4bba","date":"2026-11-29T15:25:03.000Z","subject":"Look a link up in the Wayback Machine once a year, not once a quarter","by":"agent","agents":["claude"]},
+    {"sha":"367d42802cfb","date":"2026-11-29T15:05:38.000Z","subject":"Never ask the Wayback Machine again about a link it refuses; a night's share of each recheck","by":"agent","agents":["claude"]},
+    {"sha":"e2d919e6176d","date":"2026-11-29T08:04:57.000Z","subject":"Nightly: sync and enrichment, 2026-11-29","by":"agent"},
     {"sha":"4a10e783965c","date":"2026-11-28T08:02:06.000Z","subject":"Nightly: sync and enrichment, 2026-11-28","by":"agent"},
     {"sha":"708f0fac70b5","date":"2026-11-27T08:02:20.000Z","subject":"Nightly: sync and enrichment, 2026-11-27","by":"agent"},
     {"sha":"2487b2e81790","date":"2026-11-26T07:47:06.000Z","subject":"Nightly: sync and enrichment, 2026-11-26","by":"agent"},

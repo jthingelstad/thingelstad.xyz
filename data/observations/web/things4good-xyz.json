@@ -1,11 +1,11 @@
 {
   "kind": "web",
   "url": "https://things4good.xyz/",
-  "observedAt": "2026-11-28T18:54:56.335Z",
+  "observedAt": "2026-11-29T19:13:25.471Z",
   "sitemap": {
     "url": "https://things4good.xyz/sitemap.xml",
     "pages": 17,
-    "newestModified": "2026-11-28T14:28:16.000Z",
+    "newestModified": "2026-11-28T21:59:48.000Z",
     "months": [{ "month": "2026-11", "count": 17 }],
     "complete": true
   },

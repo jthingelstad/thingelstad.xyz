@@ -2,11 +2,11 @@
   "kind": "github",
   "repository": "jthingelstad/poap.thingelstad.xyz",
   "url": "https://github.com/jthingelstad/poap.thingelstad.xyz",
-  "observedAt": "2026-11-25T20:28:34.168Z",
+  "observedAt": "2026-11-29T19:13:25.471Z",
   "repositoryCreatedAt": "2026-10-17T12:32:42.000Z",
   "archived": false,
   "description": "A time capsule and tribute to POAP through Jamie Thingelstad's collecting, issuing, and network",
-  "stars": 0,
+  "stars": 1,
   "forks": 0,
   "languages": [
     { "name": "Astro", "bytes": 59136 },
@@ -21,7 +21,7 @@
       "path": null,
       "branch": "main",
       "since": "2026-08-01T00:00:00.000Z",
-      "until": "2026-11-25T20:28:34.168Z",
+      "until": "2026-11-29T19:13:25.471Z",
       "count": 29,
       "complete": true,
       "months": [
