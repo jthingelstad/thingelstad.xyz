@@ -58,6 +58,17 @@ live: a release, a deploy, a TestFlight upload, a Playdate build. The
 projects-desk `sites-manifest.json` (`~/Projects/projects-desk`) gives each site
 its `deploy_signal`.
 
+**GitHub is the record of the work, not Otto's checkouts.** Much of Jamie's
+building happens on his laptop. Throwing Wood is the main example. It reaches
+Otto only through GitHub (Jamie, 2026-12-01: "the connection point would still
+be getting the current releases from GitHub"). Dagu fetches every repository
+under `~/Projects` before the session starts and fast-forwards the clean main
+checkouts. A checkout parked on a branch, with changes, or run by a LaunchAgent
+stays behind. Read code, docs and images from `origin/HEAD`
+(`git -C <checkout> show origin/HEAD:<path>`, or a worktree from it), never from
+the working tree. A repository with nothing new on Otto may still have a week of
+merged work on GitHub.
+
 Also look at:
 
 - **Claude's notes** in `~/.claude/projects/-Users-otto-Projects/memory/`,
@@ -68,9 +79,12 @@ Also look at:
   (`latest_content`, `search_archive` with voice `jamie`). A post or Weekly
   Thing item about a thing is the best source for a history event. It is the
   only kind of source for a quote.
-- **Repositories under `~/Projects` with work in the window that no record
-  names.** One of these may be a new thing. A new capability on an existing
-  thing is not a new thing (`docs/THINGY.md`).
+- **Repositories with work in the window that no record names**: those under
+  `~/Projects` (by `origin/HEAD`), and Jamie's GitHub repositories pushed in the
+  window (`gh repo list jthingelstad --limit 200 --json name,pushedAt,isPrivate`),
+  since a new one may not be cloned on Otto yet. One of these may be a new
+  thing. A new capability on an existing thing is not a new thing
+  (`docs/THINGY.md`).
 
 Most commits are not news. Keep what a reader of the thing's page would want to
 know: a version that changed what the thing does, a release, a launch, a
