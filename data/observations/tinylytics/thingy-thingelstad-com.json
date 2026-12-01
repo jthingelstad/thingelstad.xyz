@@ -1,12 +1,11 @@
 {
   "kind": "tinylytics",
   "url": "https://thingy.thingelstad.com/",
-  "observedAt": "2026-11-01T17:07:29.419Z",
-  "since": "2025-11-01",
-  "until": "2026-10-31",
-  "hits": 2191,
+  "observedAt": "2026-12-01T00:03:26.140Z",
+  "since": "2025-12-01",
+  "until": "2026-11-30",
+  "hits": 3337,
   "months": [
-    { "month": "2025-11", "count": 0 },
     { "month": "2025-12", "count": 0 },
     { "month": "2026-01", "count": 0 },
     { "month": "2026-02", "count": 0 },
@@ -17,6 +16,7 @@
     { "month": "2026-07", "count": 69 },
     { "month": "2026-08", "count": 39 },
     { "month": "2026-09", "count": 539 },
-    { "month": "2026-10", "count": 874 }
+    { "month": "2026-10", "count": 874 },
+    { "month": "2026-11", "count": 1146 }
   ]
 }

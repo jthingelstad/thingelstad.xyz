@@ -2,9 +2,12 @@
   "kind": "commits",
   "repository": "jthingelstad/elixir-mcp",
   "url": "https://github.com/jthingelstad/elixir-mcp",
-  "observedAt": "2026-11-29T19:13:25.471Z",
+  "observedAt": "2026-12-01T00:03:26.140Z",
   "branch": "main",
   "commits": [
+    {"sha":"922367521f77","date":"2026-11-30T12:52:22.000Z","subject":"Remove the Turnstile dropped-mail alarm; the daily cloud check counts it","by":"agent","agents":["claude"]},
+    {"sha":"52d5f0702f08","date":"2026-11-30T12:52:22.000Z","subject":"Database back to db.t4g.micro, the class the reserved instance covers","by":"agent","agents":["claude"]},
+    {"sha":"f5c4beb8f3de","date":"2026-11-30T02:30:08.000Z","subject":"net_trophies counts only real trophy standings (#1242)","pr":1242,"by":"agent","agents":["claude"]},
     {"sha":"ccb7590d46f7","date":"2026-11-29T17:19:06.000Z","subject":"Declare @types/node at the root, where apps/web reads it","by":"agent","agents":["claude"]},
     {"sha":"c5945e27676c","date":"2026-11-29T16:54:51.000Z","subject":"Let the composer's owner remember who opened it","by":"agent","agents":["claude"]},
     {"sha":"68ee654fc508","date":"2026-11-29T16:54:51.000Z","subject":"Number Table rows without a counter reassigned during render","by":"agent","agents":["claude"]},

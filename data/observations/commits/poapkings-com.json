@@ -2,9 +2,10 @@
   "kind": "commits",
   "repository": "jthingelstad/poapkings.com",
   "url": "https://github.com/jthingelstad/poapkings.com",
-  "observedAt": "2026-11-29T19:13:25.471Z",
+  "observedAt": "2026-12-01T00:03:26.140Z",
   "branch": "main",
   "commits": [
+    {"sha":"a676b6ce3e2f","date":"2026-11-30T00:15:31.000Z","subject":"Refresh Clash Royale data","by":"agent"},
     {"sha":"bce16a53f133","date":"2026-11-29T00:15:35.000Z","subject":"Refresh Clash Royale data","by":"agent"},
     {"sha":"2d1f45daf10e","date":"2026-11-28T00:15:37.000Z","subject":"Refresh Clash Royale data","by":"agent"},
     {"sha":"8978f13f85e0","date":"2026-11-27T16:16:53.000Z","subject":"Point the Discord link at a permanent invite","by":"agent","agents":["claude"]},
