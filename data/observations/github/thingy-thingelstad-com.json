@@ -2,7 +2,7 @@
   "kind": "github",
   "repository": "jthingelstad/thingy.thingelstad.com",
   "url": "https://github.com/jthingelstad/thingy.thingelstad.com",
-  "observedAt": "2026-11-28T18:54:56.335Z",
+  "observedAt": "2026-12-01T00:03:26.140Z",
   "repositoryCreatedAt": "2026-06-03T23:20:15.000Z",
   "archived": false,
   "description": "Thingy — the standalone web home for Jamie Thingelstad's archive agent: a query surface over the Studio corpus, with a web app and a Discord bridge.",
@@ -19,12 +19,11 @@
     {
       "path": null,
       "branch": "main",
-      "since": "2026-08-01T00:00:00.000Z",
-      "until": "2026-11-28T18:54:56.335Z",
-      "count": 226,
+      "since": "2026-09-01T00:00:00.000Z",
+      "until": "2026-12-01T00:03:26.140Z",
+      "count": 197,
       "complete": true,
       "months": [
-        { "month": "2026-08", "count": 29 },
         { "month": "2026-09", "count": 93 },
         { "month": "2026-10", "count": 76 },
         { "month": "2026-11", "count": 28 }

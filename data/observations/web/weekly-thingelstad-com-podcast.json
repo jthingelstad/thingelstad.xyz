@@ -1,7 +1,7 @@
 {
   "kind": "web",
   "url": "https://weekly.thingelstad.com/podcast/",
-  "observedAt": "2026-11-24T13:10:07.694Z",
+  "observedAt": "2026-12-01T00:03:26.140Z",
   "sitemap": null,
   "feed": {
     "url": "https://weekly.thingelstad.com/podcast.xml",
@@ -9,7 +9,6 @@
     "items": 356,
     "newestPublished": "2026-11-14T12:00:00.000Z",
     "months": [
-      { "month": "2025-12", "count": 2 },
       { "month": "2026-01", "count": 2 },
       { "month": "2026-02", "count": 3 },
       { "month": "2026-03", "count": 2 },
