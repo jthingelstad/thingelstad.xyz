@@ -35,9 +35,10 @@ cd ../thingelstad.xyz-record-<YYYY-MM-DD> && npm ci
 
 The **window** starts where the last run stopped. That is the `Recorded through`
 date in the body of the newest merged pull request whose branch starts with
-`record/`:
-`gh pr list --state merged --search "head:record/" --json number,body,mergedAt --limit 1`.
-If there is none, the window starts on the date of the newest commit that
+`record/` and whose body has that line. Held pull requests (`held/`) never count:
+`gh pr list --state merged --search "head:record/" --json number,headRefName,body,mergedAt --limit 20`,
+then take the newest whose `headRefName` starts with `record/` and whose body
+has a `Recorded through <YYYY-MM-DD>` line. If there is none, the window starts on the date of the newest commit that
 changed `content/things/` or `content/history/` by hand (skip `Collect
 observations` commits). The window ends now.
 
@@ -83,8 +84,11 @@ and add the best of it. Do this before you write a word of the record.
 **Where they come from.**
 
 - **Pictures in pull request bodies.** Before and after shots, new screens,
-  charts. Download them with `gh` (`gh api` for an attachment, or the image URL
-  with the token header). Only from public repositories.
+  charts. Only from public repositories. Download them with a plain `curl -L`
+  and **no credentials**: a picture in a pull request can point at any host,
+  and a token sent there would leak. GitHub serves a public repository's
+  attachments without one. A picture that will not download that way is
+  skipped and named in the report.
 - **Images and documents committed to the repository.** Look in `docs/`,
   screenshots, test snapshots, App Store and review pictures, icons, card art,
   Playdate card and launcher images, design write-ups, reports, plans.
