@@ -60,7 +60,7 @@ The ledger is a curated snapshot assembled from public Git commit records, publi
 3. Preserve date precision and credit collaborators. Deduplicate events by their source and meaning, including cross-project events.
 4. Add accepted records to `content/history/<year>.yaml` and run `npm run check` and `npm run test:browser`. The years, the feeds, and the thing pages share the same ledger.
 
-Scheduled ingestion writes observations only; it never adds ledger events (that is `docs/HANDOFF.md` step 8).
+The daily collector writes observations only; it never adds ledger events (that is `docs/HANDOFF.md` step 8). Since 2026-12-01 the record job (`prompts/record-building.md`, Tuesday and Friday at 20:00 Central) follows the steps above. It adds the history events, record changes and artifacts for what was built since its last run, and it holds new things, status and Jamie's words for him.
 
 ## GitHub and delivery
 
