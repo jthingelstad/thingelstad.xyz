@@ -168,9 +168,12 @@ These are Jamie's. Draft them, but never merge them yourself:
 - **any words of Jamie's**: a `pull`, a quote in a story or summary, a "why";
 - an **artifact of unclear origin**.
 
-Put all of them in a second pull request on branch `record/<YYYY-MM-DD>-for-jamie`,
-based on the first. Leave it open, and say in its body what each item is and what
-you recommend. Then add one call to the Otto Daily page:
+Put all of them in a second pull request on branch `held/<YYYY-MM-DD>`. Branch it
+from `origin/main` after the first pull request has merged (Step 5), so it holds
+only Jamie's items. Use the `held/` prefix, never `record/`, so the next run's
+window never starts from it. Run the same checks. Leave it open, and say in its
+body what each item is and what you recommend. Then add one call to the Otto
+Daily page:
 
 ```sh
 cd ~/Projects/otto-ops && uv run --locked --no-dev python scripts/otto_daily.py call add \
