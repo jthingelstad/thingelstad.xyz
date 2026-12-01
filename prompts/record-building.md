@@ -149,7 +149,9 @@ holds up. Over a year that fills in the older pages.
 For each thing with building in the window:
 
 - **History events** in `content/history/<year>.yaml`, one per meaningful step
-  (`kind` launch, release, milestone, migration, retirement). Each has a source
+  (`kind` is one of `launch`, `milestone`, `retirement`, `archive` or
+  `development`, the list in `collection/schema.ts`; a release or a move is a
+  `milestone`). Each has a source
   link, a date at its source's precision, and every thing it involves. **Never
   date an event later than yesterday.** The browser test refuses a sitemap
   `lastmod` in the future (see #179).
