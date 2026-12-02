@@ -41,6 +41,11 @@ artifacts:
     caption: 'The files of the conformance suite for edition 2026.11.1 and what each checks: 27 lenient and 18 canonical cases to parse, 122 invalid ones to refuse, 24 to rewrite in the canonical form, 31 for a reader, and 150 from the archive of games.'
     date: '2026-11-28'
     source: https://github.com/Planet-Kubb/pk-kubb-score/blob/v2-2026.11.1/conformance/manifest.json
+  - file: kubb-notation-diagram.png
+    title: A turn, labeled
+    caption: 'The diagram from the Planet Kubb Wiki’s Notation page, as the notation’s repository keeps it: one line, “6. ja:3ir b:i a b:3f b:fb ja:- ja:b k:= k:K # Great win!”, with braces naming its parts, the turn number, the kubb tossing phase, the advantage indicator, the baton tossing phase and the note.'
+    date: '2012'
+    source: https://github.com/Planet-Kubb/pk-kubb-score/blob/main/docs/Kubb_notation_diagram.png
 ---
 
 Planet Kubb Score is Jamie’s system for writing down a game of Kubb “like a baseball box score.” He created it with Garrick van Buren, who said on [Open Loop #3](https://www.thingelstad.com/projects/open-loop/3-kubb-fever/) in July 2012 that they had been working on it “almost from the very beginning” and who drew up the first scoresheet. Jamie calls it “the very first scoring & notation system for Kubb” ([Fun Facts](https://www.thingelstad.com/about/fun-facts/)). By July 2012 the Planet Kubb Wiki had a [Notation page](https://web.archive.org/web/20120715062240/http://wiki.planetkubb.com/wiki/Notation) whose goals were a notation that scales from player-by-player detail to simple games, can be sent over Twitter “turn by turn, tweet by tweet,” and is language neutral. In the interview he remembered that [“we brainstormed a lot around things like the Planet Kubb notation system and score sheets”](https://thingelstad.xyz/interviews/session-2/#q17).
