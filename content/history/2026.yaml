@@ -1,3 +1,201 @@
+- id: kubb-engine-1-9-0
+  date: 2026-11-30
+  kind: milestone
+  title: Kubb Engine 1.9.0
+  summary: 'On Beach, a baton or a kubb that lands moves the loose sand, and the craters and rims stay for the throws that come after. The golden matches number 34, with a hash after each of 1,353 actions. The web game moves to it the same day as version 1.18.0.'
+  source: https://github.com/jthingelstad/kubb-engine/pull/115
+  things:
+    - kubb-engine
+    - kubb-throwing-wood-web
+- id: kubb-throwing-wood-iphone-1-4-0
+  date: 2026-11-30
+  kind: milestone
+  title: 'Kubb: Throwing Wood 1.4.0 for iPhone'
+  summary: 'Build 359, on engine 1.8.1, is in the App Store: nine pitches, with boards to bank a baton off on Court and rocks and low gravity on Mars, grass that keeps the marks throws leave, and a finished match’s score sheet shared with Kubb: Pitchside.'
+  source: https://throwingwood.com/changelog/
+  things:
+    - kubb-throwing-wood-iphone
+- id: kubb-throwing-wood-web-nine-scenes
+  date: 2026-11-29
+  kind: development
+  title: 'Kubb: Throwing Wood on the web has nine scenes'
+  summary: 'Version 1.12.0 moves to engine 1.8.1. Court, Snow and Mars join the scene picker, the pitch shows the ground the pieces meet, from roots at the campsite to footprints on the beach, and on Mars a rover on the sideline follows the throw. Version 1.13.0, the same day, kicks up red dust where a piece lands there.'
+  source: https://github.com/jthingelstad/kubb.thingelstad.xyz/pull/169
+  things:
+    - kubb-throwing-wood-web
+- id: kubb-engine-1-8-0
+  date: 2026-11-29
+  kind: milestone
+  title: 'Kubb Engine 1.8.0: the pitch is a place'
+  summary: 'Each pitch gets ground of its own. Court is hard acrylic with boards round it, Mars has low gravity over dust, crust and rocks, and Snow replaces Minnesota for new matches. Grass gives under a landing and keeps the mark for later throws. Version 1.8.1 follows within the hour, and the golden matches number 33, with 1,334 actions.'
+  source: https://github.com/jthingelstad/kubb-engine/pull/103
+  things:
+    - kubb-engine
+- id: kubb-engine-1-7-0
+  date: 2026-11-28
+  kind: milestone
+  title: 'Kubb Engine 1.7.0: a weighed tournament set'
+  summary: 'The pieces take the weight and the bevelled edges of a tournament set, so a square hit into kubbs standing close passes the blow down the line. A throw can be worked out a few milliseconds a frame, hash for hash the same, and the computer’s batons almost never helicopter. The web game moves to it the next day as version 1.10.0.'
+  source: https://github.com/jthingelstad/kubb-engine/pull/85
+  things:
+    - kubb-engine
+    - kubb-throwing-wood-web
+- id: kubb-engine-1-5-0
+  date: 2026-11-28
+  kind: milestone
+  title: 'Kubb Engine 1.5.0: a shared match checked move by move'
+  summary: 'Every copy of the engine in an online match now checks what it is sent: that the sender may make the move, that a person’s throw is one the meter could make, and that the computer’s throw is the computer’s own. The throw to go can be thrown blind, each side committing its baton before either is shown. Version 1.4.2, earlier the same day, turns away a move whose numbers make no sense. The web game moves to 1.5.0 that afternoon as version 1.8.0.'
+  source: https://github.com/jthingelstad/kubb-engine/pull/73
+  things:
+    - kubb-engine
+    - kubb-throwing-wood-web
+- id: kubb-throwing-wood-iphone-1-1-0
+  date: 2026-11-28
+  kind: milestone
+  title: 'Kubb: Throwing Wood 1.1.0 for iPhone'
+  summary: 'Build 294, on engine 1.4.1, takes the place of 1.0.0 in the App Store. A thrower picks Easy, Standard or Hard, which sets how wide the bars on the meter are, a match can start with the throw to go, and the computer’s turn is watched from the player’s own baseline, sped up or skipped.'
+  source: https://github.com/jthingelstad/throwingwood-ios/pull/74
+  things:
+    - kubb-throwing-wood-iphone
+- id: kubb-throwing-wood-catalog-application
+  date: 2026-11-27
+  kind: milestone
+  title: 'Kubb: Throwing Wood is sent to Panic for the Playdate Catalog'
+  summary: 'Jamie sends the Playdate game to Panic for its Catalog as version 1.1.1, build 19, on engine 1.4.1. The same build becomes the download on the game’s Playdate page that day.'
+  source: https://www.thingelstad.com/2026/11/27/i-submitted-kubb-throwing-wood.html
+  things:
+    - kubb-throwing-wood
+- id: kubb-throwing-wood-whats-new
+  date: 2026-11-27
+  kind: development
+  title: 'Kubb: Throwing Wood gets a What’s new page'
+  summary: 'Version 1.6.0 of the site adds one page that lists every version of the web game, the iPhone and iPad app, the Playdate game and the Kubb Engine, newest first.'
+  source: https://throwingwood.com/changelog/
+  things:
+    - kubb-throwing-wood-web
+- id: kubb-throwing-wood-playdate-1-1-0
+  date: 2026-11-26
+  kind: milestone
+  title: 'Kubb: Throwing Wood 1.1.0 for Playdate'
+  summary: 'Build 18, on engine 1.4.0, is the first build offered for download since 0.9.7. Each person throws on EASY, STANDARD or HARD, the throw to go decides who throws first, the view stays at the player’s own end while the Playdate throws, and lying kubbs are raised in any order.'
+  source: https://github.com/jthingelstad/playdate-kubb/pull/169
+  things:
+    - kubb-throwing-wood
+- id: kubb-engine-1-4-0
+  date: 2026-11-26
+  kind: milestone
+  title: 'Kubb Engine 1.4.0: an honest meter and the throw to go'
+  summary: 'Three versions in a day. In 1.3.0 a person’s throw has no nerves, so the same swing gives the same throw, and each thrower picks Easy, Standard or Hard for the width of the meter’s bars. In 1.4.0 a match can open with the throw to go, one baton each at the king, kubbs are raised in any order, the computer’s turn plays at two or four times its speed, and each player watches from their own end. The web game moves to it the same day as version 1.5.0.'
+  source: https://github.com/jthingelstad/kubb-engine/pull/61
+  things:
+    - kubb-engine
+    - kubb-throwing-wood-web
+- id: elixir-emails-daily-weekly-season
+  date: 2026-11-26
+  kind: development
+  title: 'Elixir’s emails come three ways'
+  summary: 'Friends by email becomes a Daily brief on yesterday, a Weekly recap after the Monday reset and a Season recap when a new season starts, each turned on or off by itself in Settings.'
+  source: https://elixir.poapkings.com/updates/2026-11-26-pick-your-emails-daily-weekly-and-season
+  things:
+    - elixir
+- id: kubb-throwing-wood-introduced
+  date: 2026-11-25
+  kind: milestone
+  title: 'Jamie introduces Kubb: Throwing Wood'
+  summary: 'A post on his blog introduces the game on iPhone, on the web and on the Playdate, with the Kubb Engine under all three, a highlight reel of a match and a video of the Playdate game.'
+  source: https://www.thingelstad.com/2026/11/25/introducing-kubb-throwing-wood.html
+  things:
+    - kubb-throwing-wood-iphone
+    - kubb-throwing-wood-web
+    - kubb-throwing-wood
+    - kubb-engine
+- id: nnxyz-virtual-visit
+  date: 2026-11-25
+  kind: development
+  title: The nnxyz Rooms get a virtual visit
+  summary: 'The gallery’s 30 rooms and 672 artworks become a museum to walk through, at /visit/, entered from the gallery’s navigation, a room or a single artwork. Drawing controls sit on wall plaques, several works can replay at once, and the room directory works without WebGL.'
+  source: https://github.com/jthingelstad/nnxyz/pull/46
+  things:
+    - nnxyz
+- id: kubb-throwing-wood-iphone-app-store
+  date: 2026-11-24
+  kind: launch
+  title: 'Kubb: Throwing Wood is in the App Store'
+  summary: 'Apple approves version 1.0.0, build 260, and it goes live for iPhone and iPad: seven places to play, the king’s crown for its icon with an icon for each place to pick in Settings, and the computer to play from Kid to Pro. The game’s site shows the App Store badge the same day.'
+  source: https://github.com/jthingelstad/throwingwood-ios/pull/58
+  things:
+    - kubb-throwing-wood-iphone
+- id: kubb-engine-record-mode
+  date: 2026-11-24
+  kind: milestone
+  title: 'Kubb Engine 1.1.0: record mode'
+  summary: 'The engine can keep score of a real game on grass. A scorer says what was seen, throw by throw, and the engine keeps the game’s state under the U.S. Championship rules, warns when something breaks them, and writes the game as Planet Kubb Notation 2. It is built for Kubb: Pitchside, an iPhone app for scorers.'
+  source: https://github.com/jthingelstad/kubb-engine/pull/58
+  things:
+    - kubb-engine
+    - planet-kubb-score
+- id: elixir-clan-rules
+  date: 2026-11-24
+  kind: development
+  title: 'Elixir: a clan’s policy becomes its Rules'
+  summary: 'Leaders answer six short questions and see the card players will see in the clan list as they go. Everyone else gets a Rules tab that shows how the clan plays, with their own numbers beside each weekly goal, and how serious a clan is reads Chill, Steady or Hardcore.'
+  source: https://elixir.poapkings.com/updates/2026-11-24-your-clan-s-rules
+  things:
+    - elixir
+    - elixir-clan
+- id: elixir-one-mcp-address
+  date: 2026-11-23
+  kind: milestone
+  title: 'Elixir has one MCP address, and every connection is a person’s own'
+  summary: 'For people who connect an AI assistant, /mcp becomes the one address, and it answers as the person who connects, about their players and the people they follow. Clan agents are gone, and with them their own addresses and the on_behalf_of argument.'
+  source: https://elixir.poapkings.com/updates/2026-11-23-one-mcp-address-and-it-is-yours
+  things:
+    - elixir
+- id: kubb-throwing-wood-web-1-0-0
+  date: 2026-11-22
+  kind: milestone
+  title: 'Kubb: Throwing Wood 1.0.0 on the web'
+  summary: 'The web game takes the number 1.0.0 on engine 1.0.0, after ten versions that day: new play screens and a new look for its buttons, cards and menus, seven scenes, Kid matches against the computer, neighboring pitches in the Tournament that play matches of their own, the drive, and computer players added to a team on a shared pitch.'
+  source: https://github.com/jthingelstad/kubb.thingelstad.xyz/pull/124
+  things:
+    - kubb-throwing-wood-web
+- id: kubb-engine-1-0-0
+  date: 2026-11-22
+  kind: milestone
+  title: Kubb Engine 1.0.0
+  summary: 'The engine’s first major version, and the web, iPhone and Playdate games move to its tag as their own 1.0.0. A standing kubb now leans a little in the turf, up to 2 degrees on grass, so a hard touch leaves it standing less often. Seventeen versions came before it in two days, among them one meter for every thrower, seven scenes that pick the ground, Kid mode, the drive and computer players on a team. The golden matches number 21, with 880 actions.'
+  source: https://github.com/jthingelstad/kubb-engine/pull/54
+  things:
+    - kubb-engine
+    - kubb-throwing-wood-web
+    - kubb-throwing-wood-iphone
+    - kubb-throwing-wood
+- id: kubb-throwing-wood-playdate-1-0-0
+  date: 2026-11-22
+  kind: milestone
+  title: 'Kubb: Throwing Wood 1.0.0 for Playdate'
+  summary: 'Build 17 is tagged on the engine’s core 1.0.0, with the drive, a low hard baton into a close group of kubbs, Kid matches with three base kubbs and a closer line to throw from, and made-up names for players.'
+  source: https://github.com/jthingelstad/playdate-kubb/pull/165
+  things:
+    - kubb-throwing-wood
+- id: kubb-throwing-wood-pitch-server
+  date: 2026-11-21
+  kind: milestone
+  title: 'Kubb: Throwing Wood’s online play moves to the pitch server'
+  summary: 'Live play on the web moves from the WebSocket rooms to a pitch server on Cloudflare, a Worker with Durable Objects for the pitches and the lobby, beside an HTTPS API. A dropped connection comes back in about a second. The old rooms server is retired the same day, the privacy page names Cloudflare, and the iPhone game follows in build 162 the next day.'
+  source: https://github.com/jthingelstad/kubb.thingelstad.xyz/pull/102
+  things:
+    - kubb-throwing-wood-web
+    - kubb-throwing-wood-iphone
+- id: planet-kubb-notation-2
+  date: 2026-11-21
+  kind: milestone
+  title: Planet Kubb Notation 2
+  summary: 'The notation gets a second version, tagged v2-2026.11: a grammar, a canonical form that programs write, positions on the pitch on lines of their own, and a conformance suite that says what a parser must accept and refuse. The Kubb Engine writes its score sheets in it from version 0.13.1, the same day.'
+  source: https://github.com/Planet-Kubb/pk-kubb-score/pull/7
+  things:
+    - planet-kubb-score
+    - kubb-engine
 - id: kubb-throwing-wood-iphone-scenes
   date: 2026-11-20
   kind: development
