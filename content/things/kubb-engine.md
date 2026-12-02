@@ -155,6 +155,12 @@ artifacts:
     caption: The 34 golden matches of version 1.9.0, each with its name, its start, its turns, its winner and a hash after every action, 1,353 hashes in all.
     date: '2026-11-30'
     source: https://github.com/jthingelstad/kubb-engine/blob/v1.9.0/tests/golden/hashes.json
+  - file: changelog-1.9.0.md
+    bundle: version-1
+    title: 'The changelog, to 1.9.0'
+    caption: Every release of the engine, newest first, from 1.9.0 on November 30, 2026, back to 0.2.0 on November 17, each with what changed and why. Five of them quote Jamie’s own words on the change.
+    date: '2026-11-30'
+    source: https://github.com/jthingelstad/kubb-engine/blob/v1.9.0/CHANGELOG.md
 ---
 
 The Kubb Engine is Kubb: Throwing Wood with the screen taken away. It is pure Lua: the rules of a match, the physics of batons, kubbs and the king, the throw, the computer thrower, and the writer that saves every match in [Planet Kubb Notation](/things/planet-kubb-score/). It draws nothing, reads no buttons and touches no network or file. A game brings those, and asks the engine everything else through one call.
@@ -200,5 +206,7 @@ Three versions came on November 26. In 1.3.0 a person’s throw has no nerves, s
 On November 28 the engine began to check what it is sent. Version 1.4.2 turns away a move whose numbers make no sense. From 1.5.0 every copy of the engine in an online match checks that the sender may make the move, that a person’s throw is one the meter could make, and that the computer’s throw is the computer’s own ([the pull request](https://github.com/jthingelstad/kubb-engine/pull/73)). The throw to go can be thrown blind, each side committing its baton before either is shown. [Security and trust](#artifact-security-1.7.0.md) sets out what the engine checks and what it cannot. Version 1.7.0, late that day, gave the pieces the weight and the bevelled edges of a tournament set, so a square hit into kubbs standing close passes the blow down the line ([the pull request](https://github.com/jthingelstad/kubb-engine/pull/85)).
 
 Version 1.8.0, on November 29, gave each pitch ground of its own ([the pull request](https://github.com/jthingelstad/kubb-engine/pull/103)). Court is hard acrylic with boards round it, Mars has low gravity over dust, crust and rocks, and Snow replaces Minnesota for new matches. Grass gives under a landing and keeps the mark for later throws. Version 1.9.0, on November 30, did as much for Beach, where a baton or a kubb that lands moves the loose sand, and the craters and rims stay for the throws that come after ([the pull request](https://github.com/jthingelstad/kubb-engine/pull/115)). [Its golden matches](#artifact-golden-hashes-1.9.0.json) number 34, with a hash after each of 1,353 actions.
+
+Jamie, introducing the game on November 25: “I am serious about Kubb, and Throwing Wood is also serious about Kubb.” ([his post](https://www.thingelstad.com/2026/11/25/introducing-kubb-throwing-wood.html)). [The changelog](#artifact-changelog-1.9.0.md) keeps every release, 45 of them from 0.2.0 on November 17 to 1.9.0 on November 30.
 
 The engine has a page of its own on the game’s site. [The Kubb Engine](https://throwingwood.com/engine/) sets out for a reader how its throws are checked, against score sheets, video of real play and a second physics simulator.
