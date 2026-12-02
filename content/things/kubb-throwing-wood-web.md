@@ -1,7 +1,7 @@
 ---
 title: 'Kubb: Throwing Wood on the web'
 site_name: 'Kubb: Throwing Wood'
-summary: 'The Playdate game Kubb: Throwing Wood in a web browser: a match on a link with friends, a match against the computer, or the practice pitch, thrown with a dial or a linear meter in place of the crank. Anyone can watch an open game and move the camera round the pitch. It runs the Kubb Engine, and a phone running the iPhone game can join its pitches.'
+summary: 'The Playdate game Kubb: Throwing Wood in a web browser: a match on a link with friends, a match against the computer, or the practice pitch, thrown with a dial or a linear meter in place of the crank. Anyone can watch an open game and move the camera round the pitch. It runs the Kubb Engine, and a phone running the iPhone game can join its pitches. It reached version 1.0.0 on November 22, 2026, and has nine scenes to play in.'
 tagline: 'The Playdate Kubb game in a web browser, with friends on one pitch at a link.'
 collection: Games
 status: active
@@ -20,6 +20,12 @@ sources:
   - kind: website
     url: https://throwingwood.com/privacy/
     role: reference
+  - kind: website
+    url: https://throwingwood.com/changelog/
+    role: reference
+  - kind: website
+    url: https://www.thingelstad.com/2026/11/25/introducing-kubb-throwing-wood.html
+    role: reference
 connections:
   - to: kubb-engine
     label: runs
@@ -37,10 +43,11 @@ story:
   color: '#3f7a2e'
   introduction: Friends on one pitch, each on their own screen.
   engineering:
-    - The Kubb Engine, the Playdate game’s Lua core with a session and a room around it, runs unchanged in the browser, compiled as Lua 5.4 in WebAssembly with wasmoon, so the same throw gives the same result in every browser. It is copied in from tagged releases, three of them since November 20, 2026, and each match is played, replayed and drawn on the engine it began on.
+    - The Kubb Engine, the Playdate game’s Lua core with a session and a room around it, runs unchanged in the browser, compiled as Lua 5.4 in WebAssembly with wasmoon, so the same throw gives the same result in every browser. It is copied in from tagged releases, and the site carries several of them at once, so each match is played, replayed and drawn on the engine it began on.
     - The crank is a dial, or a straight linear meter, the player’s choice. A press and a drag winds back, a swing forward and a let-go releases, and the pointer’s motion feeds the same swing code the crank does. On a touchscreen the finger works beside the control, never on it.
     - In a shared match the browser of whoever throws decides the throw and sends the launch. Every other browser replays it on its own copy of the pitch and checks a hash of the match. While someone aims, the others watch their aim and their dial move.
-    - The room server is small and knows no Kubb, an API Gateway WebSocket API with one Lambda function and DynamoDB. There are no accounts, and a room expires after 48 hours.
+    - Since November 21, 2026, live play runs on a pitch server on Cloudflare, a Worker with one Durable Object for each pitch and one for the lobby of open games. It runs no engine and passes on only actions. What it keeps it pushes, signed, to an HTTPS API on AWS, which serves replays, reels and reports. There are no accounts.
+    - On engine 1.5.0 and later, each browser checks an action from another player before it applies it, and a match offered by the pitch is rebuilt from its start and its log, never adopted.
     - A highlight reel is made on the server by a Lambda function that plays a finished match’s kept replay through the engine, draws its best throws frame by frame and encodes them with ffmpeg, as a tall video and a wide one.
     - A scene is a look only. The engine keeps a match’s scene as a name and never reads it, so a throw goes the same way, to the same hash, in every scene. Everything that draws a match, the game, its replay, the embed and the reel on the server, draws it through one stage that takes that name, and a name the browser does not know is drawn as the day.
     - The free camera is an orbit round a point on the pitch, made with the same lookAt arithmetic as the engine’s own camera, so every scene draws through it as through any other. It keeps the wide view’s lens, so closer means the eye moving, and it is off in the thrower’s view, which follows each throw.
@@ -49,9 +56,9 @@ story:
     - Lua 5.4
     - WebAssembly
     - JavaScript
-    - API Gateway
+    - Cloudflare Workers
+    - Durable Objects
     - AWS Lambda
-    - DynamoDB
     - CloudFront
   source: https://throwingwood.com/web/
   sourceLabel: Start a pitch
@@ -82,6 +89,12 @@ bundles:
   - id: watching
     title: Watching, and the free camera
     caption: Captures of version 0.8.0 (0.9.0) on the night of November 20, 2026, drawn by the site’s own browser tests against a room server on the same machine, 1280 pixels wide. The match is the computer against itself, North against South. The open games list is one part of the web game’s page.
+  - id: version-1
+    title: 'Version 1, and What’s new'
+    caption: Captures of the live site on December 1, 2026, at version 1.19.1 (1.9.0), taken for this page by a browser 1280 pixels wide. The front page’s capture is cut to the part under its opening.
+  - id: nine-scenes
+    title: Nine scenes
+    caption: Captures of the practice pitch on the live site on December 1, 2026, at version 1.19.1 (1.9.0), taken for this page by a browser 1280 pixels wide. Each scene was picked from the practice Menu.
 artifacts:
   - file: home.png
     bundle: on-the-web
@@ -210,6 +223,42 @@ artifacts:
     caption: The same moved view in Neon, the pitch’s lines in cyan light and the king lit pink at the center.
     date: '2026-11-20'
     source: https://github.com/jthingelstad/kubb.thingelstad.xyz/pull/93
+  - file: three-ways-to-start.png
+    bundle: version-1
+    title: Three ways to start
+    caption: 'The front page under its opening. Against the computer: a full match, from Kid to Pro, in nine scenes. With friends: a pitch and its link, up to six a side, Invite only or Open. Just throw: the practice pitch, where nothing counts. Under them, Open games, and “Matches are recorded to help make the game better. Practice is not recorded.”'
+    date: '2026-12-01'
+    source: https://throwingwood.com/
+  - file: whats-new.png
+    bundle: version-1
+    title: 'What’s new, and what is playing now'
+    caption: 'The top of the What’s new page. Under Playing now: the web game at 1.19.1 (1.9.0); the iPhone and iPad app at 1.4.0 on the App Store and in TestFlight; the Playdate game at 1.1.1 (1.4.1); Kubb: Pitchside at 1.0.0 on the App Store; Kubb Engine 1.9.0; and Planet Kubb Notation 2.'
+    date: '2026-12-01'
+    source: https://throwingwood.com/changelog/
+  - file: menu-nine-scenes.png
+    bundle: nine-scenes
+    title: The nine scenes, in the Menu
+    caption: 'The practice Menu: Settings, How to throw and Feedback, then a tile for each scene, Park, Beach, Camping, Tournament, Court, Snow, Black & White, Techno and Mars. Its foot reads “1.19.1 (1.9.0) Also plays 1.8.1, 1.7.0 and 1.5.0”.'
+    date: '2026-12-01'
+    source: https://throwingwood.com/practice/
+  - file: court-practice.png
+    bundle: nine-scenes
+    title: Court
+    caption: The practice pitch on Court, blue and green acrylic with white lines, five base kubbs on the far line and a wall behind them. The dial reads WIND BACK and 8 M under “PULL BACK TO THE STRIPES”, with ARC 22°, TILT 0 and STAND at the left.
+    date: '2026-12-01'
+    source: https://throwingwood.com/practice/
+  - file: snow-practice.png
+    bundle: nine-scenes
+    title: Snow
+    caption: The practice pitch on Snow, with snow falling over drifts, the pitch’s lines in blue and five base kubbs with blue tops on the far line.
+    date: '2026-12-01'
+    source: https://throwingwood.com/practice/
+  - file: mars-practice.png
+    bundle: nine-scenes
+    title: Mars
+    caption: The practice pitch on Mars, red ground with five base kubbs throwing long shadows and a rock lying on the pitch at the left.
+    date: '2026-12-01'
+    source: https://throwingwood.com/practice/
 ---
 
 Kubb: Throwing Wood on the web is the [Playdate game](/things/kubb-throwing-wood/) in a web browser. The Playdate game’s own code runs in it, unchanged: the geometry, the physics, the rules, the throwing order, the computer thrower and the [Planet Kubb Notation](/things/planet-kubb-score/). It is compiled as Lua 5.4 in WebAssembly, so the same throw gives the same result in every browser.
@@ -241,3 +290,11 @@ Version 0.7.0, an hour after that, brought scenes. A match can be played in the 
 Version 0.7.1 came that night and sorted the settings by whom they belong to. The device’s own settings are one set of rows, Your name, Your level, Meter, Meter side and Sound, in the game’s MENU and on a new page, /settings/, linked from /web/. A name is typed once and kept on the device, and a match against the computer and a shared pitch both use it. The card that starts a match against the computer and the lobby show one You row, such as “Birch · Throwing at Club.”, with one CHANGE IN MENU button. Raising, by hand or automatic, is now the match’s choice and no longer a row in MENU.
 
 Version 0.8.0 followed half an hour later, with observer mode and a free camera. Jamie asked for it: “I want to allow an observer to view open games that people are playing” ([the site’s notes on watching](https://github.com/jthingelstad/kubb.thingelstad.xyz/blob/main/docs/OBSERVER.md)). Beside JOIN on [the open games list](#artifact-open-games.png) there is now WATCH. An observer is in step at once, even in the middle of a match, and the lobby’s Watching line names it. It can never throw or act, never becomes the host and cannot shout. Anyone who watches in the wide view can move the camera: an observer, a player who watches instead, someone watching the computer, or a replay. A mouse, a finger or the keys turn round the pitch, tilt the view, move over it and zoom; on a touchscreen one finger turns, and two fingers pinch, twist and slide. [A moved view](#artifact-watch-moved.png) has RESET VIEW to go back to [where it began](#artifact-watch-wide.png). The eye stays 2.5 to 24 meters from the point it looks at and never under 0.35 meters, looks down 86 degrees at most, and keeps the horizon level. Nothing about the view is stored. It works in every scene, [Neon](#artifact-watch-neon-moved.png) too, and it needed no change to the engine or the room server. The foot of every page reads 0.8.0 (0.9.0).
+
+Version 0.9.0, on November 21, moved live play from the WebSocket rooms to a pitch server on Cloudflare, a Worker with a Durable Object for each pitch and one for the lobby, beside an HTTPS API ([the pull request](https://github.com/jthingelstad/kubb.thingelstad.xyz/pull/100)). The server runs no engine and passes on only actions, and a dropped connection comes back in about a second. The old rooms server was retired the same evening, and the privacy page names Cloudflare ([the pull request](https://github.com/jthingelstad/kubb.thingelstad.xyz/pull/102)).
+
+Ten versions followed on November 22, and the last took the number 1.0.0, on engine 1.0.0 ([the pull request](https://github.com/jthingelstad/kubb.thingelstad.xyz/pull/124)). It has new play screens and a new look for its buttons, cards and menus, seven scenes, Kid matches against the computer, neighboring pitches in the Tournament that play matches of their own, the drive, and computer players added to a team on a shared pitch. On November 24 the front page gained the App Store’s badge, the day [the iPhone game](/things/kubb-throwing-wood-iphone/) went live there.
+
+Version 1.5.0, on November 26, moved to engine 1.4.0, with a meter of Easy, Standard or Hard for each thrower and the throw to go. Version 1.6.0, the next day, added [What’s new](#artifact-whats-new.png), one page that lists every version of the web game, the iPhone and iPad app, the Playdate game and the Kubb Engine, newest first. Version 1.8.0, on November 28, moved to engine 1.5.0, on which a match with friends is checked move by move ([the pull request](https://github.com/jthingelstad/kubb.thingelstad.xyz/pull/158)).
+
+Version 1.12.0, on November 29, on engine 1.8.1, brought the scenes to [nine](#artifact-menu-nine-scenes.png) ([the pull request](https://github.com/jthingelstad/kubb.thingelstad.xyz/pull/169)). [Court](#artifact-court-practice.png), [Snow](#artifact-snow-practice.png) and [Mars](#artifact-mars-practice.png) joined the scene picker. The pitch shows the ground the pieces meet, from roots at the campsite to footprints on the beach, and on Mars a rover on the sideline follows the throw. Version 1.13.0, the same day, kicks up red dust where a piece lands there. Version 1.18.0, on November 30, moved to engine 1.9.0, whose sand on the Beach keeps its craters. [The front page](#artifact-three-ways-to-start.png) offers three ways to start: against the computer, from Kid to Pro; with friends, on a pitch that is invite only or open; or the practice pitch, where nothing counts.

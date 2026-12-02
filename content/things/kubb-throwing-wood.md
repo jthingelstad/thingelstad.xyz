@@ -1,6 +1,6 @@
 ---
 title: 'Kubb: Throwing Wood'
-summary: 'A game of Kubb for the Playdate, thrown with the crank. Jamie began it in November 2026, and its core became the Kubb Engine, which the web and iPhone games run too. The Playdate version is not released; a test build is out for friends to sideload.'
+summary: 'A game of Kubb for the Playdate, thrown with the crank. Jamie began it in November 2026, and its core became the Kubb Engine, which the web and iPhone games run too. Version 1.1.1 is on the game’s page to sideload, and on November 27, 2026, Jamie sent that build to Panic for the Playdate Catalog.'
 collection: Games
 status: active
 url: null
@@ -15,6 +15,9 @@ sources:
   - kind: github
     repository: jthingelstad/playdate-kubb
     role: implementation
+  - kind: website
+    url: https://www.thingelstad.com/2026/11/27/i-submitted-kubb-throwing-wood.html
+    role: reference
 connections:
   - to: kubb-engine
     label: runs the core of
@@ -36,6 +39,9 @@ bundles:
   - id: release-notes
     title: The release notes
     caption: Every version from the first test build to 0.9.7, as the game’s repository keeps them on November 19, 2026.
+  - id: version-1
+    title: 'Version 1, and the Catalog'
+    caption: The release notes at the game’s tag v1.1.1, November 27, 2026, the build Jamie sent to Panic, and the top of the game’s page on the Playdate games site as a browser 1280 pixels wide saw it on December 1, 2026.
   - id: real-games
     title: Tuned against real games
     caption: The counts behind the computer’s throwing, from November 16, 2026. Each sets 150 recorded tournament games beside 150 matches the game played against itself with its full physics, both read from their game files and counted the same way.
@@ -455,6 +461,18 @@ artifacts:
     title: Card, icon and launch image
     caption: The card at 350 by 155 with the title’s wordmark, whose last B tips over while the card is highlighted; the 32 by 32 icon, the king alone; and the launch image, the title without its menu. All pure black and white.
     date: '2026-11-13'
+  - file: releases-1.1.1.md
+    bundle: version-1
+    title: 'Releases, to 1.1.1'
+    caption: Each version with its build number, its date and what it changed, from 0.1.0 on November 14, 2026, to 1.1.1, build 19, on November 27, “the build for the Catalog application”.
+    date: '2026-11-27'
+    source: https://github.com/jthingelstad/playdate-kubb/blob/v1.1.1/docs/notes/releases.md
+  - file: playdate-games-page.png
+    bundle: version-1
+    title: The game’s page on Playdate Games
+    caption: 'The top of the page: “In development”, the title card, and “A game of Kubb for the Playdate. The crank is the throwing arm.” See it play begins under it, with the game’s How to play card for the pitch.'
+    date: '2026-12-01'
+    source: https://playdate.thingelstad.xyz/throwing-wood/
 ---
 
 Kubb: Throwing Wood is a game of [Kubb](/things/planet-kubb/) for the [Playdate](https://play.date/), the small yellow handheld with a crank on its side. The crank is the throwing arm, read as a clock. Pulled back up the left side it sets the power, about 4 meters at 9 o’clock and 8 at 10; swung forward, where it stops sets the arc, 3 o’clock for a base kubb and half past 3 for the king. The d-pad moves a target circle over the far half, A and the d-pad walk the thrower, and B plans the arc and a baton’s tilt or a drilled kubb’s spin. A player who never touches A or B can just point and throw.
@@ -474,5 +492,7 @@ One of them is a tester’s report from inside the web version on November 16: s
 On November 19 Jamie wrote down what one player had found: “a playdate user was super confused because he was turning the crank opposite of the direction I thought made sense. He says even though he knows it now it is still backward to him. That feels like a left - right hand pref for playdate crank.” ([the game’s design notes](https://github.com/jthingelstad/playdate-kubb/blob/main/docs/DESIGN.md)). So the crank’s direction is now a setting, a choice in the System Menu on every screen with a throw, and a player who turns the crank forward three times without a throw is told how to flip it. It is in the game’s code, not yet in a release.
 
 On November 20 its main branch moved twice. Version 0.9.8 carries engine core 0.8.2, with the low, firm throw at a kubb a step away, and the title shows the game’s version and the engine’s, 0.9.8 (0.8.2). A check run on a Playdate before and after found that the short throw’s plan had grown from about 2 milliseconds to about 25. With engine 0.8.2, and the plan worked out every other frame while the circle moves, [aiming at a kubb a step away](#artifact-device-short-aim.png) now costs about what it costs at 6 meters. The raise view gained REST OF GAME, which raises every kubb for the rest of the match. Crank traces are recorded only when a debug file is on the Playdate. And the kubb set is gone from the Playdate: a set is a look for colour screens. Version 0.10.0, build 10, carries engine core 0.9.0. VS PLAYDATE has a COMPUTER row in its match options, with B held a tap of the d-pad moves the arc, tilt or spin one tick and a hold slides it, and a kubb’s spin is kept for the turn. Neither is a test build on the game’s page yet; that is still 0.9.7. The same afternoon the game’s page on throwingwood.com, [/playdate/](/things/kubb-throwing-wood-web/#artifact-playdate-page.png), came to carry its reel and the download of 0.9.7 with the steps to sideload it, from the files on playdate.thingelstad.xyz.
+
+Version 1.0.0, build 17, was tagged on November 22 on the engine’s core 1.0.0 ([the pull request](https://github.com/jthingelstad/playdate-kubb/pull/165)). It has the drive, a low hard baton into a close group of kubbs, Kid matches with three base kubbs and a closer line to throw from, and made-up names for players. Version 1.1.0, build 18, on November 26, on engine 1.4.0, was the first build offered for download since 0.9.7 ([the pull request](https://github.com/jthingelstad/playdate-kubb/pull/169)). Each person throws on EASY, STANDARD or HARD, the throw to go decides who throws first, the view stays at the player’s own end while the Playdate throws, and lying kubbs are raised in any order. On November 27 Jamie sent the game to Panic for the Playdate Catalog as version 1.1.1, build 19, on engine 1.4.1 ([his post](https://www.thingelstad.com/2026/11/27/i-submitted-kubb-throwing-wood.html)), and the same build became the download on [the game’s page](#artifact-playdate-games-page.png). [The release notes at that tag](#artifact-releases-1.1.1.md) keep every version.
 
 On the first day, a design session gave it a look called [Woodcut](#artifacts-woodcut): three tones, hard shadows and a white pitch, with TOK, KLAK and KING bursting off the wood. Jamie approved it, and the game’s title, cards, launcher and pitch are drawn in it now.

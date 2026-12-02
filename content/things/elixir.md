@@ -40,6 +40,21 @@ artifacts:
     title: 'The front page before the turn'
     caption: 'Elixir’s front page as captured on October 20, 2026, when it was a recorder: “Your Clash Royale, on the record,” with Console, Ladder and Clan across the top.'
     date: '2026-10-20'
+  - file: clan-rules-update.png
+    title: 'The update: Your clan’s Rules'
+    caption: 'The update shipped on November 24, 2026: “Clan’s policy is now your clan’s Rules, and it’s much simpler.” Leaders answer six short questions in Run › Rules, everyone else gets a Rules tab, and how serious a clan is reads Chill, Steady or Hardcore.'
+    date: '2026-11-24'
+    source: https://elixir.poapkings.com/updates/2026-11-24-your-clan-s-rules
+  - file: emails-update.png
+    title: 'The update: Pick your emails'
+    caption: 'The update shipped on November 26, 2026: friends by email come three ways, a Daily brief on yesterday, a Weekly recap after the Monday reset and a Season recap when a new season starts, each turned on in Settings › Emails.'
+    date: '2026-11-26'
+    source: https://elixir.poapkings.com/updates/2026-11-26-pick-your-emails-daily-weekly-and-season
+  - file: updates-november-2026.png
+    title: The Updates page
+    caption: 'Elixir’s Updates page on December 1, 2026: “What changed, newest first.” The months at the left read November 2026, 261, October 2026, 217, and September 2026, 284. The newest entry, of Monday, November 30, is “Net trophies count real trophies only”.'
+    date: '2026-12-01'
+    source: https://elixir.poapkings.com/updates
 story:
   color: '#8860d9'
   introduction: The game does the playing. Elixir is where friends see it.
@@ -90,6 +105,8 @@ For its first ten weeks Elixir was a recorder first, and this page said so. It c
 Today, in the browser, Elixir is Home, Find, a [page for every player](https://elixir.poapkings.com/docs/player-page), and Clan. A new account follows nobody, so Home starts with [people a player probably knows](https://elixir.poapkings.com/updates/2026-11-13-people-you-know-start-your-feed): clanmates, 2v2 teammates, and anyone they played a friendly battle with. [Find opens the same way](https://elixir.poapkings.com/updates/2026-11-13-find-opens-on-suggested), each name with a line on why it is there, and nobody is followed until the player says so. Stats, which [was Ladder](https://elixir.poapkings.com/updates/2026-11-12-you-with-stats-a-fuller-bell-and-a-simpler-way-in), keeps a player’s own season.
 
 Clan management runs in the same application, and Elixir Drop signs its players in with Elixir. Reading Elixir [takes a free account](https://elixir.poapkings.com/updates/2026-11-11-elixir-is-for-members), and a battle link someone shares opens for anyone. A player’s own AI agent reads the same record over MCP. Collectors do all of the fetching, and for now Jamie runs every one of them. The [updates feed](https://elixir.poapkings.com/updates) records every user-visible change.
+
+[Its Updates page](#artifact-updates-november-2026.png) keeps what changes, newest first. In the last week of November 2026, for people who connect an AI assistant, [/mcp became the one address](https://elixir.poapkings.com/updates/2026-11-23-one-mcp-address-and-it-is-yours), and it answers as the person who connects; clan agents and their own addresses are gone. [A clan’s policy became its Rules](#artifact-clan-rules-update.png): leaders answer six short questions, and everyone else gets a Rules tab with their own numbers beside each weekly goal. And [its emails come three ways](#artifact-emails-update.png), a Daily brief, a Weekly recap and a Season recap, each turned on or off by itself.
 
 Elixir is also the thing Jamie named when asked about wrong turns. For a while he had pointed it at the play of the top 200 players in the game, and [“I realized that I had taken the wrong turn and turned the project into something that was no longer fun and about community”](https://thingelstad.xyz/interviews/session-1/#q3). Undoing it took days. It was not the only time: [“Elixir has gone off the rails a couple of times. The way I noticed is that it became very difficult to make changes in the code.”](https://thingelstad.xyz/interviews/session-10/#q73) The lesson he took from it:
 
