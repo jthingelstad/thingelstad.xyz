@@ -1,9 +1,9 @@
 ---
 title: 'Kubb: Throwing Wood for iPhone'
-summary: 'Kubb: Throwing Wood as a native iPhone app, begun on November 17, 2026. It runs the Kubb Engine in Lua with musl’s math built in, so its throws match the web game’s hash for hash, and it plays on the same pitches. Since November 19 it plays on an iPad too, the same game on a bigger screen. It is in TestFlight, and since November 20 anyone can join its testers from a public link. Since November 21 they have version 0.4, with Day, Night and Neon scenes.'
+summary: 'Kubb: Throwing Wood as a native iPhone app, begun on November 17, 2026. It runs the Kubb Engine in Lua with musl’s math built in, so its throws match the web game’s hash for hash, and it plays on the same pitches. Since November 19 it plays on an iPad too, the same game on a bigger screen. It has been in the App Store since November 24, 2026, when Apple approved version 1.0.0, and version 1.4.0, on November 30, has nine pitches to play on.'
 collection: Games
 status: active
-url: null
+url: https://apps.apple.com/us/app/kubb-throwing-wood/id6836326990
 started: '2026-11-17'
 topics:
   - play
@@ -17,6 +17,15 @@ sources:
     role: reference
   - kind: website
     url: https://throwingwood.com/ios/
+    role: reference
+  - kind: website
+    url: https://apps.apple.com/us/app/kubb-throwing-wood/id6836326990
+    role: distribution
+  - kind: website
+    url: https://throwingwood.com/changelog/
+    role: reference
+  - kind: website
+    url: https://www.thingelstad.com/2026/11/25/introducing-kubb-throwing-wood.html
     role: reference
 connections:
   - to: kubb-engine
@@ -35,7 +44,7 @@ story:
     - A SwiftUI app for iOS 26, in Swift with no third-party packages, built on the skeleton of the Road Sign Math app.
     - The game is the Kubb Engine, run in Lua 5.4.5, the Lua that wasmoon 1.16 builds. Apple’s math library differs from the web’s in the last bit on some arguments, so musl 1.2.5’s math is compiled in instead, with every name renamed so nothing falls back to Apple’s, and no fused multiply-adds.
     - The pitch is drawn with Core Graphics, in heavy ink frames with hard shadows, from what the engine reports after every action.
-    - Online play is the web’s rooms service, spoken to over a Foundation WebSocket, so the app joins the same lobbies and the same matches as a browser.
+    - Online play is the web’s pitch server, spoken to over a Foundation WebSocket since build 162, so the app joins the same lobbies and the same matches as a browser.
     - The layout reads the window’s size, never the device’s. A window taller than 1.05 times its width is laid out upright and any other wide, so an iPad upright, on its side or in a resizable window gets one of the same two layouts as a phone.
     - Wood knocks on impact, and Core Haptics taps as the dial’s arm enters or leaves a target band and when the king falls; sound and haptics each have a switch.
   stack:
@@ -75,6 +84,9 @@ bundles:
   - id: version-0-5
     title: Settings and watching, in version 0.5
     caption: Captures of the app in the iOS simulator on an iPhone 16e, from the pictures its repository keeps for review, on the night of November 20, 2026, from version 0.5 on the app’s main branch, which is in no TestFlight build yet. Maple, Rowan and Birch are the pictures’ own names, and the open pitches were made up for them.
+  - id: app-store
+    title: In the App Store
+    caption: The app’s icon and five of the pictures its repository keeps for the App Store, taken in the iOS simulator on an iPhone 17 Pro Max, with matches made up for them. Four were retaken for version 1.1.0 on November 27, 2026, and the Tournament picture is from November 29. Brave Birch is the pictures’ own name.
 artifacts:
   - file: aim-clock.png
     bundle: review-pictures
@@ -201,6 +213,42 @@ artifacts:
     title: The watcher’s card
     caption: 'Between matches: Watching, “Waiting for Maple to start the match.”, Team A Maple, Team B Rowan, Watching Birch (you), then JOIN THIS PITCH and HOME.'
     date: '2026-11-20'
+  - file: app-icon.png
+    bundle: app-store
+    title: The app’s icon
+    caption: The king’s crown on grass, the app’s icon as its repository keeps it, 1,024 pixels square.
+    date: '2026-11-29'
+    source: https://github.com/jthingelstad/throwingwood-ios/blob/main/ThrowingWood/Assets.xcassets/AppIcon.appiconset/AppIcon.png
+  - file: store-aim.png
+    bundle: app-store
+    title: Aiming, in the Park
+    caption: '“TURN 9 · BATON 1 OF 6 · 4 FIELD KUBBS”, with Brave Birch to throw and the count at 3 and 7. The dial reads FLICK! and 4 M, with ARC 7°, TILT 0 and STAND beside the pitch.'
+    date: '2026-11-27'
+    source: https://github.com/jthingelstad/throwingwood-ios/blob/main/docs/store/iphone-17-pro-max-1-aim.png
+  - file: store-techno.png
+    bundle: app-store
+    title: Techno
+    caption: 'Turn 1, baton 1 of 2, the count at 5 and 5, on a grid of neon light, with SKIP at the lower right.'
+    date: '2026-11-27'
+    source: https://github.com/jthingelstad/throwingwood-ios/blob/main/docs/store/iphone-17-pro-max-2-techno.png
+  - file: store-camping.png
+    bundle: app-store
+    title: Camping, at night
+    caption: 'Turn 1, baton 1 of 2, under stars with a full moon on the horizon. The pitch’s lines glow, the king is lit at the center line, and a thrown baton trails sparks.'
+    date: '2026-11-27'
+    source: https://github.com/jthingelstad/throwingwood-ios/blob/main/docs/store/iphone-17-pro-max-3-camping.png
+  - file: store-drive.png
+    bundle: app-store
+    title: 'Black & White, in slow motion'
+    caption: 'Turn 9 in the Black & White scene, the count at 3 and 7, with SLOW MOTION shown as the baton goes in.'
+    date: '2026-11-27'
+    source: https://github.com/jthingelstad/throwingwood-ios/blob/main/docs/store/iphone-17-pro-max-7-drive.png
+  - file: store-tournament.png
+    bundle: app-store
+    title: The Tournament
+    caption: 'Turn 1, baton 1 of 2, a baton in the air on a tournament pitch. Numbered cards stand at the corners, more pitches are marked out beyond it, and a red and white tent is at the right.'
+    date: '2026-11-29'
+    source: https://github.com/jthingelstad/throwingwood-ios/blob/main/docs/store/iphone-17-pro-max-5-tournament.png
 ---
 
 Kubb: Throwing Wood for iPhone is the game Jamie began on the Playdate, made for a phone. It plays practice, a match against the computer, and matches on a shared pitch with friends, and a phone and a browser can play opposite sides of the same match. At the end of a match the score sheet is there in [Planet Kubb Notation](/things/planet-kubb-score/), with a rematch a button away.
@@ -220,5 +268,11 @@ Later that day version 0.3 reached the app’s main branch, on engine 0.9.0 with
 Version 0.4 reached the main branch on the evening of November 20 and brought scenes, as on the web. A match can be played in the Day, at [Night](#artifact-night-aim.png) under a full moon, or in [Neon](#artifact-neon-flight.png), a black world on a grid of light. Scene is an option of the match: [the last row](#artifact-scene-row.png) of the options for a match against the computer, a row in the lobby for the host, and a row in the practice menu. A scene is a look only and never changes a throw, and the controls take its colours too, “dark mode for the game,” in Jamie’s words ([the app’s guide](https://github.com/jthingelstad/throwingwood-ios/blob/main/AGENTS.md)). Scene and Surface stay two settings. Build 144 carries it. It was uploaded that evening, passed Beta App Review at about 12:21 in the morning of November 21, and went to the outside testers. Its menu reads 0.4 (0.9.0).
 
 Version 0.5 has been on the app’s main branch since late on November 20, and is in no TestFlight build yet. The device’s own settings, Your name, Your level, Sound, Haptics, Meter and Meter side, are together on [one Settings card](#artifact-settings-card.png), reached from home and from inside every match. A match’s options live only with the match: the options card for a match against the computer, the practice menu and the lobby. And it has observer mode, with the same rules as [the web’s](/things/kubb-throwing-wood-web/#artifacts-watching), which came in its version 0.8.0. The Play online card lists [Open games](#artifact-open-games.png), each with JOIN and WATCH. A watcher sees the whole pitch in a wide view, can drag to look around and pinch to zoom, and RESET VIEW goes back to where [a moved view](#artifact-watch-moved.png) began. An observer never throws, never hosts and cannot shout, and between matches [its card](#artifact-watch-card.png) offers JOIN THIS PITCH.
+
+Apple approved version 1.0.0, build 260, on November 24, 2026, and it went live in [the App Store](https://apps.apple.com/us/app/kubb-throwing-wood/id6836326990) for iPhone and iPad ([the pull request](https://github.com/jthingelstad/throwingwood-ios/pull/58)). It has seven places to play, [the king’s crown for its icon](#artifact-app-icon.png) with an icon for each place to pick in Settings, and the computer to play from Kid to Pro. Two days earlier, in build 162, its online play had moved with the web’s to the pitch server.
+
+Version 1.1.0, build 294, on engine 1.4.1, took its place in the App Store on November 28 ([the pull request](https://github.com/jthingelstad/throwingwood-ios/pull/74)). A thrower picks Easy, Standard or Hard, which sets how wide the bars on the meter are. A match can start with the throw to go, and the computer’s turn is watched from the player’s own baseline, sped up or skipped. [The pictures for the App Store](#artifacts-app-store) were retaken for it.
+
+Version 1.4.0, build 359, on engine 1.8.1, reached the App Store on November 30 ([What’s new](https://throwingwood.com/changelog/)). It has nine pitches, with boards to bank a baton off on Court and rocks and low gravity on Mars, grass that keeps the marks throws leave, and a finished match’s score sheet shared with Kubb: Pitchside.
 
 Its bundle id is `com.throwingwood.app`, at the game’s own domain, and its privacy page is [on throwingwood.com](https://throwingwood.com/privacy/). Every upload to TestFlight, and the App Store, is Jamie’s call.

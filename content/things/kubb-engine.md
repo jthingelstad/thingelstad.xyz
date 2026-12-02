@@ -1,6 +1,6 @@
 ---
 title: Kubb Engine
-summary: 'The rules, physics, notation and session of Kubb: Throwing Wood, as pure Lua. It was taken out of the Playdate game on November 17, 2026, and each release is a tag that the Playdate, web and iPhone games carry byte for byte.'
+summary: 'The rules, physics, notation and session of Kubb: Throwing Wood, as pure Lua. It was taken out of the Playdate game on November 17, 2026, and each release is a tag that the Playdate, web and iPhone games carry byte for byte. Version 1.0.0 came on November 22, 2026, and since version 1.1.0, two days later, it can also keep score of a real game.'
 collection: Games
 status: active
 url: https://throwingwood.com/engine/
@@ -22,7 +22,7 @@ connections:
     source: https://github.com/jthingelstad/kubb-engine
   - to: planet-kubb-score
     label: writes its games in
-    detail: The engine’s notation writer saves every match as a game file in Planet Kubb Notation, and its tests read each one back with the notation’s own grammar.
+    detail: The engine’s notation writer saves every match as a game file in Planet Kubb Notation, and its tests read each one back with the notation’s own grammar. Since November 21, 2026, it writes Notation 2, and its record mode keeps score of a real game in it.
     source: https://thingelstad.xyz/things/planet-kubb-score/
 face: levels.png
 story:
@@ -32,7 +32,9 @@ story:
     - Pure Lua 5.4 with no drawing, input, network or file access. A client brings those and talks to the engine through one call, kubbCall, with JSON in and out.
     - 'Three parts: the core (rules, physics, the throw, the computer thrower and the notation), the session (a practice pitch or a match behind that one call) and the room (a shared pitch’s document and who may act in it).'
     - Each release is a tag. A client copies a tagged release byte for byte and checks every file against the sha256 in that release’s engine.json, so a copy that drifts fails its own tests.
-    - The reference results are WebAssembly’s, from wasmoon 1.16.0 with musl’s math. Thirteen golden matches keep a hash after every action, 523 of them at 0.9.0, and a change that moves one needs a new minor version.
+    - The reference results are WebAssembly’s, from wasmoon 1.16.0 with musl’s math. Golden matches keep a hash after every action, 34 matches and 1,353 actions at 1.9.0, and a change that moves one needs a new minor version.
+    - Since 1.5.0 every copy of the engine in a shared match checks each action it is sent before applying it, and a match offered from outside is rebuilt from its start and its log.
+    - Record mode, since 1.1.0, uses no physics. It keeps a real game’s state from a list of events a scorer enters, and an edit or an undo plays the list again from the setup.
     - A game may carry several engines, and each match runs on its own. A shared pitch plays on the newest version that the host and every player carry, so an older build can still join.
     - Physics measuring tools sit beside the tests, a fuzzer, a comparison with MuJoCo, a reader for tournament game files and the Kubb Gym, and none of them changes the game.
   stack:
@@ -66,6 +68,9 @@ bundles:
   - id: levels
     title: The computer’s levels
     caption: The count of November 17, 2026, once the computer’s three levels were set against the tournament games. The chart was drawn for this page from the figures in the engine’s notes.
+  - id: version-1
+    title: 'Versions 1.0.0 to 1.9.0'
+    caption: Files from the engine’s repository at its tags v1.0.0, v1.1.0, v1.7.0 and v1.9.0, November 22 to 30, 2026, as they are there.
 artifacts:
   - file: engine-0.7.1.json
     bundle: releases
@@ -126,6 +131,30 @@ artifacts:
     title: Beginner, club and pro against the tournaments
     caption: The 150 tournament games in blue and 150 matches at each of the computer’s levels in three shades, light to dark. Pro misses a field kubb as often as tournament players do and fells a base kubb from 8 meters as often; what it still does not do is take two or three kubbs with one baton. A game runs 8.9 turns in the tournaments, 17.8 at pro, 20.5 at club and 25.2 at beginner.
     date: '2026-11-17'
+  - file: engine-1.0.0.json
+    bundle: version-1
+    title: The manifest of 1.0.0
+    caption: The engine’s name and version, where its core, session and pitch were taken from, a sha256 for each of its 64 Lua files, and one for the whole engine as a single bundle.
+    date: '2026-11-22'
+    source: https://github.com/jthingelstad/kubb-engine/blob/v1.0.0/engine.json
+  - file: record-mode-1.1.0.md
+    bundle: version-1
+    title: Record mode
+    caption: 'How the engine scores a real game of kubb throw by throw: the host says what was seen, the engine keeps the game’s state under the U.S. Championship rules, warns when a game breaks one, and writes Planet Kubb Notation 2. The game is its setup and a list of events, and an edit or an undo is a rebuild.'
+    date: '2026-11-24'
+    source: https://github.com/jthingelstad/kubb-engine/blob/v1.1.0/docs/RECORD.md
+  - file: security-1.7.0.md
+    bundle: version-1
+    title: Security and trust
+    caption: 'What the engine believes, what it checks and what it cannot check in an online match: who it trusts, an action from another player, a state it is offered, a snapshot or replay from outside, the blind throw to go, the caps, and what the engine cannot do.'
+    date: '2026-11-28'
+    source: https://github.com/jthingelstad/kubb-engine/blob/v1.7.0/docs/SECURITY.md
+  - file: golden-hashes-1.9.0.json
+    bundle: version-1
+    title: The golden matches of 1.9.0
+    caption: The 34 golden matches of version 1.9.0, each with its name, its start, its turns, its winner and a hash after every action, 1,353 hashes in all.
+    date: '2026-11-30'
+    source: https://github.com/jthingelstad/kubb-engine/blob/v1.9.0/tests/golden/hashes.json
 ---
 
 The Kubb Engine is Kubb: Throwing Wood with the screen taken away. It is pure Lua: the rules of a match, the physics of batons, kubbs and the king, the throw, the computer thrower, and the writer that saves every match in [Planet Kubb Notation](/things/planet-kubb-score/). It draws nothing, reads no buttons and touches no network or file. A game brings those, and asks the engine everything else through one call.
@@ -161,5 +190,15 @@ Version 0.9.0 is a minor version, so it has [a new set of golden matches](#artif
 [Against the tournament games](#artifact-real-games-0.9.0.png), a game ran 24.1 turns on 0.8.2 and runs 15.6 on 0.9.0, where tournament players take 8.9. Batons at field kubbs missed 31.3 percent of the time and miss 25.1, against their 24.7. A turn clears every field kubb 63 times in 100, up from 51; theirs is 83. One change was tried and left out: a deader bounce for a baton planted on a kubb’s top made kubbs fall less often and moved every count away from the real games. At its tag the engine passes 405 tests of its core, 105 of the session and 101 of the room.
 
 That evening the engine’s repository gained [the Kubb Gym](https://github.com/jthingelstad/kubb-engine/blob/main/docs/notes/gym.md), a measuring tool and not a change to the game. One command plays hundreds of seeded matches, thrown the way the computer throws and the way people throw, and puts the results on one page, a scorecard, beside the 150 tournament games. Every throw is read closely: where the baton landed, which part of a kubb it touched first and how, and what the kubb did. Odd throws are counted and listed, each with a command that plays it again. Another command compares two builds of the engine and prints only what moved, and another throws recorded throws again on a new build. It is there so the throw can be tuned from hundreds of games, not from play tests. Every pull request runs a quick scorecard, which fails only when a throw never comes to rest or a piece breaks the physics. No throw changed with it, the engine is still 0.9.0, and what to tune from it is Jamie’s call.
+
+On November 21 and 22, seventeen versions went out, from 0.10.0 to 0.18.0. Among them were one meter for every thrower, seven scenes that pick the ground a match is played on, Kid mode, the drive, a low hard baton into a close group of kubbs, and computer players on a team. From 0.13.1 the engine writes its score sheets in [Planet Kubb Notation 2](/things/planet-kubb-score/#artifact-notation-2.md). Version 1.0.0, on November 22, is its first major version ([the pull request](https://github.com/jthingelstad/kubb-engine/pull/54)), and the web, iPhone and Playdate games each moved to its tag as their own 1.0.0. A standing kubb now leans a little in the turf, up to 2 degrees on grass, so a hard touch leaves it standing less often. [Its manifest](#artifact-engine-1.0.0.json) lists 64 Lua files, and its golden matches numbered 21, with 880 actions.
+
+Version 1.1.0, on November 24, gave the engine a second job, [record mode](#artifact-record-mode-1.1.0.md) ([the pull request](https://github.com/jthingelstad/kubb-engine/pull/58)). A scorer at a real game says what was seen, throw by throw. The engine keeps the game’s state under the U.S. Championship rules, warns when something breaks them, and writes the game as Planet Kubb Notation 2. It is built for Kubb: Pitchside, an iPhone app for scorers.
+
+Three versions came on November 26. In 1.3.0 a person’s throw has no nerves, so the same swing gives the same throw, and each thrower picks Easy, Standard or Hard for the width of the meter’s bars. In 1.4.0 a match can open with the throw to go, one baton each at the king; kubbs are raised in any order; the computer’s turn plays at two or four times its speed; and each player watches from their own end ([the pull request](https://github.com/jthingelstad/kubb-engine/pull/61)).
+
+On November 28 the engine began to check what it is sent. Version 1.4.2 turns away a move whose numbers make no sense. From 1.5.0 every copy of the engine in an online match checks that the sender may make the move, that a person’s throw is one the meter could make, and that the computer’s throw is the computer’s own ([the pull request](https://github.com/jthingelstad/kubb-engine/pull/73)). The throw to go can be thrown blind, each side committing its baton before either is shown. [Security and trust](#artifact-security-1.7.0.md) sets out what the engine checks and what it cannot. Version 1.7.0, late that day, gave the pieces the weight and the bevelled edges of a tournament set, so a square hit into kubbs standing close passes the blow down the line ([the pull request](https://github.com/jthingelstad/kubb-engine/pull/85)).
+
+Version 1.8.0, on November 29, gave each pitch ground of its own ([the pull request](https://github.com/jthingelstad/kubb-engine/pull/103)). Court is hard acrylic with boards round it, Mars has low gravity over dust, crust and rocks, and Snow replaces Minnesota for new matches. Grass gives under a landing and keeps the mark for later throws. Version 1.9.0, on November 30, did as much for Beach, where a baton or a kubb that lands moves the loose sand, and the craters and rims stay for the throws that come after ([the pull request](https://github.com/jthingelstad/kubb-engine/pull/115)). [Its golden matches](#artifact-golden-hashes-1.9.0.json) number 34, with a hash after each of 1,353 actions.
 
 The engine has a page of its own on the game’s site. [The Kubb Engine](https://throwingwood.com/engine/) sets out for a reader how its throws are checked, against score sheets, video of real play and a second physics simulator.
