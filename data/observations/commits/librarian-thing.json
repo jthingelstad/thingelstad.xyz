@@ -2,9 +2,10 @@
   "kind": "commits",
   "repository": "jthingelstad/librarian-thing",
   "url": "https://github.com/jthingelstad/librarian-thing",
-  "observedAt": "2026-12-01T00:03:26.140Z",
+  "observedAt": "2026-12-02T08:58:20.135Z",
   "branch": "main",
   "commits": [
+    {"sha":"d2f234b7f502","date":"2026-12-01T14:23:03.000Z","subject":"The blog round can restore the four posts WT Builder's write-back emptied","by":"agent","agents":["claude"]},
     {"sha":"20a2596a1562","date":"2026-11-30T00:56:23.000Z","subject":"Re-pin two known answers the archive's photo move shifted","by":"agent","agents":["claude"]},
     {"sha":"eed3d0884249","date":"2026-11-30T00:22:19.000Z","subject":"Tie the archive's moved photos to their blog photos again","by":"agent","agents":["claude"]},
     {"sha":"a02889d64a31","date":"2026-11-29T00:14:27.000Z","subject":"Pin that a pending OAuth row carries no index key","by":"agent","agents":["claude"]},

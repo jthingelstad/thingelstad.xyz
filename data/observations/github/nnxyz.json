@@ -2,7 +2,7 @@
   "kind": "github",
   "repository": "jthingelstad/nnxyz",
   "url": "https://github.com/jthingelstad/nnxyz",
-  "observedAt": "2026-11-29T19:13:25.471Z",
+  "observedAt": "2026-12-02T08:58:20.135Z",
   "repositoryCreatedAt": "2026-10-13T17:26:51.000Z",
   "archived": false,
   "description": "An art-first SVG gallery of nnxyz and scrimshaw, with archived brush-stroke replay and AI curation",
@@ -23,17 +23,18 @@
     {
       "path": null,
       "branch": "main",
-      "since": "2026-08-01T00:00:00.000Z",
-      "until": "2026-11-29T19:13:25.471Z",
-      "count": 126,
+      "since": "2026-09-01T00:00:00.000Z",
+      "until": "2026-12-02T08:58:20.135Z",
+      "count": 127,
       "complete": true,
       "months": [
         { "month": "2026-10", "count": 110 },
-        { "month": "2026-11", "count": 16 }
+        { "month": "2026-11", "count": 16 },
+        { "month": "2026-12", "count": 1 }
       ],
       "latestCommit": {
-        "date": "2026-11-26T00:58:07.000Z",
-        "url": "https://github.com/jthingelstad/nnxyz/commit/c6118407dd3b41435d0f482c71a094c42440387c"
+        "date": "2026-12-01T12:29:29.000Z",
+        "url": "https://github.com/jthingelstad/nnxyz/commit/2499fdd8c432c47bde0ecc59b596b857e606b22d"
       }
     }
   ]

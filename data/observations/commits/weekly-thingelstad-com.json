@@ -2,9 +2,11 @@
   "kind": "commits",
   "repository": "jthingelstad/weekly.thingelstad.com",
   "url": "https://github.com/jthingelstad/weekly.thingelstad.com",
-  "observedAt": "2026-12-01T00:03:26.140Z",
+  "observedAt": "2026-12-02T08:58:20.135Z",
   "branch": "main",
   "commits": [
+    {"sha":"e406549436f8","date":"2026-12-01T13:01:53.000Z","subject":"Refresh librarian graph","by":"me"},
+    {"sha":"5c21829d25da","date":"2026-12-01T02:39:34.000Z","subject":"Refresh librarian graph","by":"me"},
     {"sha":"0a092ac45fc2","date":"2026-11-30T02:20:10.000Z","subject":"Fix two formatting slips in WT73 and WT341","by":"agent","agents":["claude"]},
     {"sha":"a4a3c936fd4b","date":"2026-11-30T01:16:41.000Z","subject":"Refresh librarian graph","by":"me"},
     {"sha":"b6791befdac0","date":"2026-11-29T03:27:31.000Z","subject":"Point seven issues' covers at their copies on files.thingelstad.com","by":"agent","agents":["claude"]},

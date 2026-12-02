@@ -2,9 +2,10 @@
   "kind": "commits",
   "repository": "jthingelstad/drop.poapkings.com",
   "url": "https://github.com/jthingelstad/drop.poapkings.com",
-  "observedAt": "2026-11-29T19:13:25.471Z",
+  "observedAt": "2026-12-02T08:58:20.135Z",
   "branch": "main",
   "commits": [
+    {"sha":"159076454bbd","date":"2026-12-02T00:28:11.000Z","subject":"deps: hold Playwright at 1.64.1; 1.65's Firefox crashes on the Account scan","by":"agent","agents":["claude"]},
     {"sha":"1f9c90f79565","date":"2026-11-29T18:05:52.000Z","subject":"CI: give the Playwright containers an init, so Vite's lock clears","by":"agent","agents":["claude"]},
     {"sha":"2fcc43b69d39","date":"2026-11-29T17:39:55.000Z","subject":"Rain: restart the shake without a void on a property read","by":"agent","agents":["claude"]},
     {"sha":"e47409e4aad0","date":"2026-11-29T16:45:51.000Z","subject":"deps: stylelint 18 with stylelint-config-standard 41, grouped together","by":"agent","agents":["claude"]},

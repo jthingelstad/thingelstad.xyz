@@ -2,7 +2,7 @@
   "kind": "github",
   "repository": "jthingelstad/drop.poapkings.com",
   "url": "https://github.com/jthingelstad/drop.poapkings.com",
-  "observedAt": "2026-12-01T00:03:26.140Z",
+  "observedAt": "2026-12-02T08:58:20.135Z",
   "repositoryCreatedAt": "2026-06-13T13:16:27.000Z",
   "archived": false,
   "description": "Elixir Drop — a fast little game for learning Clash Royale cards and elixir costs, run by the POAP KINGS clan. A self-contained Preact/TypeScript single-page app.",
@@ -26,17 +26,18 @@
       "path": null,
       "branch": "main",
       "since": "2026-09-01T00:00:00.000Z",
-      "until": "2026-12-01T00:03:26.140Z",
-      "count": 161,
+      "until": "2026-12-02T08:58:20.135Z",
+      "count": 162,
       "complete": true,
       "months": [
         { "month": "2026-09", "count": 68 },
         { "month": "2026-10", "count": 33 },
-        { "month": "2026-11", "count": 60 }
+        { "month": "2026-11", "count": 60 },
+        { "month": "2026-12", "count": 1 }
       ],
       "latestCommit": {
-        "date": "2026-11-29T18:05:52.000Z",
-        "url": "https://github.com/jthingelstad/drop.poapkings.com/commit/1f9c90f79565b5f02edb89e181868223e87a107c"
+        "date": "2026-12-02T00:28:11.000Z",
+        "url": "https://github.com/jthingelstad/drop.poapkings.com/commit/159076454bbdf008ac0a7887fb653dbabffc7207"
       }
     }
   ]

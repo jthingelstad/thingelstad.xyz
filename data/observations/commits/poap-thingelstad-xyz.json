@@ -2,9 +2,10 @@
   "kind": "commits",
   "repository": "jthingelstad/poap.thingelstad.xyz",
   "url": "https://github.com/jthingelstad/poap.thingelstad.xyz",
-  "observedAt": "2026-11-25T20:28:34.168Z",
+  "observedAt": "2026-12-02T08:58:20.135Z",
   "branch": "main",
   "commits": [
+    {"sha":"6e69b7694a2c","date":"2026-12-01T12:25:56.000Z","subject":"Move cross-spawn to 7.1.2 so the audit gate keeps passing","by":"agent","agents":["claude"]},
     {"sha":"9a0033812d6e","date":"2026-11-25T13:08:58.000Z","subject":"Move Astro to 7.4.12, past its two open advisories","pr":12,"by":"me"},
     {"sha":"e8384dd134c3","date":"2026-11-25T13:06:02.000Z","subject":"Move Astro to 7.4.12, past its two open advisories","by":"agent","agents":["claude"]},
     {"sha":"7c5c20c7c986","date":"2026-11-04T19:46:08.000Z","subject":"Docs name the AWS account as <account> (#11)","pr":11,"by":"agent","agents":["claude"]},
