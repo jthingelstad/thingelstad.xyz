@@ -2,9 +2,11 @@
   "kind": "commits",
   "repository": "jthingelstad/wt-builder",
   "url": "https://github.com/jthingelstad/wt-builder",
-  "observedAt": "2026-11-25T20:28:34.168Z",
+  "observedAt": "2026-12-02T08:58:20.135Z",
   "branch": "main",
   "commits": [
+    {"sha":"72393bcbd29b","date":"2026-12-01T12:52:18.000Z","subject":"A write-back to Micro.blog keeps the post's categories","by":"agent","agents":["claude"]},
+    {"sha":"1ba84a3239c3","date":"2026-12-01T12:39:36.000Z","subject":"cross-spawn is 7.1.2, so the audit gate passes","by":"agent","agents":["claude"]},
     {"sha":"0cf4b55067df","date":"2026-11-25T13:08:53.000Z","subject":"Move hono and @hono/node-server past their advisories","pr":18,"by":"me"},
     {"sha":"6f0812dfed4d","date":"2026-11-25T13:01:57.000Z","subject":"Move hono and @hono/node-server past their advisories","by":"agent","agents":["claude"]},
     {"sha":"f5b131115bb0","date":"2026-11-05T22:44:12.000Z","subject":"Generate .env from a committed template in 1Password","pr":17,"by":"me"},

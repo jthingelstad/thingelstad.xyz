@@ -2,9 +2,12 @@
   "kind": "commits",
   "repository": "jthingelstad/links.thingelstad.xyz",
   "url": "https://github.com/jthingelstad/links.thingelstad.xyz",
-  "observedAt": "2026-12-01T00:03:26.140Z",
+  "observedAt": "2026-12-02T08:58:20.135Z",
   "branch": "main",
   "commits": [
+    {"sha":"fe4a56a26128","date":"2026-12-02T06:35:29.000Z","subject":"Nightly: sync and enrichment, 2026-12-02","by":"agent"},
+    {"sha":"ea88d08ed8fd","date":"2026-12-01T12:25:50.000Z","subject":"Move cross-spawn to 7.1.2 so the audit gate passes again","by":"agent","agents":["claude"]},
+    {"sha":"2c6aa02cd23e","date":"2026-12-01T06:39:41.000Z","subject":"Nightly: sync and enrichment, 2026-12-01","by":"agent"},
     {"sha":"38e2bbdda877","date":"2026-11-30T06:52:11.000Z","subject":"Nightly: sync and enrichment, 2026-11-30","by":"agent"},
     {"sha":"582398df4bba","date":"2026-11-29T15:25:03.000Z","subject":"Look a link up in the Wayback Machine once a year, not once a quarter","by":"agent","agents":["claude"]},
     {"sha":"367d42802cfb","date":"2026-11-29T15:05:38.000Z","subject":"Never ask the Wayback Machine again about a link it refuses; a night's share of each recheck","by":"agent","agents":["claude"]},

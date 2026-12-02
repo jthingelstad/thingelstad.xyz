@@ -1,0 +1,36 @@
+{
+  "kind": "github",
+  "repository": "jthingelstad/pitchside",
+  "url": "https://github.com/jthingelstad/pitchside",
+  "observedAt": "2026-12-02T08:58:20.135Z",
+  "repositoryCreatedAt": "2026-11-24T21:30:50.000Z",
+  "archived": false,
+  "description": "Native iPhone scorekeeper for real games of kubb, recorded throw by throw in Planet Kubb Notation.",
+  "stars": 1,
+  "forks": 0,
+  "languages": [
+    { "name": "Lua", "bytes": 1204288 },
+    { "name": "C", "bytes": 1000779 },
+    { "name": "Swift", "bytes": 574692 },
+    { "name": "Shell", "bytes": 42354 }
+  ],
+  "release": null,
+  "activity": [
+    {
+      "path": null,
+      "branch": "main",
+      "since": "2026-09-01T00:00:00.000Z",
+      "until": "2026-12-02T08:58:20.135Z",
+      "count": 92,
+      "complete": true,
+      "months": [
+        { "month": "2026-11", "count": 90 },
+        { "month": "2026-12", "count": 2 }
+      ],
+      "latestCommit": {
+        "date": "2026-12-02T08:57:06.000Z",
+        "url": "https://github.com/jthingelstad/pitchside/commit/d88cf7fe9174c7e7638ab606f0139aff7a36763c"
+      }
+    }
+  ]
+}

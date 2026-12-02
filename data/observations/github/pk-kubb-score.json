@@ -2,7 +2,7 @@
   "kind": "github",
   "repository": "Planet-Kubb/pk-kubb-score",
   "url": "https://github.com/Planet-Kubb/pk-kubb-score",
-  "observedAt": "2026-11-29T19:13:25.471Z",
+  "observedAt": "2026-12-02T08:58:20.135Z",
   "repositoryCreatedAt": "2014-07-07T00:24:32.000Z",
   "archived": false,
   "description": "Planet Kubb Scoresheet and supporting materials.",
@@ -20,14 +20,17 @@
     {
       "path": null,
       "branch": "master",
-      "since": "2026-08-01T00:00:00.000Z",
-      "until": "2026-11-29T19:13:25.471Z",
-      "count": 19,
+      "since": "2026-09-01T00:00:00.000Z",
+      "until": "2026-12-02T08:58:20.135Z",
+      "count": 20,
       "complete": true,
-      "months": [{ "month": "2026-11", "count": 19 }],
+      "months": [
+        { "month": "2026-11", "count": 19 },
+        { "month": "2026-12", "count": 1 }
+      ],
       "latestCommit": {
-        "date": "2026-11-28T23:16:11.000Z",
-        "url": "https://github.com/Planet-Kubb/pk-kubb-score/commit/905e9baade6d1e07c58da1453ddd2ab221c2961a"
+        "date": "2026-12-02T08:13:31.000Z",
+        "url": "https://github.com/Planet-Kubb/pk-kubb-score/commit/7a1a2a6667c8271c7f773e330ac7e473dcc40ea1"
       }
     }
   ]

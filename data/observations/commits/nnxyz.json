@@ -2,9 +2,10 @@
   "kind": "commits",
   "repository": "jthingelstad/nnxyz",
   "url": "https://github.com/jthingelstad/nnxyz",
-  "observedAt": "2026-11-26T20:10:01.800Z",
+  "observedAt": "2026-12-02T08:58:20.135Z",
   "branch": "main",
   "commits": [
+    {"sha":"2499fdd8c432","date":"2026-12-01T12:29:29.000Z","subject":"Move cross-spawn to 7.1.2 so the audit gate keeps passing","by":"agent","agents":["claude"]},
     {"sha":"c6118407dd3b","date":"2026-11-26T00:58:07.000Z","subject":"Make the virtual visit easier to navigate on phones (#47)","pr":47,"by":"me"},
     {"sha":"8215e3b81437","date":"2026-11-25T23:32:21.000Z","subject":"Publish the virtual visit to The nnxyz Rooms (#46)","pr":46,"by":"me"},
     {"sha":"3807d1df5425","date":"2026-11-25T13:10:03.000Z","subject":"Move Astro to 7.4.12, past its two open advisories","pr":45,"by":"me"},

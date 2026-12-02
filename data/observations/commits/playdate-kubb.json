@@ -2,9 +2,12 @@
   "kind": "commits",
   "repository": "jthingelstad/playdate-kubb",
   "url": "https://github.com/jthingelstad/playdate-kubb",
-  "observedAt": "2026-12-01T00:03:26.140Z",
+  "observedAt": "2026-12-02T08:58:20.135Z",
   "branch": "main",
   "commits": [
+    {"sha":"d7b67d4b41a1","date":"2026-12-02T08:53:21.000Z","subject":"Fit the VS PLAYDATE teams screen's Playdate lines on screen","by":"agent","agents":["claude"]},
+    {"sha":"18c3019a7105","date":"2026-12-02T08:11:50.000Z","subject":"Bring the docs in line with grass alone on the 1.11 core","by":"agent","agents":["claude"]},
+    {"sha":"92c08553d027","date":"2026-12-02T07:29:26.000Z","subject":"Adopt Kubb Engine 1.11.0 and play the Playdate on grass alone","by":"agent","agents":["claude"]},
     {"sha":"b8d72bc24e73","date":"2026-11-30T08:15:07.000Z","subject":"Skip offscreen pitch strokes and reuse each dashed row's projection","by":"me"},
     {"sha":"da159da98b44","date":"2026-11-30T03:48:12.000Z","subject":"Reuse the last exact inverse carry in Playdate aim solves","by":"me"},
     {"sha":"eaf9ecf4246e","date":"2026-11-30T03:30:03.000Z","subject":"Finish match archives and player histories recoverably","by":"me"},
