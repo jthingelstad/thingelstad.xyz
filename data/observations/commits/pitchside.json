@@ -2,9 +2,10 @@
   "kind": "commits",
   "repository": "jthingelstad/pitchside",
   "url": "https://github.com/jthingelstad/pitchside",
-  "observedAt": "2026-12-02T08:58:20.135Z",
+  "observedAt": "2026-12-03T13:20:41.007Z",
   "branch": "main",
   "commits": [
+    {"sha":"5ffec355ad91","date":"2026-12-02T17:55:41.000Z","subject":"Count screens and actions anonymously with Tinylytics App analytics","by":"agent","agents":["claude"]},
     {"sha":"d88cf7fe9174","date":"2026-12-02T08:57:06.000Z","subject":"Draw at most 400 lines of a file on its score sheet","by":"agent","agents":["claude"]},
     {"sha":"1ff3c6dba362","date":"2026-12-02T08:13:23.000Z","subject":"Bring the guide's statements about Throwing Wood and 1.0.1 up to date","by":"agent","agents":["claude"]},
     {"sha":"744ae0557b56","date":"2026-11-30T04:45:17.000Z","subject":"Record Pitchside 1.0.1 public TestFlight submission","by":"me"},

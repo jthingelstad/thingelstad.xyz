@@ -2,9 +2,10 @@
   "kind": "commits",
   "repository": "jthingelstad/poapkings.com",
   "url": "https://github.com/jthingelstad/poapkings.com",
-  "observedAt": "2026-12-02T08:58:20.135Z",
+  "observedAt": "2026-12-03T13:20:41.007Z",
   "branch": "main",
   "commits": [
+    {"sha":"e56875812524","date":"2026-12-03T00:15:37.000Z","subject":"Refresh Clash Royale data","by":"agent"},
     {"sha":"7e0e662b6fef","date":"2026-12-02T00:15:33.000Z","subject":"Refresh Clash Royale data","by":"agent"},
     {"sha":"fab559f14d1d","date":"2026-12-01T12:25:49.000Z","subject":"Move cross-spawn to 7.1.2 so the audit gate keeps passing","by":"agent","agents":["claude"]},
     {"sha":"6972a79256c3","date":"2026-12-01T00:15:29.000Z","subject":"Refresh Clash Royale data","by":"agent"},
