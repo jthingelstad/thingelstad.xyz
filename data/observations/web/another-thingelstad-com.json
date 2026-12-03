@@ -1,15 +1,15 @@
 {
   "kind": "web",
   "url": "https://another.thingelstad.com/",
-  "observedAt": "2026-11-24T13:10:07.694Z",
+  "observedAt": "2026-12-03T13:20:41.007Z",
   "sitemap": {
     "url": "https://another.thingelstad.com/sitemap.xml",
     "pages": 6,
-    "newestModified": "2026-11-17T19:50:58.000Z",
+    "newestModified": "2026-12-02T14:58:58.000Z",
     "months": [
       { "month": "2026-04", "count": 1 },
       { "month": "2026-10", "count": 2 },
-      { "month": "2026-11", "count": 3 }
+      { "month": "2026-12", "count": 3 }
     ],
     "complete": true
   },

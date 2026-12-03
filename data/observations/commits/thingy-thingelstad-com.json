@@ -2,9 +2,12 @@
   "kind": "commits",
   "repository": "jthingelstad/thingy.thingelstad.com",
   "url": "https://github.com/jthingelstad/thingy.thingelstad.com",
-  "observedAt": "2026-11-28T18:54:56.335Z",
+  "observedAt": "2026-12-03T13:20:41.007Z",
   "branch": "main",
   "commits": [
+    {"sha":"0d0210c8cbef","date":"2026-12-02T19:02:43.000Z","subject":"Sign-in: ask the Librarian for its Turnstile mode; a late checkbox is asked for","by":"agent","agents":["claude"]},
+    {"sha":"0dacce733481","date":"2026-12-02T18:40:36.000Z","subject":"Smoke: the sign-in step gets the Turnstile stand-in too","by":"agent","agents":["claude"]},
+    {"sha":"62c611e68fbb","date":"2026-12-02T18:25:21.000Z","subject":"Sign-in: the buttons follow the Turnstile widget, which is always shown","by":"agent","agents":["claude"]},
     {"sha":"8b7d7687695f","date":"2026-11-28T15:28:46.000Z","subject":"Sign-in shows \"We couldn’t confirm you’re not a bot\" when Turnstile refuses","by":"agent","agents":["claude"]},
     {"sha":"f4686bc48a95","date":"2026-11-10T21:15:14.000Z","subject":"End the sites strip with All Things","pr":64,"by":"me"},
     {"sha":"92e7259682b4","date":"2026-11-10T21:03:07.000Z","subject":"End the sites strip with All Things","by":"agent","agents":["claude"]},

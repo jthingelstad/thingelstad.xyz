@@ -1,19 +1,20 @@
 {
   "kind": "web",
   "url": "https://rwbookclub.com/",
-  "observedAt": "2026-11-04T18:39:15.949Z",
+  "observedAt": "2026-12-03T13:20:41.007Z",
   "sitemap": {
     "url": "https://rwbookclub.com/sitemap.xml",
-    "pages": 381,
-    "newestModified": "2026-11-04T00:00:00.000Z",
+    "pages": 383,
+    "newestModified": "2026-12-02T00:00:00.000Z",
     "months": [
       { "month": "2026-01", "count": 1 },
       { "month": "2026-04", "count": 2 },
       { "month": "2026-05", "count": 1 },
       { "month": "2026-06", "count": 59 },
       { "month": "2026-07", "count": 57 },
-      { "month": "2026-10", "count": 11 },
-      { "month": "2026-11", "count": 8 }
+      { "month": "2026-10", "count": 12 },
+      { "month": "2026-11", "count": 2 },
+      { "month": "2026-12", "count": 10 }
     ],
     "complete": true
   },

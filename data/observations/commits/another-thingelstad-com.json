@@ -2,9 +2,10 @@
   "kind": "commits",
   "repository": "jthingelstad/another.thingelstad.com",
   "url": "https://github.com/jthingelstad/another.thingelstad.com",
-  "observedAt": "2026-11-24T13:10:07.694Z",
+  "observedAt": "2026-12-03T13:20:41.007Z",
   "branch": "main",
   "commits": [
+    {"sha":"b2e8805faac0","date":"2026-12-02T14:58:58.000Z","subject":"Point the Overcast button at Another Thing, not a music EP","by":"agent","agents":["claude"]},
     {"sha":"d52a39998053","date":"2026-11-17T19:51:43.000Z","subject":"Fix Another Thing podcast directory links","pr":23,"by":"me"},
     {"sha":"585e50a81d28","date":"2026-11-17T19:50:58.000Z","subject":"Fix Another Thing podcast directory links","by":"me"},
     {"sha":"4d3ef2f2c0d5","date":"2026-11-10T21:15:10.000Z","subject":"Add All Things to the end of the sites strip","pr":22,"by":"me"},

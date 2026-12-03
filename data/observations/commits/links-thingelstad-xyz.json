@@ -2,9 +2,11 @@
   "kind": "commits",
   "repository": "jthingelstad/links.thingelstad.xyz",
   "url": "https://github.com/jthingelstad/links.thingelstad.xyz",
-  "observedAt": "2026-12-02T08:58:20.135Z",
+  "observedAt": "2026-12-03T13:20:41.007Z",
   "branch": "main",
   "commits": [
+    {"sha":"8ebcced9b1e3","date":"2026-12-03T06:35:27.000Z","subject":"Nightly: sync and enrichment, 2026-12-03","by":"agent"},
+    {"sha":"0ee2da094053","date":"2026-12-02T12:34:36.000Z","subject":"Show a link saved with no title by its address","by":"agent","agents":["claude"]},
     {"sha":"fe4a56a26128","date":"2026-12-02T06:35:29.000Z","subject":"Nightly: sync and enrichment, 2026-12-02","by":"agent"},
     {"sha":"ea88d08ed8fd","date":"2026-12-01T12:25:50.000Z","subject":"Move cross-spawn to 7.1.2 so the audit gate passes again","by":"agent","agents":["claude"]},
     {"sha":"2c6aa02cd23e","date":"2026-12-01T06:39:41.000Z","subject":"Nightly: sync and enrichment, 2026-12-01","by":"agent"},
