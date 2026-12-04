@@ -2,15 +2,15 @@
   "kind": "github",
   "repository": "jthingelstad/sync.thingelstad.xyz",
   "url": "https://github.com/jthingelstad/sync.thingelstad.xyz",
-  "observedAt": "2026-11-29T19:13:25.471Z",
+  "observedAt": "2026-12-04T19:42:43.977Z",
   "repositoryCreatedAt": "2026-10-26T21:53:11.000Z",
   "archived": false,
   "description": "The sync page: what each of Jamie Thingelstad's systems holds, how far behind each hop runs",
   "stars": 1,
   "forks": 0,
   "languages": [
-    { "name": "JavaScript", "bytes": 515522 },
-    { "name": "HTML", "bytes": 78105 },
+    { "name": "JavaScript", "bytes": 515573 },
+    { "name": "HTML", "bytes": 78671 },
     { "name": "CSS", "bytes": 53073 },
     { "name": "Mermaid", "bytes": 22114 }
   ],
@@ -19,17 +19,18 @@
     {
       "path": null,
       "branch": "main",
-      "since": "2026-08-01T00:00:00.000Z",
-      "until": "2026-11-29T19:13:25.471Z",
-      "count": 106,
+      "since": "2026-09-01T00:00:00.000Z",
+      "until": "2026-12-04T19:42:43.977Z",
+      "count": 108,
       "complete": true,
       "months": [
         { "month": "2026-10", "count": 92 },
-        { "month": "2026-11", "count": 14 }
+        { "month": "2026-11", "count": 14 },
+        { "month": "2026-12", "count": 2 }
       ],
       "latestCommit": {
-        "date": "2026-11-29T16:39:56.000Z",
-        "url": "https://github.com/jthingelstad/sync.thingelstad.xyz/commit/6a1e8258d7c1ba270ef64c14217bf123225a38f2"
+        "date": "2026-12-03T14:04:51.000Z",
+        "url": "https://github.com/jthingelstad/sync.thingelstad.xyz/commit/94b8a23cf811687ed159ae5a68aae85db3025590"
       }
     }
   ]
