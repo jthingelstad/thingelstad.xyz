@@ -2,14 +2,14 @@
   "kind": "github",
   "repository": "jthingelstad/elixir-mcp",
   "url": "https://github.com/jthingelstad/elixir-mcp",
-  "observedAt": "2026-12-03T13:20:41.007Z",
+  "observedAt": "2026-12-04T19:42:43.977Z",
   "repositoryCreatedAt": "2026-09-03T14:18:34.000Z",
   "archived": false,
   "description": "Clash Royale history recorder + remote MCP server. Unofficial; not endorsed by Supercell.",
   "stars": 2,
   "forks": 0,
   "languages": [
-    { "name": "JavaScript", "bytes": 14644367 },
+    { "name": "JavaScript", "bytes": 14651535 },
     { "name": "TypeScript", "bytes": 1541966 },
     { "name": "CSS", "bytes": 317871 },
     { "name": "Nunjucks", "bytes": 92521 },
@@ -24,7 +24,7 @@
       "path": null,
       "branch": "main",
       "since": "2026-09-01T00:00:00.000Z",
-      "until": "2026-12-03T13:20:41.007Z",
+      "until": "2026-12-04T19:42:43.977Z",
       "count": 288,
       "complete": false,
       "months": [
@@ -40,7 +40,7 @@
       "path": "packages/clan",
       "branch": "main",
       "since": "2026-09-01T00:00:00.000Z",
-      "until": "2026-12-03T13:20:41.007Z",
+      "until": "2026-12-04T19:42:43.977Z",
       "count": 151,
       "complete": true,
       "months": [
@@ -56,7 +56,7 @@
       "path": "packages/clan-engine",
       "branch": "main",
       "since": "2026-09-01T00:00:00.000Z",
-      "until": "2026-12-03T13:20:41.007Z",
+      "until": "2026-12-04T19:42:43.977Z",
       "count": 112,
       "complete": true,
       "months": [
@@ -72,7 +72,7 @@
       "path": "packages/clan-state",
       "branch": "main",
       "since": "2026-09-01T00:00:00.000Z",
-      "until": "2026-12-03T13:20:41.007Z",
+      "until": "2026-12-04T19:42:43.977Z",
       "count": 30,
       "complete": true,
       "months": [
@@ -88,7 +88,7 @@
       "path": "packages/clan-web",
       "branch": "main",
       "since": "2026-09-01T00:00:00.000Z",
-      "until": "2026-12-03T13:20:41.007Z",
+      "until": "2026-12-04T19:42:43.977Z",
       "count": 126,
       "complete": true,
       "months": [

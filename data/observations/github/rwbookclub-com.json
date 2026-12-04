@@ -2,14 +2,14 @@
   "kind": "github",
   "repository": "jthingelstad/rwbookclub.com",
   "url": "https://github.com/jthingelstad/rwbookclub.com",
-  "observedAt": "2026-12-01T00:03:26.140Z",
+  "observedAt": "2026-12-04T19:42:43.977Z",
   "repositoryCreatedAt": "2026-04-09T23:16:42.000Z",
   "archived": false,
   "description": "Monorepo for the R/W Book Club: the public website, the shared knowledge corpus, and Oliver — the club's Discord agent.",
   "stars": 1,
   "forks": 0,
   "languages": [
-    { "name": "Python", "bytes": 1554659 },
+    { "name": "Python", "bytes": 1567760 },
     { "name": "JavaScript", "bytes": 125274 },
     { "name": "Nunjucks", "bytes": 61968 },
     { "name": "HTML", "bytes": 52461 },
@@ -27,34 +27,36 @@
       "path": null,
       "branch": "main",
       "since": "2026-09-01T00:00:00.000Z",
-      "until": "2026-12-01T00:03:26.140Z",
-      "count": 36,
+      "until": "2026-12-04T19:42:43.977Z",
+      "count": 40,
       "complete": true,
       "months": [
         { "month": "2026-09", "count": 10 },
         { "month": "2026-10", "count": 18 },
-        { "month": "2026-11", "count": 8 }
+        { "month": "2026-11", "count": 8 },
+        { "month": "2026-12", "count": 4 }
       ],
       "latestCommit": {
-        "date": "2026-11-05T22:44:01.000Z",
-        "url": "https://github.com/jthingelstad/rwbookclub.com/commit/d618495ac78cb612048edf144dfa0366d0d24945"
+        "date": "2026-12-04T12:41:35.000Z",
+        "url": "https://github.com/jthingelstad/rwbookclub.com/commit/1ce17b469a6ad5de7718152d2095eaa64a0ede22"
       }
     },
     {
       "path": "agent",
       "branch": "main",
       "since": "2026-09-01T00:00:00.000Z",
-      "until": "2026-12-01T00:03:26.140Z",
-      "count": 11,
+      "until": "2026-12-04T19:42:43.977Z",
+      "count": 14,
       "complete": true,
       "months": [
         { "month": "2026-09", "count": 5 },
         { "month": "2026-10", "count": 5 },
-        { "month": "2026-11", "count": 1 }
+        { "month": "2026-11", "count": 1 },
+        { "month": "2026-12", "count": 3 }
       ],
       "latestCommit": {
-        "date": "2026-11-02T14:27:47.000Z",
-        "url": "https://github.com/jthingelstad/rwbookclub.com/commit/b69694eb066fb6f7ed6dc66b196c7bd09510f495"
+        "date": "2026-12-04T12:41:35.000Z",
+        "url": "https://github.com/jthingelstad/rwbookclub.com/commit/1ce17b469a6ad5de7718152d2095eaa64a0ede22"
       }
     }
   ]

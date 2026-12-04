@@ -2,9 +2,11 @@
   "kind": "commits",
   "repository": "jthingelstad/sync.thingelstad.xyz",
   "url": "https://github.com/jthingelstad/sync.thingelstad.xyz",
-  "observedAt": "2026-11-29T19:13:25.471Z",
+  "observedAt": "2026-12-04T19:42:43.977Z",
   "branch": "main",
   "commits": [
+    {"sha":"94b8a23cf811","date":"2026-12-03T14:04:51.000Z","subject":"Record the flow-map deploy of 2026-12-03","by":"agent","agents":["claude"]},
+    {"sha":"72f31f8f0bc7","date":"2026-12-03T14:01:38.000Z","subject":"Vendor the flow map: Otto's daily round starts the Librarian's round","by":"agent","agents":["claude"]},
     {"sha":"6a1e8258d7c1","date":"2026-11-29T16:39:56.000Z","subject":"Plan: step 8's two open destination pull requests are closed","by":"agent","agents":["claude"]},
     {"sha":"652a6d7cb000","date":"2026-11-12T16:30:57.000Z","subject":"Record the status.json CORS deploy of 2026-11-12","by":"agent","agents":["claude"]},
     {"sha":"9b735d54bff1","date":"2026-11-12T16:27:38.000Z","subject":"Shorten the status.json headers policy comment to fit CloudFront (#39)","pr":39,"by":"agent","agents":["claude"]},

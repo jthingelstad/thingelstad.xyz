@@ -1,11 +1,11 @@
 {
   "kind": "web",
   "url": "https://www.thingelstad.com/",
-  "observedAt": "2026-12-01T00:03:26.140Z",
+  "observedAt": "2026-12-04T19:42:43.977Z",
   "sitemap": {
     "url": "https://www.thingelstad.com/sitemap.xml",
-    "pages": 10520,
-    "newestModified": "2026-11-28T01:44:18.000Z",
+    "pages": 10521,
+    "newestModified": "2026-12-04T01:38:11.000Z",
     "months": [
       { "month": "2026-01", "count": 51 },
       { "month": "2026-02", "count": 45 },
@@ -17,7 +17,8 @@
       { "month": "2026-08", "count": 19 },
       { "month": "2026-09", "count": 34 },
       { "month": "2026-10", "count": 56 },
-      { "month": "2026-11", "count": 22 }
+      { "month": "2026-11", "count": 22 },
+      { "month": "2026-12", "count": 1 }
     ],
     "complete": true
   },
@@ -25,10 +26,11 @@
     "url": "https://www.thingelstad.com/feed.json",
     "title": "Jamie Thingelstad",
     "items": 25,
-    "newestPublished": "2026-11-28T01:44:18.000Z",
+    "newestPublished": "2026-12-04T01:38:11.000Z",
     "months": [
-      { "month": "2026-10", "count": 3 },
-      { "month": "2026-11", "count": 22 }
+      { "month": "2026-10", "count": 2 },
+      { "month": "2026-11", "count": 22 },
+      { "month": "2026-12", "count": 1 }
     ]
   }
 }

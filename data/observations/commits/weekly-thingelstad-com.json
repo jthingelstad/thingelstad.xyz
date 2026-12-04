@@ -2,9 +2,10 @@
   "kind": "commits",
   "repository": "jthingelstad/weekly.thingelstad.com",
   "url": "https://github.com/jthingelstad/weekly.thingelstad.com",
-  "observedAt": "2026-12-03T13:20:41.007Z",
+  "observedAt": "2026-12-04T19:42:43.977Z",
   "branch": "main",
   "commits": [
+    {"sha":"f044290429c9","date":"2026-12-03T15:27:38.000Z","subject":"Refresh librarian graph","by":"me"},
     {"sha":"dc348a72bcc3","date":"2026-12-03T13:00:26.000Z","subject":"Refresh librarian graph","by":"me"},
     {"sha":"31080ac61c04","date":"2026-12-02T18:48:30.000Z","subject":"Refresh librarian graph","by":"me"},
     {"sha":"b715c9e6f6a0","date":"2026-12-02T18:47:33.000Z","subject":"Forms: wait while a resend is out; a late checkbox is asked for","by":"agent","agents":["claude"]},
