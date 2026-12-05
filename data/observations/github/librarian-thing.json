@@ -2,7 +2,7 @@
   "kind": "github",
   "repository": "jthingelstad/librarian-thing",
   "url": "https://github.com/jthingelstad/librarian-thing",
-  "observedAt": "2026-12-03T13:20:41.007Z",
+  "observedAt": "2026-12-05T19:14:24.322Z",
   "repositoryCreatedAt": "2026-06-03T23:21:50.000Z",
   "archived": false,
   "description": "Studio — the brain behind Jamie Thingelstad's publishing: capture, research, the editorial source of truth, the production pipeline, and the authoring agents. Downstream surfaces (blog, newsletter, podcast, Thingy) consume what it produces.",
@@ -22,17 +22,17 @@
       "path": null,
       "branch": "main",
       "since": "2026-09-01T00:00:00.000Z",
-      "until": "2026-12-03T13:20:41.007Z",
+      "until": "2026-12-05T19:14:24.322Z",
       "count": 296,
       "complete": false,
       "months": [
-        { "month": "2026-10", "count": 209 },
+        { "month": "2026-10", "count": 208 },
         { "month": "2026-11", "count": 84 },
-        { "month": "2026-12", "count": 3 }
+        { "month": "2026-12", "count": 4 }
       ],
       "latestCommit": {
-        "date": "2026-12-02T18:51:07.000Z",
-        "url": "https://github.com/jthingelstad/librarian-thing/commit/e0f8902f2cbf8d679d86a049685b5f0bb3b52bde"
+        "date": "2026-12-05T19:11:08.000Z",
+        "url": "https://github.com/jthingelstad/librarian-thing/commit/3bba51878f80b21664217a92febb42e8c54c0a38"
       }
     }
   ]

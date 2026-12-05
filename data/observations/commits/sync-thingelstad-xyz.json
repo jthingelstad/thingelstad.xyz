@@ -2,9 +2,11 @@
   "kind": "commits",
   "repository": "jthingelstad/sync.thingelstad.xyz",
   "url": "https://github.com/jthingelstad/sync.thingelstad.xyz",
-  "observedAt": "2026-12-04T19:42:43.977Z",
+  "observedAt": "2026-12-05T19:14:24.322Z",
   "branch": "main",
   "commits": [
+    {"sha":"295b96cfa34c","date":"2026-12-05T12:38:01.000Z","subject":"Record the flows deploy of 2026-12-05","by":"agent","agents":["claude"]},
+    {"sha":"c84e8fa04905","date":"2026-12-05T12:35:14.000Z","subject":"Vendor the flows: hops 11 and 14 read held through the weekend hold","by":"agent","agents":["claude"]},
     {"sha":"94b8a23cf811","date":"2026-12-03T14:04:51.000Z","subject":"Record the flow-map deploy of 2026-12-03","by":"agent","agents":["claude"]},
     {"sha":"72f31f8f0bc7","date":"2026-12-03T14:01:38.000Z","subject":"Vendor the flow map: Otto's daily round starts the Librarian's round","by":"agent","agents":["claude"]},
     {"sha":"6a1e8258d7c1","date":"2026-11-29T16:39:56.000Z","subject":"Plan: step 8's two open destination pull requests are closed","by":"agent","agents":["claude"]},
