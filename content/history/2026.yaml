@@ -1,3 +1,62 @@
+- id: kubb-throwing-wood-iphone-1-9-0
+  date: 2026-12-03
+  kind: milestone
+  title: 'Kubb: Throwing Wood 1.9.0 for iPhone'
+  summary: 'Build 481, on engine 1.13.0, is in the App Store. It plays online with the web again, the aim it offers keeps the king out of the line, every pitch is flat, and Direct joins Clock and Linear in Settings. The Apple TV and Apple Vision Pro apps are still in Apple’s review.'
+  source: https://throwingwood.com/changelog/
+  things:
+    - kubb-throwing-wood-iphone
+- id: kubb-engine-1-13-0
+  date: 2026-12-02
+  kind: milestone
+  title: Kubb Engine 1.13.0
+  summary: 'The aim the game offers keeps the king out of a player’s line: kubbs thrown in start half a meter to one side of the middle, and a baton’s aim starts on the nearest field kubb that can be hit with the king clear. A scripted new player lost 26 of 180 matches to an early king before it and none after. Version 1.12.0, earlier that morning, measured again where a kubb thrown with spin comes to rest. The web game moves to it the same day as version 1.25.0.'
+  source: https://github.com/jthingelstad/kubb-engine/pull/125
+  things:
+    - kubb-engine
+    - kubb-throwing-wood-web
+- id: kubb-engine-1-11-0
+  date: 2026-12-02
+  kind: milestone
+  title: Kubb Engine 1.11.0
+  summary: 'Every pitch is flat. Two studies found that the slopes and bumps a pitch was given moved a drilled kubb no more than a change of 0.1 percent in the speed of the throw does. What sets one pitch apart is how its ground treats the wood: sand stops it, foam damps it, packed snow lets it slide and grass grips. The web game moves to it the same day as version 1.22.0.'
+  source: https://github.com/jthingelstad/kubb-engine/pull/119
+  things:
+    - kubb-engine
+    - kubb-throwing-wood-web
+- id: kubb-throwing-wood-apple-vision-pro
+  date: 2026-12-02
+  kind: development
+  title: 'Kubb: Throwing Wood is built for Apple Vision Pro'
+  summary: 'The iPhone app’s project gains a game for the headset. The pitch lies at life size on the floor of the room, or small on a table, and a player pinches a baton, swings underhand and opens the fingers, in a match against the computer in any of the nine scenes.'
+  source: https://github.com/jthingelstad/throwingwood-ios/pull/118
+  things:
+    - kubb-throwing-wood-iphone
+- id: kubb-throwing-wood-apple-tv
+  date: 2026-12-02
+  kind: development
+  title: 'Kubb: Throwing Wood is built for Apple TV'
+  summary: 'The iPhone app’s project gains an Apple TV app that only watches. The television starts a pitch and shows its code and a QR code, the players throw on their phones or on the web, and a throw that fells two kubbs or more, or the king, is played again at 0.4 of its speed.'
+  source: https://github.com/jthingelstad/throwingwood-ios/pull/119
+  things:
+    - kubb-throwing-wood-iphone
+- id: kubb-engine-1-10-0
+  date: 2026-12-01
+  kind: milestone
+  title: Kubb Engine 1.10.0
+  summary: 'The ground no longer changes during a match: the marks grass kept and the footprints and craters on Beach are gone. Beach is loose sand everywhere, the Court’s floor is a foam mat in place of acrylic, and Black & White plays on grass alone. From this version on, a minor version loads no match, save or replay made on an older one. The web game moves to it the next day as version 1.21.0.'
+  source: https://github.com/jthingelstad/kubb-engine/pull/117
+  things:
+    - kubb-engine
+    - kubb-throwing-wood-web
+- id: kubb-throwing-wood-web-direct
+  date: 2026-12-01
+  kind: development
+  title: 'Kubb: Throwing Wood on the web has a third way to throw'
+  summary: 'Version 1.19.0 adds Direct beside Clock and Linear: a player touches a target, draws back to see the likely flight, then swipes forward and lifts. Version 1.20.0, the same day, drops the engines of the 1.5 and 1.7 games, and the site carries one engine, the newest.'
+  source: https://github.com/jthingelstad/kubb.thingelstad.xyz/pull/201
+  things:
+    - kubb-throwing-wood-web
 - id: kubb-engine-1-9-0
   date: 2026-11-30
   kind: milestone
