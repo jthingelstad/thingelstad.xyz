@@ -60,7 +60,7 @@ story:
   introduction: Is the new issue in Thingy yet?
   engineering:
     - One AWS Lambda function on a half-hour EventBridge schedule reads a fact from each system and writes a scriptless HTML page, a status.json and a receipt per kind into a private S3 bucket that CloudFront serves.
-    - It reads only what each system already publishes, such as feeds, the metadata on the Librarian’s corpus objects in S3, Thingy’s health check, and the Linking Things MCP server. A system that publishes nothing shows as “no fact yet” rather than a guess.
+    - It reads only what each system already publishes, such as feeds, the metadata on the Librarian’s corpus objects in S3, Thingy’s health check, and Linking Things’ `sync-fact.json`. Until December 5, 2026 it asked the Linking Things MCP server, which was retired that day. A system that publishes nothing shows as “no fact yet” rather than a guess.
     - The hops themselves are a contract, a shared flows file that names every hop, what it moves, what starts it, the lag to expect and how to verify it. The page vendors the file and never invents a hop of its own.
     - Each hop reads fresh, moving, late, held or unknown. A hop with no fact at its source is measured from the next system down and says so.
     - The map is drawn at deploy time with Pele, the same renderer that draws the connection diagrams on this site, and colored on each run by the worst status of the kinds a hop moves.
