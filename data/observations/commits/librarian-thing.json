@@ -2,9 +2,10 @@
   "kind": "commits",
   "repository": "jthingelstad/librarian-thing",
   "url": "https://github.com/jthingelstad/librarian-thing",
-  "observedAt": "2026-12-03T13:20:41.007Z",
+  "observedAt": "2026-12-05T19:14:24.322Z",
   "branch": "main",
   "commits": [
+    {"sha":"3bba51878f80","date":"2026-12-05T19:11:08.000Z","subject":"get_source takes a saved page's own address (MCP 2.13.0)","by":"agent","agents":["claude"]},
     {"sha":"e0f8902f2cbf","date":"2026-12-02T18:51:07.000Z","subject":"Authorize page: the check's clock ends with its token, and a late checkbox is asked for","by":"agent","agents":["claude"]},
     {"sha":"83b2e6281b6b","date":"2026-12-02T18:25:10.000Z","subject":"MCP sign-in: the button follows the Turnstile widget, which is always shown","by":"agent","agents":["claude"]},
     {"sha":"d2f234b7f502","date":"2026-12-01T14:23:03.000Z","subject":"The blog round can restore the four posts WT Builder's write-back emptied","by":"agent","agents":["claude"]},

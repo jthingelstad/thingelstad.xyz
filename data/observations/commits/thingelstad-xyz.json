@@ -2,9 +2,11 @@
   "kind": "commits",
   "repository": "jthingelstad/thingelstad.xyz",
   "url": "https://github.com/jthingelstad/thingelstad.xyz",
-  "observedAt": "2026-12-02T08:58:20.135Z",
+  "observedAt": "2026-12-05T19:14:24.322Z",
   "branch": "main",
   "commits": [
+    {"sha":"ecb40f2c2942","date":"2026-12-05T02:19:05.000Z","subject":"Add seven history events for December 1 to 3","by":"agent","agents":["claude"]},
+    {"sha":"ca7af703cf28","date":"2026-12-05T02:19:05.000Z","subject":"Record Kubb's December 1 to 3, with artifacts, and Weekly Thing's first","by":"agent","agents":["claude"]},
     {"sha":"f89b50757909","date":"2026-12-02T03:40:26.000Z","subject":"Hold the notation diagram from the Planet Kubb Wiki","by":"agent","agents":["claude"]},
     {"sha":"4c6059eb4430","date":"2026-12-02T03:40:26.000Z","subject":"Hold Jamie's words from November 25 and the engine's changelog","by":"agent","agents":["claude"]},
     {"sha":"df7197d6c65c","date":"2026-12-02T03:40:26.000Z","subject":"Hold a record for Kubb: Pitchside, a new thing","by":"agent","agents":["claude"]},
