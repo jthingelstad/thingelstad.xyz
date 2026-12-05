@@ -1,6 +1,6 @@
 ---
 title: Kubb Engine
-summary: 'The rules, physics, notation and session of Kubb: Throwing Wood, as pure Lua. It was taken out of the Playdate game on November 17, 2026, and each release is a tag that the Playdate, web and iPhone games carry byte for byte. Version 1.0.0 came on November 22, 2026, and since version 1.1.0, two days later, it can also keep score of a real game.'
+summary: 'The rules, physics, notation and session of Kubb: Throwing Wood, as pure Lua. It was taken out of the Playdate game on November 17, 2026, and each release is a tag that the Playdate, web and iPhone games carry byte for byte. Version 1.0.0 came on November 22, 2026, and since version 1.1.0, two days later, it can also keep score of a real game. Since version 1.11.0, on December 2, 2026, every pitch is flat, and what sets one apart is how its ground treats the wood.'
 collection: Games
 status: active
 url: https://throwingwood.com/engine/
@@ -32,7 +32,7 @@ story:
     - Pure Lua 5.4 with no drawing, input, network or file access. A client brings those and talks to the engine through one call, kubbCall, with JSON in and out.
     - 'Three parts: the core (rules, physics, the throw, the computer thrower and the notation), the session (a practice pitch or a match behind that one call) and the room (a shared pitch’s document and who may act in it).'
     - Each release is a tag. A client copies a tagged release byte for byte and checks every file against the sha256 in that release’s engine.json, so a copy that drifts fails its own tests.
-    - The reference results are WebAssembly’s, from wasmoon 1.16.0 with musl’s math. Golden matches keep a hash after every action, 34 matches and 1,353 actions at 1.9.0, and a change that moves one needs a new minor version.
+    - The reference results are WebAssembly’s, from wasmoon 1.16.0 with musl’s math. Golden matches keep a hash after every action, 34 matches and 1,289 actions at 1.13.0, and a change that moves one needs a new minor version. From 1.10.0 a minor version loads no match, save or replay made on an older one.
     - Since 1.5.0 every copy of the engine in a shared match checks each action it is sent before applying it, and a match offered from outside is rebuilt from its start and its log.
     - Record mode, since 1.1.0, uses no physics. It keeps a real game’s state from a list of events a scorer enters, and an edit or an undo plays the list again from the setup.
     - A game may carry several engines, and each match runs on its own. A shared pitch plays on the newest version that the host and every player carry, so an older build can still join.
@@ -71,6 +71,9 @@ bundles:
   - id: version-1
     title: 'Versions 1.0.0 to 1.9.0'
     caption: Files from the engine’s repository at its tags v1.0.0, v1.1.0, v1.7.0 and v1.9.0, November 22 to 30, 2026, as they are there.
+  - id: version-1-13
+    title: 'Versions 1.10.0 to 1.13.0'
+    caption: Files from the engine’s repository at its tag v1.13.0, December 2, 2026, as they are there, and a chart drawn for this page from the figures in the release notes of version 1.12.0.
 artifacts:
   - file: engine-0.7.1.json
     bundle: releases
@@ -161,6 +164,24 @@ artifacts:
     caption: Every release of the engine, newest first, from 1.9.0 on November 30, 2026, back to 0.2.0 on November 17, each with what changed and why. Five of them quote Jamie’s own words on the change.
     date: '2026-11-30'
     source: https://github.com/jthingelstad/kubb-engine/blob/v1.9.0/CHANGELOG.md
+  - file: spun-drill-1.12.0.png
+    bundle: version-1-13
+    title: 'A spun drill, before and after 1.12.0'
+    caption: 'How far to one side a drilled kubb thrown with spin comes to rest from its mark, the largest mean of any spin, in seven scenes, on engine 1.11.0 in blue and 1.12.0 in orange. Park falls from 11.6 centimeters to 3.5, Snow from 8.8 to 1.6 and Mars from 53.4 to 10.0. The Court’s 7.1 is its drill with no spin; every spun one there is within 6.'
+    date: '2026-12-02'
+    source: https://github.com/jthingelstad/kubb-engine/pull/124
+  - file: engine-1.13.0.json
+    bundle: version-1-13
+    title: The manifest of 1.13.0
+    caption: The engine’s name and version, where its core, session and pitch were taken from, a sha256 for each of its 76 Lua files, and one for the whole engine as a single bundle.
+    date: '2026-12-02'
+    source: https://github.com/jthingelstad/kubb-engine/blob/v1.13.0/engine.json
+  - file: golden-hashes-1.13.0.json
+    bundle: version-1-13
+    title: The golden matches of 1.13.0
+    caption: 'The 34 golden matches of version 1.13.0, each with its name, its start, its turns, its winner and a hash after every action, 1,289 hashes in all. Court, Mars, Night and Beach have matches of their own, and one is a game kept in record mode.'
+    date: '2026-12-02'
+    source: https://github.com/jthingelstad/kubb-engine/blob/v1.13.0/tests/golden/hashes.json
 ---
 
 The Kubb Engine is Kubb: Throwing Wood with the screen taken away. It is pure Lua: the rules of a match, the physics of batons, kubbs and the king, the throw, the computer thrower, and the writer that saves every match in [Planet Kubb Notation](/things/planet-kubb-score/). It draws nothing, reads no buttons and touches no network or file. A game brings those, and asks the engine everything else through one call.
@@ -206,6 +227,12 @@ Three versions came on November 26. In 1.3.0 a person’s throw has no nerves, s
 On November 28 the engine began to check what it is sent. Version 1.4.2 turns away a move whose numbers make no sense. From 1.5.0 every copy of the engine in an online match checks that the sender may make the move, that a person’s throw is one the meter could make, and that the computer’s throw is the computer’s own ([the pull request](https://github.com/jthingelstad/kubb-engine/pull/73)). The throw to go can be thrown blind, each side committing its baton before either is shown. [Security and trust](#artifact-security-1.7.0.md) sets out what the engine checks and what it cannot. Version 1.7.0, late that day, gave the pieces the weight and the bevelled edges of a tournament set, so a square hit into kubbs standing close passes the blow down the line ([the pull request](https://github.com/jthingelstad/kubb-engine/pull/85)).
 
 Version 1.8.0, on November 29, gave each pitch ground of its own ([the pull request](https://github.com/jthingelstad/kubb-engine/pull/103)). Court is hard acrylic with boards round it, Mars has low gravity over dust, crust and rocks, and Snow replaces Minnesota for new matches. Grass gives under a landing and keeps the mark for later throws. Version 1.9.0, on November 30, did as much for Beach, where a baton or a kubb that lands moves the loose sand, and the craters and rims stay for the throws that come after ([the pull request](https://github.com/jthingelstad/kubb-engine/pull/115)). [Its golden matches](#artifact-golden-hashes-1.9.0.json) number 34, with a hash after each of 1,353 actions.
+
+Version 1.10.0, the next day, took the wear back out ([the pull request](https://github.com/jthingelstad/kubb-engine/pull/117)). The ground no longer changes during a match: the marks grass kept, the footprints and craters on Beach and the record of them in a saved match are gone, and the pitch at the last throw is the pitch at the first. Beach is loose sand everywhere. The Court’s floor is a foam mat 25 millimeters thick in place of acrylic, on which a drilled kubb travels a median 0.91 meters from where it lands to where it rests, against 1.59. Black & White plays on grass alone.
+
+Version 1.11.0, on December 2, made every pitch flat ([the pull request](https://github.com/jthingelstad/kubb-engine/pull/119)). Two studies had measured the slopes and bumps each pitch was given, and at their size they moved a drilled kubb no more than a change of 0.1 percent in the speed of the throw does. What sets one pitch apart from another is now how its ground treats the wood: sand stops it, foam damps it, packed snow lets it slide and grass grips. Mars keeps its rocks and the Court its boards. Kubbs and the king stand plumb. A throw also costs less to work out, 13.3 milliseconds for the opening baton on Park where it had taken 15.6.
+
+Two more versions came that day, both from a test of the iPhone game. Version 1.12.0 measured again where a kubb thrown with spin comes to rest, one spin at a time, from 48 throws for each cell of its tables ([the pull request](https://github.com/jthingelstad/kubb-engine/pull/124)). [The largest mean miss to one side](#artifact-spun-drill-1.12.0.png) fell from 11.6 centimeters to 3.5 on Park and from 53.4 to 10.0 on Mars. A beginner computer had thrown its baton to go as a helicopter 35.9 percent of the time, and now does so 0.8 percent of the time. Version 1.13.0 keeps the king out of a new player’s line ([the pull request](https://github.com/jthingelstad/kubb-engine/pull/125)). In the test, a first-time player who only swung with the aim the game offered lost on the second baton of the match, to a king felled too early. Kubbs thrown in now start half a meter to one side of the middle, and a baton’s aim starts on the nearest field kubb that can be hit with the king clear. A scripted new player lost 26 of 180 matches to an early king before the change and none after it. [Its manifest](#artifact-engine-1.13.0.json) lists 76 Lua files, and [its golden matches](#artifact-golden-hashes-1.13.0.json) number 34, with 1,289 actions. From 1.10.0 on, each of these versions loads no match, save or replay made on the one before it.
 
 Jamie, introducing the game on November 25: “I am serious about Kubb, and Throwing Wood is also serious about Kubb.” ([his post](https://www.thingelstad.com/2026/11/25/introducing-kubb-throwing-wood.html)). [The changelog](#artifact-changelog-1.9.0.md) keeps every release, 45 of them from 0.2.0 on November 17 to 1.9.0 on November 30.
 

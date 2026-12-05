@@ -1,6 +1,6 @@
 ---
 title: 'Kubb: Throwing Wood for iPhone'
-summary: 'Kubb: Throwing Wood as a native iPhone app, begun on November 17, 2026. It runs the Kubb Engine in Lua with musl’s math built in, so its throws match the web game’s hash for hash, and it plays on the same pitches. Since November 19 it plays on an iPad too, the same game on a bigger screen. It has been in the App Store since November 24, 2026, when Apple approved version 1.0.0, and version 1.4.0, on November 30, has nine pitches to play on.'
+summary: 'Kubb: Throwing Wood as a native iPhone app, begun on November 17, 2026. It runs the Kubb Engine in Lua with musl’s math built in, so its throws match the web game’s hash for hash, and it plays on the same pitches. Since November 19 it plays on an iPad too, the same game on a bigger screen. It has been in the App Store since November 24, 2026, when Apple approved version 1.0.0, and version 1.4.0, on November 30, has nine pitches to play on. Version 1.9.0, on December 3, runs engine 1.13.0. Since December 2 the same project also builds an app for Apple TV that only watches a match, and a game for Apple Vision Pro.'
 collection: Games
 status: active
 url: https://apps.apple.com/us/app/kubb-throwing-wood/id6836326990
@@ -47,6 +47,7 @@ story:
     - Online play is the web’s pitch server, spoken to over a Foundation WebSocket since build 162, so the app joins the same lobbies and the same matches as a browser.
     - The layout reads the window’s size, never the device’s. A window taller than 1.05 times its width is laid out upright and any other wide, so an iPad upright, on its side or in a resizable window gets one of the same two layouts as a phone.
     - Wood knocks on impact, and Core Haptics taps as the dial’s arm enters or leaves a target band and when the king falls; sound and haptics each have a switch.
+    - Since December 2, 2026, the project also builds an Apple TV app and an Apple Vision Pro app, on the same kit and the same engine, under the iPhone app’s bundle id and one App Store record. The TV has no throw controls. It makes a pitch by joining it as a player that never takes a side, so the pitch server makes it the host. The headset draws the pitch in RealityKit, and hand tracking turns a swing into the throw the iPhone’s Direct control sends.
   stack:
     - Swift
     - SwiftUI
@@ -56,6 +57,9 @@ story:
     - musl
     - Core Graphics
     - TestFlight
+    - tvOS 26
+    - visionOS 26
+    - RealityKit
   source: https://github.com/jthingelstad/throwingwood-ios
   sourceLabel: Read the app
   related:
@@ -87,6 +91,9 @@ bundles:
   - id: app-store
     title: In the App Store
     caption: The app’s icon and five of the pictures its repository keeps for the App Store, taken in the iOS simulator on an iPhone 17 Pro Max, with matches made up for them. Four were retaken for version 1.1.0 on November 27, 2026, and the Tournament picture is from November 29. Brave Birch is the pictures’ own name.
+  - id: version-1-9-0
+    title: 'Version 1.9.0, and the Apple TV'
+    caption: Five of the ten pictures the app’s repository keeps for the App Store at version 1.9.0, taken in the iOS simulator on an iPhone 17 Pro Max on December 2, 2026, with matches made up for them, and the Apple TV app’s Top Shelf picture, written by the app’s own icon tool that day. Brave Birch and Sleepy Oak are the pictures’ own names.
 artifacts:
   - file: aim-clock.png
     bundle: review-pictures
@@ -249,6 +256,42 @@ artifacts:
     caption: 'Turn 1, baton 1 of 2, a baton in the air on a tournament pitch. Numbered cards stand at the corners, more pitches are marked out beyond it, and a red and white tent is at the right.'
     date: '2026-11-29'
     source: https://github.com/jthingelstad/throwingwood-ios/blob/main/docs/store/iphone-17-pro-max-5-tournament.png
+  - file: store-1.9.0-double.png
+    bundle: version-1-9-0
+    title: 'A double, in slow motion'
+    caption: '“TURN 9 · BATON 1 OF 6 · 4 FIELD KUBBS” in the Park, with Brave Birch throwing and the count at 3 and 7. Under SLOW MOTION one baton takes two field kubbs down, and the picture says KLAK KLAK!'
+    date: '2026-12-02'
+    source: https://github.com/jthingelstad/throwingwood-ios/blob/8d8661d17d1d64ac54c75a7679863b1f9c21b9cb/docs/store/iphone-17-pro-max-2-double.png
+  - file: store-1.9.0-online.png
+    bundle: version-1-9-0
+    title: 'Watching a friend throw, online'
+    caption: '“TURN 1 · BATON 2 OF 2” and “Sleepy Oak throws”, with the count at 5 and 4. A card reads “1 DOWN” over POWER ON, ARC ON, STEADY and STRAIGHT, HOLLER is beside it, a dashed arc marks the throw, and the clock is faded under the word WATCH.'
+    date: '2026-12-02'
+    source: https://github.com/jthingelstad/throwingwood-ios/blob/8d8661d17d1d64ac54c75a7679863b1f9c21b9cb/docs/store/iphone-17-pro-max-3-online.png
+  - file: store-1.9.0-mars.png
+    bundle: version-1-9-0
+    title: Mars
+    caption: 'Aiming on Mars, the clock wound back to FLICK! and 4 M, with ARC 7°, TILT 0 and STAND beside the pitch, and long shadows on the red ground.'
+    date: '2026-12-02'
+    source: https://github.com/jthingelstad/throwingwood-ios/blob/8d8661d17d1d64ac54c75a7679863b1f9c21b9cb/docs/store/iphone-17-pro-max-6-mars.png
+  - file: store-1.9.0-court.png
+    bundle: version-1-9-0
+    title: The Court
+    caption: '“TURN 1 · BATON 1 OF 2” on the Court, with the count at 5 and 5. A baton is in the air over the blue mat, low boards run round the floor, the king stands in a white circle and SKIP is at the foot.'
+    date: '2026-12-02'
+    source: https://github.com/jthingelstad/throwingwood-ios/blob/8d8661d17d1d64ac54c75a7679863b1f9c21b9cb/docs/store/iphone-17-pro-max-7-court.png
+  - file: store-1.9.0-snow.png
+    bundle: version-1-9-0
+    title: Snow
+    caption: 'A baton drives into a row of field kubbs with blue tops in falling snow, in slow motion, and the picture says TOK! Pines and a birch stand behind the pitch, whose lines are blue.'
+    date: '2026-12-02'
+    source: https://github.com/jthingelstad/throwingwood-ios/blob/8d8661d17d1d64ac54c75a7679863b1f9c21b9cb/docs/store/iphone-17-pro-max-8-snow.png
+  - file: tv-top-shelf.png
+    bundle: version-1-9-0
+    title: 'The Apple TV app’s Top Shelf picture'
+    caption: 'The picture an Apple TV shows across the top of its home screen when the app is chosen, 2,320 pixels by 720: the king’s crown, close up, on the Park’s grass under a pale sky.'
+    date: '2026-12-02'
+    source: https://github.com/jthingelstad/throwingwood-ios/blob/8d8661d17d1d64ac54c75a7679863b1f9c21b9cb/ThrowingWoodTV/Assets.xcassets/App%20Icon%20%26%20Top%20Shelf%20Image.brandassets/Top%20Shelf%20Image%20Wide.imageset/TopShelfImageWide%401x.png
 ---
 
 Kubb: Throwing Wood for iPhone is the game Jamie began on the Playdate, made for a phone. It plays practice, a match against the computer, and matches on a shared pitch with friends, and a phone and a browser can play opposite sides of the same match. At the end of a match the score sheet is there in [Planet Kubb Notation](/things/planet-kubb-score/), with a rematch a button away.
@@ -276,5 +319,9 @@ Apple approved version 1.0.0, build 260, on November 24, 2026, and it went live 
 Version 1.1.0, build 294, on engine 1.4.1, took its place in the App Store on November 28 ([the pull request](https://github.com/jthingelstad/throwingwood-ios/pull/74)). A thrower picks Easy, Standard or Hard, which sets how wide the bars on the meter are. A match can start with the throw to go, and the computer’s turn is watched from the player’s own baseline, sped up or skipped. [The pictures for the App Store](#artifacts-app-store) were retaken for it.
 
 Version 1.4.0, build 359, on engine 1.8.1, reached the App Store on November 30 ([What’s new](https://throwingwood.com/changelog/)). It has nine pitches, with boards to bank a baton off on Court and rocks and low gravity on Mars, grass that keeps the marks throws leave, and a finished match’s score sheet shared with Kubb: Pitchside.
+
+On December 2 the app’s repository gained two more apps. One is for Apple TV, and it only watches ([the pull request](https://github.com/jthingelstad/throwingwood-ios/pull/119)). The television starts a pitch and shows its code and a QR code, the players throw on their phones or on the web, and the TV shows the match full screen. A throw that fells two kubbs or more, or the king, is played again at 0.4 of its speed. It can also watch any open game. [Its Top Shelf picture](#artifact-tv-top-shelf.png) is the king’s crown. The other is a game for Apple Vision Pro ([the pull request](https://github.com/jthingelstad/throwingwood-ios/pull/118)). The pitch lies at life size on the floor of the room, 5 meters by 8, or small on a table. A player pinches the baton waiting by the hand, swings underhand and opens the fingers, in a match against the computer or on the practice pitch, in any of the nine scenes. It had no play with friends when it was built. Both carry the iPhone app’s bundle id and share its one App Store record.
+
+Version 1.9.0, build 481, on engine 1.13.0, reached the App Store on December 3 ([What’s new](https://throwingwood.com/changelog/)). It plays online with the web again, which from December 2 ran engines the App Store’s version 1.4.0 did not have. The aim it offers keeps the king out of the line, every pitch is flat, each scene has its own ground, set and sounds, and Direct joins Clock and Linear in Settings. The Apple TV and Apple Vision Pro apps were still in Apple’s review that day ([the pull request](https://github.com/jthingelstad/kubb.thingelstad.xyz/pull/238)). [The pictures for the App Store](#artifacts-version-1-9-0) were taken again on December 2, ten for each of two iPhones and nine for an iPad ([the pull request](https://github.com/jthingelstad/throwingwood-ios/pull/142)). Among them are [a double in slow motion](#artifact-store-1.9.0-double.png), [a friend’s throw watched online](#artifact-store-1.9.0-online.png), [Mars](#artifact-store-1.9.0-mars.png), [the Court](#artifact-store-1.9.0-court.png) and [Snow](#artifact-store-1.9.0-snow.png).
 
 Its bundle id is `com.throwingwood.app`, at the game’s own domain, and its privacy page is [on throwingwood.com](https://throwingwood.com/privacy/). Every upload to TestFlight, and the App Store, is Jamie’s call.
