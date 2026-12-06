@@ -1,14 +1,14 @@
 {
   "kind": "web",
   "url": "https://thingelstad.xyz/",
-  "observedAt": "2026-12-05T19:14:24.322Z",
+  "observedAt": "2026-12-06T19:16:02.928Z",
   "sitemap": {
     "url": "https://thingelstad.xyz/sitemap.xml",
-    "pages": 125,
-    "newestModified": "2026-12-05T02:19:05.000Z",
+    "pages": 126,
+    "newestModified": "2026-12-06T17:20:53.000Z",
     "months": [
-      { "month": "2026-11", "count": 58 },
-      { "month": "2026-12", "count": 67 }
+      { "month": "2026-11", "count": 57 },
+      { "month": "2026-12", "count": 69 }
     ],
     "complete": true
   },
@@ -16,10 +16,10 @@
     "url": "https://thingelstad.xyz/feed.xml",
     "title": "Things I’ve built. History",
     "items": 30,
-    "newestPublished": "2026-12-03T12:00:00.000Z",
+    "newestPublished": "2026-12-06T12:00:00.000Z",
     "months": [
-      { "month": "2026-11", "count": 23 },
-      { "month": "2026-12", "count": 7 }
+      { "month": "2026-11", "count": 21 },
+      { "month": "2026-12", "count": 9 }
     ]
   }
 }

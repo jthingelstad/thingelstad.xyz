@@ -2,14 +2,14 @@
   "kind": "github",
   "repository": "jthingelstad/weekly.thingelstad.com",
   "url": "https://github.com/jthingelstad/weekly.thingelstad.com",
-  "observedAt": "2026-12-04T19:42:43.977Z",
+  "observedAt": "2026-12-06T19:16:02.928Z",
   "repositoryCreatedAt": "2026-04-07T23:18:30.000Z",
   "archived": false,
   "description": "Public website and archive for The Weekly Thing, Jamie Thingelstad's weekend newsletter since 2017 — a render surface of the Studio publishing brain.",
   "stars": 2,
   "forks": 2,
   "languages": [
-    { "name": "JavaScript", "bytes": 221991 },
+    { "name": "JavaScript", "bytes": 215531 },
     { "name": "Nunjucks", "bytes": 160402 },
     { "name": "CSS", "bytes": 98722 },
     { "name": "Makefile", "bytes": 1192 },
@@ -21,18 +21,18 @@
       "path": null,
       "branch": "main",
       "since": "2026-09-01T00:00:00.000Z",
-      "until": "2026-12-04T19:42:43.977Z",
-      "count": 287,
+      "until": "2026-12-06T19:16:02.928Z",
+      "count": 295,
       "complete": true,
       "months": [
         { "month": "2026-09", "count": 57 },
         { "month": "2026-10", "count": 152 },
         { "month": "2026-11", "count": 68 },
-        { "month": "2026-12", "count": 10 }
+        { "month": "2026-12", "count": 18 }
       ],
       "latestCommit": {
-        "date": "2026-12-03T15:27:38.000Z",
-        "url": "https://github.com/jthingelstad/weekly.thingelstad.com/commit/f044290429c9f18f57516dd101b4c30e3d2c5052"
+        "date": "2026-12-06T17:11:05.000Z",
+        "url": "https://github.com/jthingelstad/weekly.thingelstad.com/commit/ffadb784d1c1312128e0e4e53c64f5ec8f9709a4"
       }
     }
   ]

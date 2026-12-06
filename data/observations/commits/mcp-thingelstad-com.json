@@ -1,0 +1,29 @@
+{
+  "kind": "commits",
+  "repository": "jthingelstad/mcp.thingelstad.com",
+  "url": "https://github.com/jthingelstad/mcp.thingelstad.com",
+  "observedAt": "2026-12-06T19:16:02.928Z",
+  "branch": "main",
+  "commits": [
+    {"sha":"8d0e4235d166","date":"2026-12-06T17:14:14.000Z","subject":"Access log kept 24 months, like every site's","by":"agent","agents":["claude"]},
+    {"sha":"6ee86c745921","date":"2026-12-06T17:14:14.000Z","subject":"AGENTS.md: Turnstile is enforced","by":"agent","agents":["claude"]},
+    {"sha":"ae2109708c06","date":"2026-12-06T17:06:29.000Z","subject":"Tinylytics on the public pages; sites.json lists the MCP","by":"agent","agents":["claude"]},
+    {"sha":"b49a238d828e","date":"2026-12-06T17:00:53.000Z","subject":"Delete form: say leftover call rows are hidden and expire","by":"agent","agents":["claude"]},
+    {"sha":"8a243250fcdf","date":"2026-12-06T16:11:10.000Z","subject":"Security headers at the HTTP boundary; oversized bodies answer 413","by":"agent","agents":["claude"]},
+    {"sha":"153c95a24a89","date":"2026-12-06T16:11:10.000Z","subject":"Security headers from the server; one CloudFront headers policy","by":"agent","agents":["claude"]},
+    {"sha":"00bc59e500c4","date":"2026-12-06T15:57:16.000Z","subject":"Codex review: a tools/v1 400 is this server's bug, not an outage","by":"agent","agents":["claude"]},
+    {"sha":"63f91366f9bc","date":"2026-12-06T15:57:16.000Z","subject":"Codex review: an account deletion ends access first and always answers","by":"agent","agents":["claude"]},
+    {"sha":"92aff43b44ca","date":"2026-12-06T15:57:16.000Z","subject":"Codex review: a photo's redirects share one timeout","by":"agent","agents":["claude"]},
+    {"sha":"c3ea8c750812","date":"2026-12-06T15:57:16.000Z","subject":"Codex review: one upstream deadline per request; flow cookie renewed","by":"agent","agents":["claude"]},
+    {"sha":"3566bd012e39","date":"2026-12-06T15:57:16.000Z","subject":"Codex review: view_photo refunds bad arguments and host outages","by":"agent","agents":["claude"]},
+    {"sha":"8d6c7617a89b","date":"2026-12-06T15:57:16.000Z","subject":"Codex review: a failed continuation keeps the source's cut notice","by":"agent","agents":["claude"]},
+    {"sha":"2b68becd3803","date":"2026-12-06T15:57:16.000Z","subject":"Codex review: bounded remote reads; every connection revoked with its app","by":"agent","agents":["claude"]},
+    {"sha":"b89c1ccb820e","date":"2026-12-06T15:57:16.000Z","subject":"Codex review: refunds return to the windows charged; a deleted app's code is refused","by":"agent","agents":["claude"]},
+    {"sha":"c237836ca423","date":"2026-12-06T15:57:16.000Z","subject":"Codex review: queries read past expired rows; resource reads cost like tool calls","by":"agent","agents":["claude"]},
+    {"sha":"284c971b3ea2","date":"2026-12-06T15:57:16.000Z","subject":"AGENTS.md: how this server is built and run","by":"agent","agents":["claude"]},
+    {"sha":"9a209260a2bd","date":"2026-12-06T15:57:16.000Z","subject":"Infrastructure, build and deploy","by":"agent","agents":["claude"]},
+    {"sha":"5ee03a8fca25","date":"2026-12-06T15:57:16.000Z","subject":"The server: MCP, OAuth, accounts and pages","by":"agent","agents":["claude"]},
+    {"sha":"11399bfd63ce","date":"2026-12-06T14:55:40.000Z","subject":"Start mcp.thingelstad.com","by":"agent","agents":["claude"]}
+  ],
+  "tags": []
+}

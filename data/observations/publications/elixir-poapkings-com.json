@@ -2,8 +2,10 @@
   "kind": "publications",
   "url": "https://elixir.poapkings.com/",
   "feed": "https://elixir.poapkings.com/feed.xml",
-  "observedAt": "2026-12-03T13:20:41.007Z",
+  "observedAt": "2026-12-06T19:16:02.928Z",
   "items": [
+    {"url":"https://elixir.poapkings.com/updates/2026-12-06-your-2026-in-elixir","title":"Your 2026 in Elixir","date":"2026-12-06T12:00:00.000Z"},
+    {"url":"https://elixir.poapkings.com/updates/2026-12-06-your-clan-s-2026-in-elixir","title":"Your clan's 2026 in Elixir","date":"2026-12-06T12:00:00.000Z"},
     {"url":"https://elixir.poapkings.com/updates/2026-12-02-the-sign-in-check-is-on-the-page","title":"The sign-in check is on the page","date":"2026-12-02T12:00:00.000Z"},
     {"url":"https://elixir.poapkings.com/updates/2026-11-30-net-trophies-count-real-trophies-only","title":"Net trophies count real trophies only","date":"2026-11-30T12:00:00.000Z"},
     {"url":"https://elixir.poapkings.com/updates/2026-11-28-browsing-elixir-leaves-your-ai-s-limit-alone","title":"Browsing Elixir leaves your AI's limit alone","date":"2026-11-28T12:00:00.000Z"},

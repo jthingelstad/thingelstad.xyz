@@ -2,9 +2,10 @@
   "kind": "commits",
   "repository": "jthingelstad/escape.thingelstad.com",
   "url": "https://github.com/jthingelstad/escape.thingelstad.com",
-  "observedAt": "2026-11-06T17:57:07.187Z",
+  "observedAt": "2026-12-06T19:16:02.928Z",
   "branch": "main",
   "commits": [
+    {"sha":"e02183a90351","date":"2026-12-06T19:12:08.000Z","subject":"/rooms.json is a contract: version 1, its fields pinned","by":"agent","agents":["claude"]},
     {"sha":"a3a95d7ae9b9","date":"2026-11-06T13:15:14.000Z","subject":"Skip the redirect store when the map hasn't changed","pr":29,"by":"me"},
     {"sha":"bf430959b099","date":"2026-11-06T13:13:17.000Z","subject":"Skip the redirect store when the map hasn't changed","by":"agent","agents":["claude"]},
     {"sha":"e35d0e1800a5","date":"2026-11-05T19:30:48.000Z","subject":"Generate .env from 1Password references","pr":28,"by":"me"},

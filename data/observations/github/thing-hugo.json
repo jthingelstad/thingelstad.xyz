@@ -2,7 +2,7 @@
   "kind": "github",
   "repository": "jthingelstad/thing-hugo",
   "url": "https://github.com/jthingelstad/thing-hugo",
-  "observedAt": "2026-12-03T13:20:41.007Z",
+  "observedAt": "2026-12-06T19:16:02.928Z",
   "repositoryCreatedAt": "2026-04-20T03:24:21.000Z",
   "archived": false,
   "description": "",
@@ -19,17 +19,17 @@
       "path": null,
       "branch": "main",
       "since": "2026-09-01T00:00:00.000Z",
-      "until": "2026-12-03T13:20:41.007Z",
-      "count": 101,
+      "until": "2026-12-06T19:16:02.928Z",
+      "count": 102,
       "complete": true,
       "months": [
         { "month": "2026-10", "count": 85 },
         { "month": "2026-11", "count": 12 },
-        { "month": "2026-12", "count": 4 }
+        { "month": "2026-12", "count": 5 }
       ],
       "latestCommit": {
-        "date": "2026-12-02T18:52:55.000Z",
-        "url": "https://github.com/jthingelstad/thing-hugo/commit/6e885dd9c6b766886c5272b7ef17dff302e3914c"
+        "date": "2026-12-06T17:11:19.000Z",
+        "url": "https://github.com/jthingelstad/thing-hugo/commit/5d540d255d9ed55b69b981650f84f8ba71af02d8"
       }
     }
   ]

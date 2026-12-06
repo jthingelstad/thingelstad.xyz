@@ -2,9 +2,12 @@
   "kind": "commits",
   "repository": "jthingelstad/sync.thingelstad.xyz",
   "url": "https://github.com/jthingelstad/sync.thingelstad.xyz",
-  "observedAt": "2026-12-05T19:14:24.322Z",
+  "observedAt": "2026-12-06T19:16:02.928Z",
   "branch": "main",
   "commits": [
+    {"sha":"bd62a4eb9e8a","date":"2026-12-05T19:28:29.000Z","subject":"Record the links-fact deploy of 2026-12-05","by":"agent","agents":["claude"]},
+    {"sha":"25cca1637f24","date":"2026-12-05T19:23:58.000Z","subject":"Vendor the flows: Linking Things' fact names /sync-fact.json","by":"agent","agents":["claude"]},
+    {"sha":"3146eb292a37","date":"2026-12-05T19:23:58.000Z","subject":"Read Linking Things' facts from /sync-fact.json, not the MCP","by":"agent","agents":["claude"]},
     {"sha":"295b96cfa34c","date":"2026-12-05T12:38:01.000Z","subject":"Record the flows deploy of 2026-12-05","by":"agent","agents":["claude"]},
     {"sha":"c84e8fa04905","date":"2026-12-05T12:35:14.000Z","subject":"Vendor the flows: hops 11 and 14 read held through the weekend hold","by":"agent","agents":["claude"]},
     {"sha":"94b8a23cf811","date":"2026-12-03T14:04:51.000Z","subject":"Record the flow-map deploy of 2026-12-03","by":"agent","agents":["claude"]},

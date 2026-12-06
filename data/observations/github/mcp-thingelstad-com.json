@@ -1,0 +1,31 @@
+{
+  "kind": "github",
+  "repository": "jthingelstad/mcp.thingelstad.com",
+  "url": "https://github.com/jthingelstad/mcp.thingelstad.com",
+  "observedAt": "2026-12-06T19:16:02.928Z",
+  "repositoryCreatedAt": "2026-12-06T14:55:53.000Z",
+  "archived": false,
+  "description": "The thingelstad.com MCP: Jamie Thingelstad's archive for AI clients, at mcp.thingelstad.com",
+  "stars": 0,
+  "forks": 0,
+  "languages": [
+    { "name": "JavaScript", "bytes": 243462 },
+    { "name": "CSS", "bytes": 12762 }
+  ],
+  "release": null,
+  "activity": [
+    {
+      "path": null,
+      "branch": "main",
+      "since": "2026-09-01T00:00:00.000Z",
+      "until": "2026-12-06T19:16:02.928Z",
+      "count": 19,
+      "complete": true,
+      "months": [{ "month": "2026-12", "count": 19 }],
+      "latestCommit": {
+        "date": "2026-12-06T17:14:14.000Z",
+        "url": "https://github.com/jthingelstad/mcp.thingelstad.com/commit/8d0e4235d1664e06c6ba591ad43f96cafbc87dce"
+      }
+    }
+  ]
+}

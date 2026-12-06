@@ -2,9 +2,10 @@
   "kind": "commits",
   "repository": "jthingelstad/thing-hugo",
   "url": "https://github.com/jthingelstad/thing-hugo",
-  "observedAt": "2026-12-03T13:20:41.007Z",
+  "observedAt": "2026-12-06T19:16:02.928Z",
   "branch": "main",
   "commits": [
+    {"sha":"5d540d255d9e","date":"2026-12-06T17:11:19.000Z","subject":"Sync sites.json: the thingelstad.com MCP listed, out of the strip","by":"agent","agents":["claude"]},
     {"sha":"6e885dd9c6b7","date":"2026-12-02T18:52:55.000Z","subject":"2.0.46: the card's wait ends with its token, and a late checkbox is asked for","by":"agent","agents":["claude"]},
     {"sha":"732a54b633e3","date":"2026-12-02T18:29:30.000Z","subject":"Keep the address a press checked for its subscribe and follow-ups","by":"agent","agents":["claude"]},
     {"sha":"2c915d9d2ee3","date":"2026-12-02T18:29:30.000Z","subject":"Draw the card's widget when Cloudflare's script comes late","by":"agent","agents":["claude"]},
