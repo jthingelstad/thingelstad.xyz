@@ -33,7 +33,7 @@ sources:
 connections:
   - to: thingy
     label: serves the archive tools of
-    detail: The tools are the Librarian’s, the archive system behind Thingy, and Thingy’s chat answers from the same ones. The MCP began inside the Librarian on August 29, 2026 and moved out into its own project on December 6, 2026, with accounts of its own.
+    detail: The tools are the Librarian’s, the archive system behind Thingy, and Thingy’s chat answers from the same ones, all but the saved links, which since December 6, 2026 only the MCP reads. The MCP began inside the Librarian on August 29, 2026 and moved out into its own project on December 6, 2026, with accounts of its own.
     source: https://github.com/jthingelstad/mcp.thingelstad.com
   - to: weekly-thing
     label: is open to subscribers of
