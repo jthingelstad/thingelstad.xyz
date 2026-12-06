@@ -55,6 +55,10 @@ connections:
     label: answers questions about
     detail: Every thing in this registry is a source in the MCP, as thing- and the thing’s id, with thing-index listing them all.
     source: https://mcp.thingelstad.com/
+  - to: escaping-things
+    label: answers questions about
+    detail: Since December 6, 2026, three tools of the MCP’s own, escape_rooms, escape_room and escape_stats, read every room the escape room team has played, with its players, result and reviews, from the site’s open data file, /rooms.json, and work out what its stats page shows.
+    source: https://github.com/jthingelstad/mcp.thingelstad.com/pull/6
 story:
   color: '#2f5d7c'
   introduction: The archive, for any AI that speaks MCP.
@@ -62,7 +66,8 @@ story:
     - One AWS Lambda function behind CloudFront serves the protocol, the sign-in and the pages, and one DynamoDB table holds the accounts, the connections and the call record.
     - It speaks the 2026-07-28 revision of the Model Context Protocol over Streamable HTTP, and still answers clients that start with initialize on the 2025 revisions.
     - Sign-in is OAuth 2.1. A client names itself with a Client ID Metadata Document or registers on its own, and a reader proves a Weekly Thing subscription with a six-digit code sent from mcp@thingelstad.com through Amazon SES.
-    - The tools stay the Librarian’s. The MCP lists and calls them over a versioned contract signed with AWS IAM, so a change to a tool reaches every client with no deploy of the MCP.
+    - The archive tools stay the Librarian’s. The MCP lists and calls them over a versioned contract signed with AWS IAM, so a change to a tool reaches every client with no deploy of the MCP.
+    - The Escaping Things tools are the MCP’s own. They read the escape room site’s /rooms.json, a file with a version number that both sides keep in step, and hold it in memory for fifteen minutes.
     - For each call the record keeps the tool, the names of its arguments but never their values, the outcome and the app, for 45 days, and the reader sees it on the account page.
   stack:
     - Node
@@ -85,10 +90,12 @@ story:
     - What does it keep about my calls?
 ---
 
-The thingelstad.com MCP is Jamie’s public archive as tools for an AI. A reader adds one address, `https://mcp.thingelstad.com/mcp`, to Claude, ChatGPT, Claude Code, Codex or any other MCP client, and their AI can then search and read The Weekly Thing, the blog, the Another Thing podcast, Linking Things and this registry, count and trace a topic across the years, look at the archive’s photos, and link to every source it uses. It only reads.
+The thingelstad.com MCP is Jamie’s public archive as tools for an AI. A reader adds one address, `https://mcp.thingelstad.com/mcp`, to Claude, ChatGPT, Claude Code, Codex or any other MCP client, and their AI can then search and read The Weekly Thing, the blog, the Another Thing podcast, Linking Things and this registry, count and trace a topic across the years, look at the archive’s photos, look up the rooms Jamie’s escape room team has played, and link to every source it uses. It only reads.
 
 It is for Weekly Thing subscribers, free or paid. They sign in with the address they subscribe with and a six-digit code from `mcp@thingelstad.com`, with no password, and the [connect page](https://mcp.thingelstad.com/connect/?ref=xyz-thing) has the steps for each client. Each reader gets 500 calls a day, and Supporting Members twice that. For each call the server keeps when it came, which tool, the names of its arguments but not their values, the outcome and the app that made it, for 45 days, and the reader can see all of it on their account page.
 
 It began as part of Thingy. On August 29, 2026 the [Librarian](https://github.com/jthingelstad/librarian-thing), the archive system behind Thingy, started serving the tools Thingy answers from as an MCP server at `librarian.thingelstad.com/mcp`, with sign-in through Thingy’s accounts. The same day an AI agent ran [eight review rounds](https://github.com/jthingelstad/librarian-thing/blob/main/docs/REVIEW-2026-09-29-mcp-corpus.md) against the tools, and its findings fixed how they match words, the evidence they return and the size of their answers. The server took the name thingelstad.com MCP on December 5, 2026, the day Linking Things [retired its own MCP server](https://github.com/jthingelstad/links.thingelstad.xyz/pull/64) into it.
 
-On December 6, 2026 it became a project of its own at [mcp.thingelstad.com](https://mcp.thingelstad.com/?ref=xyz-thing), with its own [public repository](https://github.com/jthingelstad/mcp.thingelstad.com), accounts apart from Thingy’s, and pages that say what it is, how to connect and what [every tool](https://mcp.thingelstad.com/tools/?ref=xyz-thing) does. The tools themselves are still the Librarian’s: the MCP decides who may call and how often, and the Librarian decides what each tool does.
+On December 6, 2026 it became a project of its own at [mcp.thingelstad.com](https://mcp.thingelstad.com/?ref=xyz-thing), with its own [public repository](https://github.com/jthingelstad/mcp.thingelstad.com), accounts apart from Thingy’s, and pages that say what it is, how to connect and what [every tool](https://mcp.thingelstad.com/tools/?ref=xyz-thing) does. The archive tools are still the Librarian’s: the MCP decides who may call and how often, and the Librarian decides what each tool does.
+
+The same day it took on three tools of its own over a second source of data, its first besides the Librarian ([pull request 6](https://github.com/jthingelstad/mcp.thingelstad.com/pull/6)). `escape_rooms`, `escape_room` and `escape_stats` answer about [Escaping Things](https://thingelstad.xyz/things/escaping-things/), the escape room team of Tammy, Mazie, Tyler and Jamie: every room they have played, with its players, its result and each player’s review, and the numbers on the site’s [stats page](https://escape.thingelstad.com/stats/?ref=xyz-thing), worked out the same way. The tools read the site’s open data file, `/rooms.json`, which carries a version number so neither side changes its shape alone, and keep it for fifteen minutes. Played rooms only: no photos and no rooms still to come. Thingy does not answer from them.
