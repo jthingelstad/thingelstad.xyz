@@ -1,3 +1,21 @@
+- id: thingelstad-com-mcp-own-project
+  date: 2026-12-06
+  kind: milestone
+  title: The thingelstad.com MCP becomes its own project
+  summary: 'The MCP moves out of the Librarian to mcp.thingelstad.com, with its own public repository, accounts apart from Thingy’s, sign-in codes from mcp@thingelstad.com, and pages to connect a client and read every tool. The tools stay the Librarian’s, called over a signed contract.'
+  source: https://github.com/jthingelstad/mcp.thingelstad.com/pull/1
+  things:
+    - thingelstad-com-mcp
+    - thingy
+- id: thingelstad-com-mcp-launch
+  date: 2026-08-29
+  kind: launch
+  title: The archive opens to any MCP client
+  summary: 'The Librarian serves the tools Thingy answers from as an MCP server at librarian.thingelstad.com/mcp, with OAuth sign-in through Thingy’s accounts. The first client to use it found fourteen defects in the tools, fixed the same day.'
+  source: https://github.com/jthingelstad/librarian-thing/commit/991db7a0715f6be7db471d24a669d1ffbb17517e
+  things:
+    - thingelstad-com-mcp
+    - thingy
 - id: sync-retired
   date: 2026-12-05
   kind: retirement

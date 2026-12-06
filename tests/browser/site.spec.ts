@@ -205,7 +205,8 @@ test('All Things links every live thing straight to its site, in compact columns
     'Another Thing',
     'Linking Things',
     'Things I’ve built',
-    'Ask Thingy'
+    'Ask Thingy',
+    'thingelstad.com MCP'
   ]);
   expect(rows.map((row) => new URL(row.visit).searchParams.get('ref'))).toContain('xyz-all');
   for (const href of await page.locator('.all-group h2 a').evaluateAll((a) => a.map((x) => x.getAttribute('href'))))

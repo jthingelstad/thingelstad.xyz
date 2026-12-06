@@ -24,13 +24,13 @@ sources:
     role: website
     sitemap: https://thingy.thingelstad.com/sitemap.xml
   - kind: website
-    url: https://librarian.thingelstad.com/mcp
+    url: https://mcp.thingelstad.com/mcp
     role: mcp
   - kind: website
     url: https://thingy.thingelstad.com/about/
     role: reference
   - kind: website
-    url: https://thingy.thingelstad.com/connect/
+    url: https://mcp.thingelstad.com/connect/
     role: reference
   - kind: website
     url: https://www.thingelstad.com/2026/06/07/thingy-evolved.html
@@ -65,7 +65,7 @@ story:
     - Librarian’s Python corpus pipeline builds chunked, embedded indexes of every source, and a Node API on AWS Lambda answers from them.
     - Retrieval is hybrid. Keyword search with SQLite FTS5 and semantic embeddings are fused with reciprocal-rank fusion, then reranked. The embeddings and the rerank are Cohere models on Amazon Bedrock.
     - An agent loop running Claude through the Anthropic API plans tool calls, gathers evidence, and writes cited answers.
-    - The same tools are published as an MCP server with OAuth 2.1 sign-in, and a suite of more than 850 fixtures runs on every deploy.
+    - The same tools are published through the thingelstad.com MCP, its own project with OAuth 2.1 sign-in since December 2026, and a suite of more than 850 fixtures runs on every deploy.
     - Sign-in is by email, and the session lives in an HttpOnly cookie.
     - While a reader is signed in, the chat page also offers the archive tools to agents in the browser through WebMCP, in beta.
   stack:
@@ -103,7 +103,7 @@ Jamie previewed Thingy in [Weekly Thing 346](https://weekly.thingelstad.com/arch
 
 Behind Thingy is Librarian, a private archive API with no front end of its own. It holds working copies of every Weekly Thing issue, the blog posts pulled from Micro.blog, and the Another Thing episodes with their transcripts, and it builds the search indexes Thingy answers from. Its [repository](https://github.com/jthingelstad/librarian-thing) began as Studio, Jamie’s earlier publishing system. When publishing moved to WT Builder, what was left became Librarian. It also indexes this registry of things Jamie has built.
 
-The same tools Thingy uses are offered as an MCP server, the thingelstad.com MCP, at `librarian.thingelstad.com/mcp`. Weekly Thing subscribers can [connect Claude, ChatGPT, or another AI](https://thingy.thingelstad.com/connect/) to it and sign in with their email, with no password. The AI can then search the newsletter, blog, links, photos, and podcast, and link back to each source it uses. As described on [Thingy’s about page](https://thingy.thingelstad.com/about/), an AI agent spent eight review rounds trying to break the tools when the MCP server launched, and what it found shaped how matching works.
+The same tools Thingy uses are offered as an MCP server, the [thingelstad.com MCP](https://thingelstad.xyz/things/thingelstad-com-mcp/), at `mcp.thingelstad.com/mcp`. It began inside the Librarian and has been its own project, with its own sign-in, since December 6, 2026. Weekly Thing subscribers can [connect Claude, ChatGPT, or another AI](https://mcp.thingelstad.com/connect/?ref=xyz-thing) to it and sign in with their email, with no password. The AI can then search the newsletter, blog, links, photos, and podcast, and link back to each source it uses. As described on [Thingy’s about page](https://thingy.thingelstad.com/about/), an AI agent spent eight review rounds trying to break the tools when the MCP server launched, and what it found shaped how matching works.
 
 Since [Weekly Thing 350](https://weekly.thingelstad.com/archive/350/), Thingy also writes two sections of each issue: Supporting Membership and Echoes, which connects the week’s topics to earlier issues. That is as far as the writing goes, under [“my mandate that my words are my words and that AI isn’t writing for me”](https://thingelstad.xyz/interviews/session-3/#q18). Since November 2026 Thingy also keeps this site, as its builder and record keeper, in his own voice, and the [about page](https://thingelstad.xyz/about/) says how.
 
