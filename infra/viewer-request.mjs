@@ -4,7 +4,9 @@
 // with a dot are files and pass through. www.thingelstad.xyz answers with one redirect to the apex, already
 // in slash form. Redirects keep the query string as the viewer sent it. The pages the 2026 redesign merged answer
 // with one redirect to where they went, and a browser carries the #fragment across: /years/ reads a fragment that
-// names a year, a week or an event and goes on to that year's page.
+// names a year, a week or an event and goes on to that year's page. /things/librarian/ went to Thingy, which
+// took the Librarian in on October 20, 2026; nothing is deleted from the bucket, so its old page would otherwise
+// go on describing the MCP at its retired address.
 export const viewerRequestCode = `var apex = 'https://thingelstad.xyz';
 
 function search(querystring) {
@@ -24,6 +26,7 @@ function moved(location) {
 function renamed(path) {
   if (path === '/timeline/' || path === '/history/' || path === '/activity/') return '/years/';
   if (path === '/topics/') return '/things/';
+  if (path === '/things/librarian/') return '/things/thingy/';
   var topic = path.match(/^\\/topics\\/([a-z0-9-]+)\\/$/);
   return topic ? '/things/?topic=' + topic[1] : null;
 }

@@ -137,7 +137,9 @@ test('the viewer-request function serves directory indexes, adds the slash, and 
     ['/activity/', '/years/'],
     ['/topics/', '/things/'],
     ['/topics/agents/', '/things/?topic=agents'],
-    ['/topics/open-web', '/things/?topic=open-web']
+    ['/topics/open-web', '/things/?topic=open-web'],
+    ['/things/librarian/', '/things/thingy/'],
+    ['/things/librarian', '/things/thingy/']
   ])
     assert.equal(location(handler(request('thingelstad.xyz', path))), target, path);
   assert.equal(location(handler(request('www.thingelstad.xyz', '/activity'))), 'https://thingelstad.xyz/years/');
