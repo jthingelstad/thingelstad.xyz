@@ -19,7 +19,7 @@ All of these are in the zone stack.
 
 Keep both ACM CNAMEs for automatic renewal. Certificate ARN: `arn:aws:acm:us-east-1:<account>:certificate/15e8b7f8-91c7-433a-8618-9cbf2498baf5`. Do not pin CloudFront's transient addresses in fixed A/AAAA records. The former `jamie` ENS TXT record is absent; restore it (in the zone stack) only if that ENS subdomain is wanted again.
 
-The zone also holds the records for the other `thingelstad.xyz` sites (`sync`, `links`, `poap`, `nnxyz`), which their own repositories describe.
+The zone also holds the records for the other `thingelstad.xyz` sites (`links`, `poap`, `nnxyz`; `sync` until it retired on 2026-12-05), which their own repositories describe.
 
 ## DNSSEC
 
