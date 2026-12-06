@@ -1,3 +1,12 @@
+- id: sync-retired
+  date: 2026-12-05
+  kind: retirement
+  title: Sync retires
+  summary: Dagu and the daily dashboards had taken over what the page showed. Its Feedbin to Pinboard import moved into Linking Things as a Dagu job, and the shared flows file stays.
+  source: https://github.com/jthingelstad/links.thingelstad.xyz/pull/67
+  things:
+    - sync
+    - linking-things
 - id: kubb-throwing-wood-iphone-1-9-0
   date: 2026-12-03
   kind: milestone
@@ -493,7 +502,7 @@
   kind: launch
   title: Sync goes live
   summary: A page that shows what each of Jamie’s systems holds and how far behind each hop between them runs, built from a shared map of every flow.
-  source: https://sync.thingelstad.xyz/
+  source: https://github.com/jthingelstad/sync.thingelstad.xyz
   things:
     - sync
 - id: cards-everywhere
