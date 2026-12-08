@@ -2,9 +2,10 @@
   "kind": "commits",
   "repository": "jthingelstad/things4good.xyz",
   "url": "https://github.com/jthingelstad/things4good.xyz",
-  "observedAt": "2026-12-08T00:30:17.748Z",
+  "observedAt": "2026-12-08T22:23:23.451Z",
   "branch": "main",
   "commits": [
+    {"sha":"fa72ccd10c04","date":"2026-12-08T01:17:00.000Z","subject":"Share cards follow the sale's end","by":"agent","agents":["claude"]},
     {"sha":"f32b4a2d9e9c","date":"2026-12-07T23:39:52.000Z","subject":"Draw the whole site like the jar labels","by":"agent","agents":["claude"]},
     {"sha":"24cba40acd61","date":"2026-12-07T23:37:03.000Z","subject":"Hide kudos at zero; rename two share-card kickers","by":"agent","agents":["claude"]},
     {"sha":"f764a43c1339","date":"2026-12-07T23:34:50.000Z","subject":"Stop offering Golden Tickets once all six are sold","by":"agent","agents":["claude"]},

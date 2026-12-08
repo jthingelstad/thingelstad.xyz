@@ -2,7 +2,7 @@
   "kind": "github",
   "repository": "jthingelstad/mcp.thingelstad.com",
   "url": "https://github.com/jthingelstad/mcp.thingelstad.com",
-  "observedAt": "2026-12-08T00:30:17.748Z",
+  "observedAt": "2026-12-08T22:23:23.451Z",
   "repositoryCreatedAt": "2026-12-06T14:55:53.000Z",
   "archived": false,
   "description": "The thingelstad.com MCP: Jamie Thingelstad's archive for AI clients, at mcp.thingelstad.com",
@@ -18,13 +18,13 @@
       "path": null,
       "branch": "main",
       "since": "2026-09-01T00:00:00.000Z",
-      "until": "2026-12-08T00:30:17.748Z",
-      "count": 29,
+      "until": "2026-12-08T22:23:23.451Z",
+      "count": 30,
       "complete": true,
-      "months": [{ "month": "2026-12", "count": 29 }],
+      "months": [{ "month": "2026-12", "count": 30 }],
       "latestCommit": {
-        "date": "2026-12-06T23:58:25.000Z",
-        "url": "https://github.com/jthingelstad/mcp.thingelstad.com/commit/fb6158bca223b3cbb972f21d2a1d195e3bdc08fc"
+        "date": "2026-12-08T03:33:54.000Z",
+        "url": "https://github.com/jthingelstad/mcp.thingelstad.com/commit/6ece081ed5c55cc228c1c9ffe703445884dc6419"
       }
     }
   ]

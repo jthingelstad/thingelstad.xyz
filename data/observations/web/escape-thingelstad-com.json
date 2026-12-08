@@ -1,11 +1,11 @@
 {
   "kind": "web",
   "url": "https://escape.thingelstad.com/",
-  "observedAt": "2026-12-08T00:30:17.748Z",
+  "observedAt": "2026-12-08T22:23:23.451Z",
   "sitemap": {
     "url": "https://escape.thingelstad.com/sitemap.xml",
     "pages": 137,
-    "newestModified": "2026-12-07T23:10:00.000Z",
+    "newestModified": "2026-12-08T01:18:55.000Z",
     "months": [
       { "month": "2026-03", "count": 85 },
       { "month": "2026-04", "count": 3 },

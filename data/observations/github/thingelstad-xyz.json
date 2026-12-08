@@ -2,17 +2,17 @@
   "kind": "github",
   "repository": "jthingelstad/thingelstad.xyz",
   "url": "https://github.com/jthingelstad/thingelstad.xyz",
-  "observedAt": "2026-12-08T00:30:17.748Z",
+  "observedAt": "2026-12-08T22:23:23.451Z",
   "repositoryCreatedAt": "2026-10-13T16:41:47.000Z",
   "archived": false,
   "description": "Things I've built. Jamie Thingelstad's interactive project gallery.",
   "stars": 1,
   "forks": 0,
   "languages": [
-    { "name": "TypeScript", "bytes": 538125 },
+    { "name": "TypeScript", "bytes": 536373 },
     { "name": "JavaScript", "bytes": 293160 },
-    { "name": "Nunjucks", "bytes": 103697 },
-    { "name": "CSS", "bytes": 81530 }
+    { "name": "Nunjucks", "bytes": 102962 },
+    { "name": "CSS", "bytes": 80962 }
   ],
   "release": null,
   "activity": [
@@ -20,17 +20,17 @@
       "path": null,
       "branch": "main",
       "since": "2026-09-01T00:00:00.000Z",
-      "until": "2026-12-08T00:30:17.748Z",
-      "count": 166,
+      "until": "2026-12-08T22:23:23.451Z",
+      "count": 170,
       "complete": true,
       "months": [
         { "month": "2026-10", "count": 67 },
         { "month": "2026-11", "count": 80 },
-        { "month": "2026-12", "count": 19 }
+        { "month": "2026-12", "count": 23 }
       ],
       "latestCommit": {
-        "date": "2026-12-06T20:36:25.000Z",
-        "url": "https://github.com/jthingelstad/thingelstad.xyz/commit/23441c68b5bf2e6eb40be1b8d96a09f5e62352c2"
+        "date": "2026-12-08T03:19:33.000Z",
+        "url": "https://github.com/jthingelstad/thingelstad.xyz/commit/3a02e7a6f3819dcb192902b257b0b6480922ae4e"
       }
     }
   ]
