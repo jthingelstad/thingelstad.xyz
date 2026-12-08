@@ -38,7 +38,7 @@ eleventyComputed:
 {% endif %}{% if thing.artifacts | length %}<a class="toc-link" href="#artifacts"><span>Artifacts</span><span class="toc-count">{{ thing.artifacts | length }}</span></a>
 {% for bundle in thing.bundles %}<a class="toc-link toc-sub" href="#artifacts-{{ bundle.id }}"><span>{{ bundle.title }}</span><span class="toc-count">{{ bundle.artifacts | length }}</span></a>
 {% endfor %}{% endif %}{% if thing.activity %}<a class="toc-link" href="#activity"><span>Activity</span></a>
-{% endif %}{% if thing.sources | length %}<a class="toc-link" href="#sources"><span>Sources and evidence</span><span class="toc-count">{{ thing.sources | length }}</span></a>
+{% endif %}{% if thing.sources | length %}<a class="toc-link" href="#sources"><span>Sources</span><span class="toc-count">{{ thing.sources | length }}</span></a>
 {% endif %}{% if thing.connections | length or thing.inbound | length %}<a class="toc-link" href="#connections"><span>Connections</span><span class="toc-count">{{ (thing.connections | length) + (thing.inbound | length) }}</span></a>
 {% endif %}{% if thing.story and thing.story.related | length %}<a class="toc-link" href="#related"><span>Related</span><span class="toc-count">{{ thing.story.related | length }}</span></a>
 {% endif %}{% if thing.events | length %}<a class="toc-link" href="#history"><span>History</span><span class="toc-count">{{ thing.events | length }}</span></a>
