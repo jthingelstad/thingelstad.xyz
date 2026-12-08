@@ -50,7 +50,6 @@ story:
     - road-sign-math-2026
     - planet-kubb
     - open-loop
-  started: Played since 2005
   questions:
     - How did Road Sign Math start?
     - Why did the first Road Sign Math site move from a blog to a wiki?

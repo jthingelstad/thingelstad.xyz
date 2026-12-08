@@ -41,7 +41,7 @@ bundles:
     caption: Every version from the first test build to 0.9.7, as the game’s repository keeps them on November 19, 2026.
   - id: version-1
     title: 'Version 1, and the Catalog'
-    caption: The release notes at the game’s tag v1.1.1, November 27, 2026, the build Jamie sent to Panic, and the top of the game’s page on the Playdate games site as a browser 1280 pixels wide saw it on December 1, 2026.
+    caption: The release notes at the game’s tag v1.1.1, November 27, 2026, the build Jamie sent to Panic, and the top of the game’s page on the Playdate games site on December 1, 2026.
   - id: real-games
     title: Tuned against real games
     caption: The counts behind the computer’s throwing, from November 16, 2026. Each sets 150 recorded tournament games beside 150 matches the game played against itself with its full physics, both read from their game files and counted the same way.

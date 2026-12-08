@@ -50,7 +50,6 @@ story:
   questions:
     - How has the blog changed over time?
     - How does the blog connect to Weekly Thing?
-  started: Blogging since June 2004
 ---
 
 Jamie had a website before he had a blog. He [counts June 2, 2004](https://www.thingelstad.com/2025/01/12/if-i-was-born-and.html) as the blog’s official start, the date of its [first post](https://www.thingelstad.com/2004/06/02/expose-of-the.html), and the archive also holds posts dated as far back as 2000 that he added to it later. The habit has lasted more than 20 years and over 10,000 posts. The blog is personal and noncommercial, and it is the center of everything else on this site. He says so himself: it is [“probably the root of everything”](https://thingelstad.xyz/interviews/session-3/#q25) and [“the project that is the anchor of every other project”](https://thingelstad.xyz/interviews/session-3/#q25).

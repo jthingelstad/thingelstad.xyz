@@ -47,14 +47,13 @@ story:
     - yearly-thing-2025
     - thingy
     - another-thing
-  started: Published since 2017
   questions:
     - What is behind the publishing workflow?
     - How do Weekly Thing and Thingy connect?
 bundles:
   - id: site-december-2026
     title: 'The site, in December 2026'
-    caption: Captures of the live site on the evening of December 4, 2026, taken for this page by a browser 1280 pixels wide. Each is the top of its page.
+    caption: Captures of the live site on the evening of December 4, 2026. Each is the top of its page.
 artifacts:
   - file: archive.png
     bundle: site-december-2026

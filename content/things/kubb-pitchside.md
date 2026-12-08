@@ -57,7 +57,6 @@ story:
     - planet-kubb-score
     - kubb-throwing-wood-iphone
     - planet-kubb
-  started: Begun November 24, 2026
   questions:
     - How does a scorer fix a throw from three turns ago?
     - What comes out of a finished game?

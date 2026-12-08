@@ -69,7 +69,6 @@ story:
     - thingy
     - weekly-thing
     - linking-things
-  started: Live from October 26 to December 5, 2026
   questions:
     - Was the newest Weekly Thing in Thingy yet?
     - Which hop between Jamie’s systems was running late?

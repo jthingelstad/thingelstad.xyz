@@ -97,7 +97,7 @@ eleventyComputed:
     {%- if thing.screenshot.wayback %}
     <figcaption>{{ thing.screenshot.place }} as the <a href="{{ thing.screenshot.wayback }}">Internet Archive captured it</a> on {{ thing.screenshot.date | date }}.</figcaption>
     {%- else %}
-    <figcaption>{{ thing.screenshot.place }} on {{ thing.screenshot.date | date }}. The collector grabs {{ thing.screenshot.page }} once a month.</figcaption>
+    <figcaption>{{ thing.screenshot.place }} on {{ thing.screenshot.date | date }}.</figcaption>
     {%- endif %}
   </figure>
   {% endif %}
@@ -131,7 +131,7 @@ eleventyComputed:
       <dd><span class="status status-{{ thing.status }}">{{ thing.statusLabel }}</span> <span class="muted">{{ thing.statusDescription }}</span></dd>
       {% for row in site.timeline.rows %}{% if row.thing.id == thing.id %}
       <dt>Lifespan</dt>
-      <dd class="thing-lifespan">{{ row | lifespan(site.timeline) | safe }} <span class="muted">Across the years from {{ site.timeline.firstYear }} to {{ site.timeline.lastYear }}. Each dot is an event in its history.</span></dd>
+      <dd class="thing-lifespan">{{ row | lifespan(site.timeline) | safe }}</dd>
       {% endif %}{% endfor %}
       {% if thing.stories | length %}
       <dt>{{ 'Story' if (thing.stories | length) == 1 else 'Stories' }}</dt>
@@ -157,7 +157,7 @@ eleventyComputed:
       <dd class="proposals">{{ v.proposed | number }} proposed, {{ v.missed | number }} missed{% if v.orphaned %} and {{ v.orphaned | number }} orphaned{% endif %}{% if v.firstProposal %} since {{ v.firstProposal | day }}{% endif %} {{ v.months | sparkline("Blocks proposed per month, last twelve months") | safe }}{% if v.latestProposal %} <span class="muted">Latest proposed {{ v.latestProposal | day }}.</span>{% endif %}</dd>
       {% endif %}
       {% if thing.latest %}
-      <dt>Latest evidence</dt>
+      <dt>Last activity</dt>
       <dd>{% if thing.latest.url %}<a href="{{ thing.latest.url }}">{{ thing.latest.label }}</a>{% else %}{{ thing.latest.label }}{% endif %}, {{ thing.latest.date | day }}</dd>
       {% endif %}
     </dl>
@@ -227,22 +227,20 @@ eleventyComputed:
 
   {% if thing.sources | length %}
   <section class="sources" id="sources" data-pagefind-ignore>
-    <h2>Sources and evidence {{ permalink("sources", "Sources and evidence") }}</h2>
-    <p class="muted">Checked every day from GitHub, sitemaps, feeds, the Internet Archive, and Tinylytics. Evidence never sets a status. That is Jamie’s call.</p>
+    <h2>Sources {{ permalink("sources", "Sources") }}</h2>
     <ul class="source-list">
       {% for source in thing.sources %}
       <li class="source">
         {% if source.kind == 'github' %}
         <p class="source-head">
           <a href="https://github.com/{{ source.repository }}{% if source.path %}/tree/HEAD/{{ source.path }}{% endif %}">{{ source.repository }}{% if source.path %}/{{ source.path }}{% endif %}</a>
-          <span class="role">{{ source.role }}</span>
           {% if source.observation and source.observation.archived %}<span class="role">archived on GitHub</span>{% endif %}
         </p>
         {% if source.observation %}
         {% set o = source.observation %}
         {% if o.description %}<p class="source-description">{{ o.description }}</p>{% endif %}
         <ul class="evidence">
-          <li>Repository created {{ o.repositoryCreatedAt | day }} <span class="muted">(when the code started, not when it launched)</span></li>
+          <li>Repository created {{ o.repositoryCreatedAt | day }}</li>
           {% set reached = o | reach %}
           {% if reached %}<li>{{ reached }}</li>{% endif %}
           {% if o.languages | length %}<li>{{ o.languages | languages }}</li>{% endif %}
@@ -255,19 +253,17 @@ eleventyComputed:
           </li>
           {% endif %}
           {% endfor %}
-          <li class="muted">Observed {{ o.observedAt | day }}</li>
         </ul>
         {% endif %}
         {% else %}
         <p class="source-head">
           <a href="{{ source.url | ref("source") }}">{{ source.url | replace("https://", "") }}</a>
-          <span class="role">{{ source.role }}</span>
         </p>
         {% if source.observation or (source.captures and source.captures.firstCapture) or source.views %}
         {% set o = source.observation %}
         <ul class="evidence">
           {% if source.captures and source.captures.firstCapture %}
-          <li>First archived <a href="https://web.archive.org/web/{{ source.captures.firstCapture | replace("-", "") }}/{{ source.captures.url }}">{{ source.captures.firstCapture | day }}</a> by the Internet Archive <span class="muted">(existence evidence, not a launch date)</span></li>
+          <li>First archived <a href="https://web.archive.org/web/{{ source.captures.firstCapture | replace("-", "") }}/{{ source.captures.url }}">{{ source.captures.firstCapture | day }}</a> by the Internet Archive</li>
           {% endif %}
           {% if o and o.feed %}
           <li><a href="{{ o.feed.url }}">Feed</a>{% if o.feed.title %} “{{ o.feed.title }}”{% endif %}: {{ o.feed.items }} items{% if o.feed.newestPublished %}, newest {{ o.feed.newestPublished | day }}{% endif %}</li>
@@ -278,17 +274,19 @@ eleventyComputed:
           {% if source.views %}
           <li>{{ source.views.hits | number }} page views from {{ source.views.since | date }} to {{ source.views.until | date }}, counted by Tinylytics</li>
           {% endif %}
-          <li class="muted">Observed {{ (o or source.captures or source.views).observedAt | day }}</li>
         </ul>
         {% endif %}
         {% endif %}
       </li>
       {% endfor %}
     </ul>
+    {#- The chart shows only when the twelve months hold something: an empty one says nothing. #}
+    {% if thing.months | sum("count") %}
     <p class="activity">
       {{ thing.months | sparkline("Commits and publications in the last twelve months") | safe }}
       <span class="muted">Commits and publications per month, last twelve months.</span>
     </p>
+    {% endif %}
   </section>
   {% endif %}
 

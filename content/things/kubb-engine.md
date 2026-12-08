@@ -64,7 +64,7 @@ bundles:
     caption: Files from the engine’s repository at its tag v0.9.0, November 20, 2026, as they are there, and a chart drawn for this page from the table in its pull request.
   - id: engine-page
     title: The engine’s own page
-    caption: 'The top of throwingwood.com/engine/, as a browser saw it on the afternoon of November 20, 2026, 1280 pixels wide.'
+    caption: 'The top of throwingwood.com/engine/ on the afternoon of November 20, 2026.'
   - id: levels
     title: The computer’s levels
     caption: The count of November 17, 2026, once the computer’s three levels were set against the tournament games. The chart was drawn for this page from the figures in the engine’s notes.

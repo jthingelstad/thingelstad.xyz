@@ -60,7 +60,6 @@ story:
   related:
     - thingy
     - things-ive-built
-  started: Begun November 2026
   questions:
     - How did Thingy’s illustration become a model?
     - Which Scenes share the same skeleton?
