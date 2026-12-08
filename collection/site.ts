@@ -285,7 +285,7 @@ export type SiteInterview = Omit<Interview, 'questions'> & {
   next?: { page: string; name: string; session: number; title: string };
 };
 type SiteCollection = { name: string; things: SiteThing[] };
-export type TimelineRow = {
+type TimelineRow = {
   thing: SiteThing;
   start: number;
   end: number;

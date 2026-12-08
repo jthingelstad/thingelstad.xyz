@@ -1377,40 +1377,6 @@ h4:hover > .permalink,
   font-size: var(--jt-size-small);
 }
 
-.lifespan {
-  display: block;
-  flex: none;
-}
-
-.ls-track {
-  fill: var(--line);
-}
-
-.ls-bar,
-.ls-retired {
-  fill: var(--retired);
-}
-
-.ls-active {
-  fill: var(--active);
-}
-
-.ls-dormant {
-  fill: var(--dormant);
-}
-
-.ls-abandoned {
-  fill: var(--abandoned);
-}
-
-.ls-archived {
-  fill: var(--archived);
-}
-
-.ls-event {
-  fill: var(--ink);
-}
-
 /* The front page's status legend leads to the search, filtered by that status. */
 .legend a.status:hover {
   box-shadow: inset 0 0 0 1.5px currentcolor;
@@ -3556,13 +3522,6 @@ h4:hover > .permalink,
 .record .facts {
   max-width: 44rem;
   margin: 0;
-}
-
-.thing-lifespan {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px 12px;
 }
 
 .artifact-bundle.shelf {

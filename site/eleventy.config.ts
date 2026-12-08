@@ -3,15 +3,8 @@
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import markdownIt from 'markdown-it';
-import {
-  formatDate,
-  reach,
-  screenshotAsset,
-  type SiteModel,
-  type Timeline,
-  type TimelineRow
-} from '../collection/site';
-import { lifespan, sparkline } from '../collection/charts';
+import { formatDate, reach, screenshotAsset, type SiteModel } from '../collection/site';
+import { sparkline } from '../collection/charts';
 import type { MonthCount, ScreenshotObservation } from '../collection/schema';
 import { activitySummary, localDay, whoBar, yearColumns } from '../collection/activity';
 import { connectionDiagram } from '../collection/diagram';
@@ -134,7 +127,6 @@ export default function (eleventyConfig: EleventyConfig) {
   eleventyConfig.addFilter('sparkline', (months: MonthCount[], label: string, variant?: string) =>
     sparkline(months, label, variant)
   );
-  eleventyConfig.addFilter('lifespan', (row: TimelineRow, timeline: Timeline) => lifespan(row, timeline));
   eleventyConfig.addFilter('eventPage', eventPage);
   eleventyConfig.addFilter('weekPage', weekPage);
   eleventyConfig.addFilter('thing', (site: SiteModel, id: string) => site.things.find((t) => t.id === id));
