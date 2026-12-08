@@ -1,0 +1,10 @@
+{#- A thing as one line of its collection's list, an h-entry of the list's h-feed: name, summary, status and the
+    year it started. Active is the usual state, so only the other statuses are named (the thing page always says
+    it). /things/ narrows these lines by their data-filters; the front page shows the same lines unfiltered. #}
+<li class="thing-line h-entry" data-filter-item data-filters="{% for f in thing.filters %}{{ f.name }}:{{ f.value }} {% endfor %}">
+  <a class="p-author h-card" href="{{ owner.url }}" hidden>{{ owner.name }}</a>
+  <span class="thing-line-name"><a class="thing-line-title p-name u-url" href="{{ thing.page }}">{{ thing.title }}</a>{% if thing.gadget %}<span class="gadget-mark" title="Has a gadget: {{ thing.gadget.title }}">Gadget</span>{% endif %}</span>
+  <span class="thing-line-summary small p-summary" title="{{ thing.summary }}">{{ thing.summary }}</span>
+  <span class="thing-line-status">{% if thing.status != 'active' %}<span class="status-dot" title="{{ thing.statusDescription }}">{{ thing.statusLabel }}</span>{% endif %}</span>
+  <span class="meta thing-line-year">{% if thing.started %}<time datetime="{{ thing.started }}">{{ thing.started | truncate(4, true, "") }}</time>{% endif %}</span>
+</li>
