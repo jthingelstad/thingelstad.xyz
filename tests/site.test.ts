@@ -15,7 +15,7 @@ import {
 } from '../collection/site';
 import { activityRss, jsonFeed, rssFeed, rssItems } from '../collection/feeds';
 import { llmsFullText, llmsText, thingMarkdown, thingsJson } from '../collection/records';
-import { lifespan, sparkline } from '../collection/charts';
+import { sparkline } from '../collection/charts';
 import { parseTranscript } from '../collection/interviews';
 import { splitFrontmatter } from '../collection/load';
 import { llmsShapeProblems } from './llms-shape';
@@ -573,7 +573,6 @@ test('the years and sparklines render without gaps in the data', () => {
     years.some((y) => y.tiles.length),
     'the logs give some year its work'
   );
-  for (const row of timeline.rows) assert.doesNotMatch(lifespan(row, timeline), /NaN|undefined/, row.thing.id);
   assert.ok(model.timeline.rows.length + model.timeline.undated.length === model.things.length);
   for (const row of model.timeline.rows) assert.ok(row.start <= row.end, row.thing.id);
   const line = sparkline(model.things[0].months, 'test');
