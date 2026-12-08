@@ -34,8 +34,8 @@
   --retired-soft: #ebebe8;
   --abandoned: #b23c2a;
   --abandoned-soft: #fbe2dc;
-  --archived: #5a46c9;
-  --archived-soft: #e9e4ff;
+  --archived: #3f5568;
+  --archived-soft: #e3e9ef;
 
   /* Smaller pieces of the palette: link underlines, the search box, the screenshot's shadow, the artifacts'
      frame (white in the dark too, because the files were made for white pages), and the stickers' lightness
@@ -95,8 +95,8 @@
     --retired-soft: #2a2a2d;
     --abandoned: #f08b78;
     --abandoned-soft: #3b1b15;
-    --archived: #aa9cff;
-    --archived-soft: #26204a;
+    --archived: #9fb3c6;
+    --archived-soft: #1f262d;
     --accent-text: #74d3a0;
     --who-agent: #e8652f;
     --year-already: #1b6f46;
@@ -1994,15 +1994,6 @@ h4:hover > .permalink,
   border-radius: 9px;
   background: var(--retired);
   content: '';
-}
-
-.status-dot.is-active {
-  color: var(--active);
-  font-weight: 600;
-}
-
-.status-dot.is-active::before {
-  background: var(--active);
 }
 
 .shelf {

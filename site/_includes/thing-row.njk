@@ -6,7 +6,7 @@
   <a class="p-author h-card" href="{{ owner.url }}" hidden>{{ owner.name }}</a>
   <div class="thing-row-main">
     <a class="thing-title p-name u-url" href="{{ thing.page }}">{{ thing.title }}</a>
-    <span class="status status-{{ thing.status }}" title="{{ thing.statusDescription }}">{{ thing.statusLabel }}</span>
+    {% if thing.status != 'active' %}<span class="status status-{{ thing.status }}" title="{{ thing.statusDescription }}">{{ thing.statusLabel }}</span>{% endif %}
     {% if thing.gadget %}<span class="gadget-mark" title="Has a gadget: {{ thing.gadget.title }}">Gadget</span>{% endif %}
     <p class="thing-summary p-summary">{{ thing.summary }}</p>
   </div>

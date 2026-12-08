@@ -74,13 +74,13 @@ test.beforeEach(async ({ page }) => {
 test('the index lists every thing with its status and leads to its page', async ({ page }) => {
   const errors = watchErrors(page);
   await page.goto('/');
-  await expect(page.locator('.collection .shelf-entry')).toHaveCount(things.length);
+  await expect(page.locator('.collection .thing-line')).toHaveCount(things.length);
   for (const status of ['active', 'dormant', 'retired', 'abandoned', 'archived']) {
     const count = things.filter((thing) => thing.status === status).length;
     if (count) await expect(page.locator(`.legend .status-${status}`)).toContainText(String(count));
   }
   expect(await fitsViewport(page)).toBe(true);
-  await page.locator('.collection a.shelf-card[href="/things/weekly-thing/"]').click();
+  await page.locator('.collection a.thing-line-title[href="/things/weekly-thing/"]').click();
   await expect(page).toHaveURL(/\/things\/weekly-thing\/$/);
   await expect(page.getByRole('heading', { level: 1 })).toHaveAccessibleName('Weekly Thing');
   await expect(page.locator('.thing-header')).toContainText('May 13, 2017');

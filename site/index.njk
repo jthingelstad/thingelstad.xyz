@@ -10,7 +10,7 @@ permalink: /
     {% for s in site.statuses %}<a class="status status-{{ s.status }}" href="/search/?status={{ s.status }}" title="{{ s.description }}">{{ s.label }} {{ s.count }}</a> {% endfor %}
   </p>
 </section>
-{% from "macros.njk" import shelf, thingCard, artifactFigure, thingyHead %}
+{% from "macros.njk" import shelf, artifactFigure, thingyHead %}
 {% set latest = site.interviews[0] %}
 {% set latestYear = site.lately[0].event.date.slice(0, 4) if site.lately.length %}
 <nav class="jumps" aria-label="On this page">
@@ -21,7 +21,7 @@ permalink: /
   {% if site.lately.length %}<a href="#lately">Lately</a>{% endif %}
   {% for collection in site.collections %}<a href="#{{ collection.name | slugify }}">{{ collection.name }}</a>{% endfor %}
 </nav>
-{#- Each list of things is an h-feed of its things' h-entries (feature-card.njk, thingCard), named by its heading. A
+{#- Each list of things is an h-feed of its things' h-entries (feature-card.njk, thing-line.njk), named by its heading. A
     featured thing is in its collection's feed too: the same entry in two feeds, never one inside another. #}
 {% if site.featured.length %}
 {% call shelf("featured", "Featured", null, 420, null, null, true, "h2", "featured") %}
@@ -82,9 +82,12 @@ permalink: /
     <a class="more" href="/things/">The full list, with filters</a>
   </div>
   {% for collection in site.collections %}
-  {% call shelf(collection.name | slugify, collection.name, collection.things | length, 244, null, null, true, "h3", "collection") %}
-    {% for thing in collection.things %}{{ thingCard(thing, owner, "h4") }}{% endfor %}
-  {% endcall %}
+  <section class="things-group collection h-feed" id="{{ collection.name | slugify }}" aria-labelledby="{{ collection.name | slugify }}-heading">
+    <h3 id="{{ collection.name | slugify }}-heading"><span class="p-name">{{ collection.name }}</span> <span class="meta">{{ collection.things | length }}</span></h3>
+    <ul class="thing-lines">
+      {% for thing in collection.things %}{% include "thing-line.njk" %}{% endfor %}
+    </ul>
+  </section>
   {% endfor %}
   <section class="topics-summary" id="topics" aria-labelledby="topics-heading">
     <h3 id="topics-heading">By topic</h3>
