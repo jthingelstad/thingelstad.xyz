@@ -2,9 +2,12 @@
   "kind": "commits",
   "repository": "jthingelstad/kubb-engine",
   "url": "https://github.com/jthingelstad/kubb-engine",
-  "observedAt": "2026-12-05T19:14:24.322Z",
+  "observedAt": "2026-12-08T00:30:17.748Z",
   "branch": "main",
   "commits": [
+    {"sha":"2ba3d74e4b07","date":"2026-12-06T01:10:49.000Z","subject":"Kubb Engine 1.13.10: share match setup and verify recorded results","by":"me"},
+    {"sha":"6480734a7168","date":"2026-12-05T23:38:53.000Z","subject":"Kubb Engine 1.13.9: share namespace routing and byte-string hashing","by":"me"},
+    {"sha":"dc6161ac70c2","date":"2026-12-05T23:38:53.000Z","subject":"Use the local test lists to deal CI shards","by":"me"},
     {"sha":"3a3f6da277d5","date":"2026-12-05T03:33:37.000Z","subject":"A Black & White stake keeps its ink side (Codex)","by":"agent","agents":["claude"]},
     {"sha":"c85364c1abc8","date":"2026-12-05T03:33:37.000Z","subject":"Kubb Engine 1.13.8: lines that read, a shallower crown, the stake, the lines and the set names","by":"agent","agents":["claude"]},
     {"sha":"ef1c55249f94","date":"2026-12-05T03:19:31.000Z","subject":"Docs: every client throws the timed release; name core/wood, core/palette and core/watch","by":"agent","agents":["claude"]},

@@ -2,9 +2,10 @@
   "kind": "commits",
   "repository": "jthingelstad/yvn-release-notes",
   "url": "https://github.com/jthingelstad/yvn-release-notes",
-  "observedAt": "2026-12-03T13:20:41.007Z",
+  "observedAt": "2026-12-08T00:30:17.748Z",
   "branch": "main",
   "commits": [
+    {"sha":"792a9120283b","date":"2026-12-06T22:58:36.000Z","subject":"Inbound: a reply's echo of the daily email's own photos is not kept","by":"agent","agents":["claude"]},
     {"sha":"aa4385cda0b5","date":"2026-12-02T19:15:12.000Z","subject":"Sign-in: the check's wait ends with its token, and a late checkbox is asked for","by":"agent","agents":["claude"]},
     {"sha":"537f6a2e4411","date":"2026-12-02T18:31:34.000Z","subject":"Sign-in: a mode lookup that stalls is observe after 5 seconds","by":"agent","agents":["claude"]},
     {"sha":"490c4b14d56c","date":"2026-12-02T18:31:34.000Z","subject":"Sign-in: the button follows the Turnstile widget, which is always shown","by":"agent","agents":["claude"]},
