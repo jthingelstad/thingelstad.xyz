@@ -2,9 +2,11 @@
   "kind": "commits",
   "repository": "jthingelstad/cards.thingelstad.com",
   "url": "https://github.com/jthingelstad/cards.thingelstad.com",
-  "observedAt": "2026-11-04T18:39:15.949Z",
+  "observedAt": "2026-12-08T22:23:23.451Z",
   "branch": "main",
   "commits": [
+    {"sha":"f1112fc28ee0","date":"2026-12-08T01:14:00.000Z","subject":"Draw Things 4 Good's cards like its jar labels","by":"agent","agents":["claude"]},
+    {"sha":"eff9c25b6d92","date":"2026-12-08T01:14:00.000Z","subject":"Sync the sites list (strip_all, the MCP site)","by":"agent","agents":["claude"]},
     {"sha":"aea833fe0996","date":"2026-11-04T12:59:24.000Z","subject":"Give the card function a full vCPU","pr":23,"by":"me"},
     {"sha":"3c24c0a35241","date":"2026-11-04T12:55:49.000Z","subject":"Give the card function a full vCPU","by":"agent","agents":["claude"]},
     {"sha":"d435b40265be","date":"2026-11-03T16:42:06.000Z","subject":"Retire the card maker's three CloudWatch alarms","pr":22,"by":"me"},

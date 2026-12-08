@@ -2,9 +2,12 @@
   "kind": "commits",
   "repository": "jthingelstad/escape.thingelstad.com",
   "url": "https://github.com/jthingelstad/escape.thingelstad.com",
-  "observedAt": "2026-12-08T00:30:17.748Z",
+  "observedAt": "2026-12-08T22:23:23.451Z",
   "branch": "main",
   "commits": [
+    {"sha":"ee5fa01aec58","date":"2026-12-08T01:18:55.000Z","subject":"Trip popups: a solid ground, and scroll when a place holds three rooms","by":"agent","agents":["claude"]},
+    {"sha":"d4b6262cc313","date":"2026-12-08T01:18:55.000Z","subject":"Pills only for exceptions, plain meta, one marker per place","by":"agent","agents":["claude"]},
+    {"sha":"6c4e8fa1906d","date":"2026-12-08T01:18:55.000Z","subject":"Flatten the cards and quiet the page","by":"agent","agents":["claude"]},
     {"sha":"2763d0e65a67","date":"2026-12-07T23:10:00.000Z","subject":"Retire /featured/: 301 to the home page","by":"agent","agents":["claude"]},
     {"sha":"c99d3c893fd5","date":"2026-12-07T23:10:00.000Z","subject":"Copy: say what each page holds, in our words","by":"agent","agents":["claude"]},
     {"sha":"737ae7f8e1b6","date":"2026-12-07T22:47:37.000Z","subject":"Remove the eyebrows and kickers above headings and tiles","by":"agent","agents":["claude"]},

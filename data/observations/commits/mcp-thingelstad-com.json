@@ -2,9 +2,10 @@
   "kind": "commits",
   "repository": "jthingelstad/mcp.thingelstad.com",
   "url": "https://github.com/jthingelstad/mcp.thingelstad.com",
-  "observedAt": "2026-12-08T00:30:17.748Z",
+  "observedAt": "2026-12-08T22:23:23.451Z",
   "branch": "main",
   "commits": [
+    {"sha":"6ece081ed5c5","date":"2026-12-08T03:33:54.000Z","subject":"Response headers policies: the quota is 30 since 2026-12-07","by":"agent","agents":["claude"]},
     {"sha":"fb6158bca223","date":"2026-12-06T23:58:25.000Z","subject":"1.2.1: instructions follow Librarian 2.15.0","by":"agent","agents":["claude"]},
     {"sha":"d6a40247aeed","date":"2026-12-06T22:43:03.000Z","subject":"A sitemap for the three public pages","by":"agent","agents":["claude"]},
     {"sha":"d09259fd98f5","date":"2026-12-06T22:02:33.000Z","subject":"CIMD: a client that supports none connects as a public one","by":"agent","agents":["claude"]},

@@ -2,9 +2,11 @@
   "kind": "commits",
   "repository": "jthingelstad/weekly.thingelstad.com",
   "url": "https://github.com/jthingelstad/weekly.thingelstad.com",
-  "observedAt": "2026-12-08T00:30:17.748Z",
+  "observedAt": "2026-12-08T22:23:23.451Z",
   "branch": "main",
   "commits": [
+    {"sha":"830417e67828","date":"2026-12-08T11:44:23.000Z","subject":"Refresh librarian graph","by":"me"},
+    {"sha":"59734c0eb5b8","date":"2026-12-08T02:35:39.000Z","subject":"Refresh librarian graph","by":"me"},
     {"sha":"efbdc16e008c","date":"2026-12-07T11:38:33.000Z","subject":"Refresh librarian graph","by":"me"},
     {"sha":"d03ceb896e3e","date":"2026-12-07T00:34:50.000Z","subject":"The archive tagging test checks the RSS feed with a plain string","by":"agent","agents":["claude"]},
     {"sha":"f6abce5b387e","date":"2026-12-07T00:34:50.000Z","subject":"Archive issues tag their outbound links with the issue as the site builds","by":"agent","agents":["claude"]},
