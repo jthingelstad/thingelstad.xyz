@@ -2,7 +2,7 @@
   "kind": "github",
   "repository": "jthingelstad/another.thingelstad.com",
   "url": "https://github.com/jthingelstad/another.thingelstad.com",
-  "observedAt": "2026-12-03T13:20:41.007Z",
+  "observedAt": "2026-12-08T00:30:17.748Z",
   "repositoryCreatedAt": "2026-04-09T23:16:18.000Z",
   "archived": false,
   "description": "Website for Another Thing, a podcast by Jamie Thingelstad — an Eleventy static site (a publishing surface of the Studio brain).",
@@ -19,18 +19,18 @@
       "path": null,
       "branch": "main",
       "since": "2026-09-01T00:00:00.000Z",
-      "until": "2026-12-03T13:20:41.007Z",
-      "count": 49,
+      "until": "2026-12-08T00:30:17.748Z",
+      "count": 50,
       "complete": true,
       "months": [
         { "month": "2026-09", "count": 5 },
         { "month": "2026-10", "count": 32 },
         { "month": "2026-11", "count": 11 },
-        { "month": "2026-12", "count": 1 }
+        { "month": "2026-12", "count": 2 }
       ],
       "latestCommit": {
-        "date": "2026-12-02T14:58:58.000Z",
-        "url": "https://github.com/jthingelstad/another.thingelstad.com/commit/b2e8805faac05ba9a74b9c45707bac2b5275c8b3"
+        "date": "2026-12-06T17:11:12.000Z",
+        "url": "https://github.com/jthingelstad/another.thingelstad.com/commit/7bf280d1599f238cbbca617ce200a552259a0544"
       }
     }
   ]

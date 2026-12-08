@@ -2,16 +2,16 @@
   "kind": "github",
   "repository": "jthingelstad/escape.thingelstad.com",
   "url": "https://github.com/jthingelstad/escape.thingelstad.com",
-  "observedAt": "2026-12-01T00:03:26.140Z",
+  "observedAt": "2026-12-08T00:30:17.748Z",
   "repositoryCreatedAt": "2026-02-11T23:10:54.000Z",
   "archived": false,
   "description": "The Escaping Things escape-room team site — an Eleventy static site built from a normalized Airtable dataset (rooms played, countries, stats).",
   "stars": 1,
   "forks": 0,
   "languages": [
-    { "name": "JavaScript", "bytes": 225894 },
-    { "name": "Nunjucks", "bytes": 94727 },
-    { "name": "CSS", "bytes": 53878 },
+    { "name": "JavaScript", "bytes": 237170 },
+    { "name": "Nunjucks", "bytes": 88919 },
+    { "name": "CSS", "bytes": 54261 },
     { "name": "Python", "bytes": 47325 },
     { "name": "Shell", "bytes": 741 },
     { "name": "Smarty", "bytes": 320 }
@@ -22,17 +22,18 @@
       "path": null,
       "branch": "main",
       "since": "2026-09-01T00:00:00.000Z",
-      "until": "2026-12-01T00:03:26.140Z",
-      "count": 26,
+      "until": "2026-12-08T00:30:17.748Z",
+      "count": 35,
       "complete": true,
       "months": [
         { "month": "2026-09", "count": 6 },
         { "month": "2026-10", "count": 12 },
-        { "month": "2026-11", "count": 8 }
+        { "month": "2026-11", "count": 8 },
+        { "month": "2026-12", "count": 9 }
       ],
       "latestCommit": {
-        "date": "2026-11-06T13:15:14.000Z",
-        "url": "https://github.com/jthingelstad/escape.thingelstad.com/commit/a3a95d7ae9b92e646fdc983ea73925105d0ee427"
+        "date": "2026-12-07T23:10:00.000Z",
+        "url": "https://github.com/jthingelstad/escape.thingelstad.com/commit/2763d0e65a67602663a1775bbd46c41ed7e49997"
       }
     }
   ]

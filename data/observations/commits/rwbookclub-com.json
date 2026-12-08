@@ -2,9 +2,11 @@
   "kind": "commits",
   "repository": "jthingelstad/rwbookclub.com",
   "url": "https://github.com/jthingelstad/rwbookclub.com",
-  "observedAt": "2026-12-04T19:42:43.977Z",
+  "observedAt": "2026-12-08T00:30:17.748Z",
   "branch": "main",
   "commits": [
+    {"sha":"c438c8b2b0a8","date":"2026-12-07T19:12:27.000Z","subject":"Lock: filelock 4.3.3 for the pip-audit advisories","by":"agent","agents":["claude"]},
+    {"sha":"ee40b008abd6","date":"2026-12-07T19:12:27.000Z","subject":"Workflow: activity closeouts go to the local log, not Discord","by":"agent","agents":["claude"]},
     {"sha":"1ce17b469a6a","date":"2026-12-04T12:41:35.000Z","subject":"Judge an earlier outreach email by when it was delivered","by":"agent","agents":["claude"],"paths":["agent"]},
     {"sha":"aaa580da870a","date":"2026-12-04T12:41:35.000Z","subject":"Read the outbox for an ask already delivered or on its way","by":"agent","agents":["claude"],"paths":["agent"]},
     {"sha":"559202022e7b","date":"2026-12-04T12:41:35.000Z","subject":"Key meeting outreach by the club day, and warn when it fails","by":"agent","agents":["claude"],"paths":["agent"]},
