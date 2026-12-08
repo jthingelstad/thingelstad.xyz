@@ -68,7 +68,6 @@ story:
     - kubb-throwing-wood-iphone
     - planet-kubb-score
     - planet-kubb
-  started: Opened November 15, 2026
   questions:
     - How do my friends join a match?
     - How does a dial stand in for the crank?
@@ -82,22 +81,22 @@ bundles:
     caption: Captures of the practice pitch on November 19, 2026, from the site’s code that day, drawn by its own tests and a browser on this page’s behalf, at a phone’s size and a laptop’s. The marks on the meter are a ghost of the throw the game is showing.
   - id: a-home-for-the-game
     title: A home for the whole game
-    caption: Captures of the live site on the afternoon of November 20, 2026, at version 0.5.0 (0.9.0), taken for this page by a browser 1280 pixels wide, and 500 for the narrow one. The Playdate page was taken later the same afternoon, at version 0.7.0 (0.9.0).
+    caption: Captures of the live site on the afternoon of November 20, 2026, at version 0.5.0 (0.9.0), one of them at phone width. The Playdate page was taken later the same afternoon, at version 0.7.0 (0.9.0).
   - id: scenes
     title: Night and Neon
-    caption: Captures of the live site in the late afternoon of November 20, 2026, at version 0.7.0 (0.9.0), taken for this page by a browser 1280 pixels wide. Each scene was picked with the address’s scene switch, which the game keeps for links and testing.
+    caption: Captures of the live site in the late afternoon of November 20, 2026, at version 0.7.0 (0.9.0).
   - id: watching
     title: Watching, and the free camera
-    caption: Captures of version 0.8.0 (0.9.0) on the night of November 20, 2026, drawn by the site’s own browser tests against a room server on the same machine, 1280 pixels wide. The match is the computer against itself, North against South. The open games list is one part of the web game’s page.
+    caption: Captures of version 0.8.0 (0.9.0) on the night of November 20, 2026, from a match played on a test server, not the live site. The match is the computer against itself, North against South. The open games list is one part of the web game’s page.
   - id: version-1
     title: 'Version 1, and What’s new'
-    caption: Captures of the live site on December 1, 2026, at version 1.19.1 (1.9.0), taken for this page by a browser 1280 pixels wide. The front page’s capture is cut to the part under its opening.
+    caption: Captures of the live site on December 1, 2026, at version 1.19.1 (1.9.0). The front page’s capture is cut to the part under its opening.
   - id: nine-scenes
     title: Nine scenes
-    caption: Captures of the practice pitch on the live site on December 1, 2026, at version 1.19.1 (1.9.0), taken for this page by a browser 1280 pixels wide. Each scene was picked from the practice Menu.
+    caption: Captures of the practice pitch on the live site on December 1, 2026, at version 1.19.1 (1.9.0). Each scene was picked from the practice Menu.
   - id: december-2
     title: 'December 2, in What’s new'
-    caption: A capture of the live site’s What’s new page on the evening of December 4, 2026, taken for this page by a browser 1280 pixels wide, at the day the page lists as 2 December 2026.
+    caption: A capture of the live site’s What’s new page on the evening of December 4, 2026, when its newest entry was dated 2 December 2026.
 artifacts:
   - file: home.png
     bundle: on-the-web

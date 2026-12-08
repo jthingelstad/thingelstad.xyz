@@ -86,7 +86,6 @@ story:
     - jamie-thingelstad-blog
     - another-thing
     - thingy-model
-  started: Launched May 2026
   questions:
     - What can Thingy answer?
     - How does Thingy find his sources?

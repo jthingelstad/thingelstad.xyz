@@ -45,7 +45,7 @@ story:
 artifacts:
   - file: virtual-visit.png
     title: 'The virtual visit, floor 1'
-    caption: 'The gallery hall on Floor 01 of the virtual visit, as a browser 1280 pixels wide saw it on December 1, 2026: an arched timber ceiling, a plaque that reads “Abstract: Bands, Bars and Washes” with Enter room, a Floor plan button and the controls for walking.'
+    caption: 'The gallery hall on Floor 01 of the virtual visit on December 1, 2026: an arched timber ceiling, a plaque that reads “Abstract: Bands, Bars and Washes” with Enter room, a Floor plan button and the controls for walking.'
     date: '2026-12-01'
     source: https://nnxyz.thingelstad.xyz/visit/
 ---

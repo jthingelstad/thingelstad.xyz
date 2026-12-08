@@ -67,7 +67,6 @@ story:
     - kubb-throwing-wood-web
     - kubb-throwing-wood
     - planet-kubb-score
-  started: Begun November 17, 2026
   questions:
     - Can I play someone on the website from my iPhone?
     - Why does the app bring its own math library?

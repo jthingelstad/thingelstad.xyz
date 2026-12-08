@@ -10,6 +10,6 @@
   <ul class="chain-validators" aria-hidden="true">{% for index in thing.validators.indices %}<li data-index="{{ index }}" title="Validator {{ index }}"></li>{% endfor %}</ul>
   <p class="chain-summary" data-chain-summary aria-live="polite">Reading the chain.</p>
   <p class="chain-duty" data-chain-duty></p>
-  <p class="muted gadget-note">Your browser reads this from Gnosis Chain’s public beacon node once an epoch, every eighty seconds. A dot is lit when that validator’s balance rose over the last two epochs, which is what attesting earns.</p>
+  <p class="muted gadget-note">From Gnosis Chain’s public beacon node, every eighty seconds. A dot is lit when that validator’s balance rose over the last two epochs, which is what attesting earns.</p>
 </div>
 {% endif %}

@@ -83,7 +83,6 @@ story:
     - thingy
     - linking-things
     - weekly-thing
-  started: Live since August 2026
   questions:
     - How do I connect my AI to it?
     - Who can sign in?
