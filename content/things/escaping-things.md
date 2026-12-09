@@ -24,6 +24,17 @@ sources:
     url: https://www.thingelstad.com/lists/escape-rooms/
     role: reference
 connections: []
+artifacts:
+  - file: map.png
+    title: The map
+    caption: 'The Map page on December 8, 2026: “114 rooms on the map · 1 not shown”, on a dark map from North America to Europe. Clusters count 52, 12, 10 and 9 rooms across the United States and 11, 5, 3 and 2 in Europe, with single pins as far as Iceland. The credit at the corner reads Leaflet and OpenStreetMap contributors.'
+    date: '2026-12-08'
+    source: https://escape.thingelstad.com/map/
+  - file: stats.png
+    title: Stats
+    caption: 'The top of the Stats page: 115 rooms played, an 84% win rate, an average rating of 4.5 and 11 countries, a line saying the thingelstad.com MCP includes Escaping Things, and the start of a chart of cumulative rooms, green for wins and red for losses, with a dot at every 25th room.'
+    date: '2026-12-08'
+    source: https://escape.thingelstad.com/stats/
 ---
 
 Escaping Things is the escape room team of Tammy, Mazie, Tyler, and Jamie, and [escape.thingelstad.com](https://escape.thingelstad.com/) is their log: every room they have played, with results, photos, ratings, a map, trips, players, and stats. By August 2026 it recorded 113 rooms in 11 countries.
@@ -42,4 +53,4 @@ Tammy found the trip’s rooms (“Tammy found us twelve amazing escape rooms”
 
 Since December 6, 2026, the rooms are also in the [thingelstad.com MCP](https://thingelstad.xyz/things/thingelstad-com-mcp/), where an AI can look up every room the team has played, with its players, result and reviews, and the numbers on the stats page ([pull request 6](https://github.com/jthingelstad/mcp.thingelstad.com/pull/6)). It reads them from the site’s open data file, [`/rooms.json`](https://escape.thingelstad.com/rooms.json), and the stats page and the footer say so ([pull request 32](https://github.com/jthingelstad/escape.thingelstad.com/pull/32)).
 
-On December 7 the site got a plain-words pass. [The map](https://escape.thingelstad.com/map/) and the trip maps moved to OpenStreetMap’s tiles, darkened to sit on the dark site, after the tiles they had used began to answer with a stamp asking for a key ([pull request 34](https://github.com/jthingelstad/escape.thingelstad.com/pull/34)). The words were rewritten, the “Best Things” mark on a review became “Favorite”, and the /featured/ page was retired ([pull request 35](https://github.com/jthingelstad/escape.thingelstad.com/pull/35)). [The stats page](https://escape.thingelstad.com/stats/) that day counted 115 rooms in 11 countries.
+On December 7 the site got a plain-words pass. [The map](#artifact-map.png) and the trip maps moved to OpenStreetMap’s tiles, darkened to sit on the dark site, after the tiles they had used began to answer with a stamp asking for a key ([pull request 34](https://github.com/jthingelstad/escape.thingelstad.com/pull/34)). The words were rewritten, the “Best Things” mark on a review became “Favorite”, and the /featured/ page was retired ([pull request 35](https://github.com/jthingelstad/escape.thingelstad.com/pull/35)). [The stats page](#artifact-stats.png) that day counted 115 rooms in 11 countries.

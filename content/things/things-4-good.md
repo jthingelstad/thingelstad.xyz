@@ -48,6 +48,22 @@ story:
   questions:
     - How is the fundraiser’s impact calculated?
     - Show me other community projects.
+artifacts:
+  - file: home.png
+    title: 'The front page, drawn like a label'
+    caption: 'The top of things4good.xyz on December 8, 2026: “Hand-poured candles, 100% for good.” in typewriter letters, black on white with the last line in marigold, beside a photograph of candles in coloured jars with hand-drawn labels. The menu reads Fundraiser, Candles, Impact, Numbers, Maker Night and FAQ, with a square black Order candles button.'
+    date: '2026-12-08'
+    source: https://things4good.xyz/
+  - file: candles.png
+    title: Pick your scents
+    caption: 'The Candles page, “The 2026 lineup”: 14 scents, each 12 oz of soy wax, hand-poured with a wooden wick, and every candle a $25 donation. The first three cards begin under it, each a label drawn by hand in black line.'
+    date: '2026-12-08'
+    source: https://things4good.xyz/candles/
+  - file: impact.png
+    title: Where the good has gone
+    caption: 'The Impact page: “Where the good has gone.” over four boxes, $32,512 raised since 2021, 22 organizations, 5 years and about 1,125 candles poured. Under them: four family picks, the buyer’s choice, and every dollar.'
+    date: '2026-12-08'
+    source: https://things4good.xyz/impact/
 ---
 
 It began with a wooden-wick candle. Jamie found them at a winter market, and by early 2020 had a box of supplies from The Wooden Wick Co. and was [making his own](https://weekly.thingelstad.com/archive/137/). By the end of that year he had a [Wicky Thing Candles](https://web.archive.org/web/20201230115619/https://www.thingelstad.com/candles/) page with named scents like Lit, Cake Eater, and Man in the Pants. In September 2021 each family at Olson Family Vacation won a custom Wicky Thing candle in Tammy’s scavenger hunt ([Weekly Thing 194](https://weekly.thingelstad.com/archive/194/)). The market, in his words:
@@ -64,4 +80,4 @@ It became a family tradition. In 2022 they made 180 candles and [sold 172](https
 
 In 2026 the fundraiser got its own site, [things4good.xyz](https://things4good.xyz/), with the sale, every organization supported, and the numbers by year, all calculated from one dataset of sale events. The 2026 sale, the sixth, is set for November 7 and 8, with a new Maker Night where six guests pour their own candles.
 
-On December 7, 2026, the whole site was drawn again to look like the jars. It is white paper, black ink and typewriter headings, with marigold the one accent and square black buttons, after the hand-drawn labels the candles wear ([the pull request](https://github.com/jthingelstad/things4good.xyz/pull/79)). [The candles](https://things4good.xyz/candles/) and [the impact](https://things4good.xyz/impact/) pages follow it, and the cards the site shares are drawn the same way ([the pull request](https://github.com/jthingelstad/cards.thingelstad.com/pull/24)).
+On December 7, 2026, the whole site was drawn again to look like the jars. It is [white paper, black ink and typewriter headings](#artifact-home.png), with marigold the one accent and square black buttons, after the hand-drawn labels the candles wear ([the pull request](https://github.com/jthingelstad/things4good.xyz/pull/79)). [The candles](#artifact-candles.png) and [the impact](#artifact-impact.png) pages follow it, and the cards the site shares are drawn the same way ([the pull request](https://github.com/jthingelstad/cards.thingelstad.com/pull/24)).
