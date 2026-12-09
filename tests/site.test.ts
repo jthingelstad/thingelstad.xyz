@@ -290,6 +290,17 @@ test('the feeds are the ledger, newest first', () => {
   assert.ok(!rss.includes('<description><p>'), 'HTML inside RSS descriptions is escaped');
 });
 
+test('the front page’s Artifacts shelf shows the largest sets, each with a picture, and never more than 24', () => {
+  const shelf = model.artifactShelf;
+  assert.ok(shelf.length > 0 && shelf.length <= 24);
+  assert.ok(shelf.every((set) => set.picks.length > 0));
+  const pictured = model.artifactSets.filter((set) => set.picks.length);
+  assert.deepEqual(
+    shelf.map((set) => set.thing.id),
+    pictured.slice(0, shelf.length).map((set) => set.thing.id)
+  );
+});
+
 test('a page that is no thing’s own shares this site’s front page', () => {
   const own = {
     kind: 'screenshot' as const,

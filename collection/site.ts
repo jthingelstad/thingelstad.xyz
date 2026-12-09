@@ -314,10 +314,15 @@ type SiteFeature = {
 type SiteLive = { thing: SiteThing; href: string; name: string; tagline: string };
 
 // A thing's artifacts on /artifacts/: how many, and a few to show. The picks take turns across its bundles, so a
-// shelf shows the range of what was kept, and leave out a file with no image to show. Five a shelf keeps the page
+// shelf shows the range of what was kept, and leave out a file with no image to show. Five a shelf kept the page
 // inside its 3 MB of pictures with eight shelves and the smaller sets under them (six did with seven shelves,
-// 2026-11-19; by 2026-12-01 a phone had 29 KB left); each shelf links to the whole set.
-const picksShown = 5;
+// 2026-11-19; by 2026-12-01 a phone had 29 KB left); each shelf links to the whole set. Four since 2026-12-08, when
+// three more smaller sets left a phone 2 KB: every new set adds a picture under the shelves.
+const picksShown = 4;
+// The front page's Artifacts shelf shows one picture from each of the largest sets, never from every set: each
+// thing that gains its first artifact would otherwise add a picture to a page with 1.5 MB of pictures to spend
+// (2026-12-08: 29 sets left a phone 11 KB, and three new sets asked for 87 KB). The rest are on /artifacts/.
+const shelfSets = 24;
 const bundleWords = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
 type ArtifactSet = { thing: SiteThing; count: number; note: string; picks: SiteArtifact[] };
 function artifactSet(thing: SiteThing): ArtifactSet {
@@ -365,6 +370,7 @@ export type SiteModel = {
   timeline: Timeline;
   years: YearPage[]; // newest first
   artifactSets: ArtifactSet[]; // the things with artifacts, most first
+  artifactShelf: ArtifactSet[]; // the front page's shelf: the largest sets that have a picture to show
   artifactTotal: number;
   thingFilters: Facet[]; // the filters of /things/
   statuses: { status: Status; label: string; description: string; count: number }[];
@@ -908,6 +914,7 @@ export function buildSiteModel(
     timeline,
     years: buildYearPages(timeline, registry.history, activity.activity),
     artifactSets,
+    artifactShelf: artifactSets.filter((set) => set.picks.length).slice(0, shelfSets),
     artifactTotal: artifactSets.reduce((sum, set) => sum + set.count, 0),
     thingFilters: [
       facetOf('status', 'Status'),
