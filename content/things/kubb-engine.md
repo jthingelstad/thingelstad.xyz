@@ -1,6 +1,6 @@
 ---
 title: Kubb Engine
-summary: 'The rules, physics, notation and session of Kubb: Throwing Wood, as pure Lua. It was taken out of the Playdate game on November 17, 2026, and each release is a tag that the Playdate, web and iPhone games carry byte for byte. Version 1.0.0 came on November 22, 2026, and since version 1.1.0, two days later, it can also keep score of a real game. Since version 1.11.0, on December 2, 2026, every pitch is flat, and what sets one apart is how its ground treats the wood.'
+summary: 'The rules, physics, notation and session of Kubb: Throwing Wood, as pure Lua. It was taken out of the Playdate game on November 17, 2026, and each release is a tag that the Playdate, web and iPhone games carry byte for byte. Version 1.0.0 came on November 22, 2026, and since version 1.1.0, two days later, it can also keep score of a real game. Since version 1.11.0, on December 2, 2026, every pitch is flat, and what sets one apart is how its ground treats the wood. Since version 1.13.5, on December 4, it also holds each kubb, king and baton as a 3D model.'
 collection: Games
 status: active
 url: https://throwingwood.com/engine/
@@ -36,6 +36,7 @@ story:
     - Since 1.5.0 every copy of the engine in a shared match checks each action it is sent before applying it, and a match offered from outside is rebuilt from its start and its log.
     - Record mode, since 1.1.0, uses no physics. It keeps a real game’s state from a list of events a scorer enters, and an edit or an undo plays the list again from the setup.
     - A game may carry several engines, and each match runs on its own. A shared pitch plays on the newest version that the host and every player carry, so an older build can still join.
+    - Since 1.13.5 the engine holds each kubb, king, baton and stake as one closed mesh with its paint, as flat arrays of positions, normals and triangles a client can draw as they are. The king’s crown is two V grooves sawn across its top each way, and the physics still plays the king as its flat-topped box. Since 1.13.7 it also holds what each scene paints, and since 1.13.8 the pitch’s lines and the sets’ names.
     - Physics measuring tools sit beside the tests, a fuzzer, a comparison with MuJoCo, a reader for tournament game files and the Kubb Gym, and none of them changes the game.
   stack:
     - Lua 5.4
@@ -74,6 +75,9 @@ bundles:
   - id: version-1-13
     title: 'Versions 1.10.0 to 1.13.0'
     caption: Files from the engine’s repository at its tag v1.13.0, December 2, 2026, as they are there, and a chart drawn for this page from the figures in the release notes of version 1.12.0.
+  - id: wood
+    title: 'One block of wood: 1.13.5 to 1.13.10'
+    caption: A capture of the engine’s page on throwingwood.com on December 8, 2026, and the Wood section of the engine’s session notes at its tag v1.13.10, December 5, 2026, cut out as it is there.
 artifacts:
   - file: engine-0.7.1.json
     bundle: releases
@@ -182,6 +186,18 @@ artifacts:
     caption: 'The 34 golden matches of version 1.13.0, each with its name, its start, its turns, its winner and a hash after every action, 1,289 hashes in all. Court, Mars, Night and Beach have matches of their own, and one is a game kept in record mode.'
     date: '2026-12-02'
     source: https://github.com/jthingelstad/kubb-engine/blob/v1.13.0/tests/golden/hashes.json
+  - file: pieces-3d.png
+    bundle: wood
+    title: 'The pieces, in 3D'
+    caption: 'The “One block of wood” part of the engine’s page: a king with a carved gold crown, a navy band and two red stripes, a kubb with the same band and stripes beside it, and a baton lying on the grass. The page says “These are the engine’s own models. The game on Apple Vision Pro draws exactly these. Drag to turn them.”'
+    date: '2026-12-08'
+    source: https://throwingwood.com/engine/#pieces
+  - file: wood-1.13.10.md
+    bundle: wood
+    title: 'Wood, in the session notes'
+    caption: 'How a client asks the engine for a piece. wood.piece answers a kubb, king, baton or stake as one mesh with its paint, wood.sets the painted sets, wood.field the pitch’s lines and stakes, and wood.palette what each scene paints. The king’s crown is “two V grooves sawn across it each way”, 0.073 of its height deep since 1.13.8.'
+    date: '2026-12-05'
+    source: https://github.com/jthingelstad/kubb-engine/blob/v1.13.10/docs/SESSION.md
 ---
 
 The Kubb Engine is Kubb: Throwing Wood with the screen taken away. It is pure Lua: the rules of a match, the physics of batons, kubbs and the king, the throw, the computer thrower, and the writer that saves every match in [Planet Kubb Notation](/things/planet-kubb-score/). It draws nothing, reads no buttons and touches no network or file. A game brings those, and asks the engine everything else through one call.
@@ -235,5 +251,9 @@ Version 1.11.0, on December 2, made every pitch flat ([the pull request](https:/
 Two more versions came that day, both from a test of the iPhone game. Version 1.12.0 measured again where a kubb thrown with spin comes to rest, one spin at a time, from 48 throws for each cell of its tables ([the pull request](https://github.com/jthingelstad/kubb-engine/pull/124)). [The largest mean miss to one side](#artifact-spun-drill-1.12.0.png) fell from 11.6 centimeters to 3.5 on Park and from 53.4 to 10.0 on Mars. A beginner computer had thrown its baton to go as a helicopter 35.9 percent of the time, and now does so 0.8 percent of the time. Version 1.13.0 keeps the king out of a new player’s line ([the pull request](https://github.com/jthingelstad/kubb-engine/pull/125)). In the test, a first-time player who only swung with the aim the game offered lost on the second baton of the match, to a king felled too early. Kubbs thrown in now start half a meter to one side of the middle, and a baton’s aim starts on the nearest field kubb that can be hit with the king clear. A scripted new player lost 26 of 180 matches to an early king before the change and none after it. [Its manifest](#artifact-engine-1.13.0.json) lists 76 Lua files, and [its golden matches](#artifact-golden-hashes-1.13.0.json) number 34, with 1,289 actions. From 1.10.0 on, each of these versions loads no match, save or replay made on the one before it.
 
 Jamie, introducing the game on November 25: “I am serious about Kubb, and Throwing Wood is also serious about Kubb.” ([his post](https://www.thingelstad.com/2026/11/25/introducing-kubb-throwing-wood.html)). [The changelog](#artifact-changelog-1.9.0.md) keeps every release, 45 of them from 0.2.0 on November 17 to 1.9.0 on November 30.
+
+On December 4 a match grew past one game. Version 1.13.1 lets a match be the best of 3, 5 or 7, with the teams taking turns to throw first and any player starting the next game ([the pull request](https://github.com/jthingelstad/kubb-engine/pull/127)). Version 1.13.2 gave a watcher four cameras, near, side, target and tv, the last a director that cuts once, 0.22 seconds before the strike ([the pull request](https://github.com/jthingelstad/kubb-engine/pull/128)). Neither moves a golden hash.
+
+From version 1.13.5, the same day, the engine holds the wood itself. Each kubb, king and baton is one closed 3D mesh with its paint ([the pull request](https://github.com/jthingelstad/kubb-engine/pull/131)), and in 1.13.6 the king’s top is carved into its crown by two V grooves sawn across it each way ([the pull request](https://github.com/jthingelstad/kubb-engine/pull/133)). Version 1.13.7 added what each scene paints, and 1.13.8, on December 5, the stake, the pitch’s lines and the sets’ names, with the Beach’s lines changed to a rope brown that reads against the sand ([the pull request](https://github.com/jthingelstad/kubb-engine/pull/137)). [The session notes](#artifact-wood-1.13.10.md) set out how a client asks for them. Since December 5 the engine’s page [draws those models](#artifact-pieces-3d.png), to be turned with a drag, and says the game on Apple Vision Pro draws the same ones ([the pull request](https://github.com/jthingelstad/kubb.thingelstad.xyz/pull/286)).
 
 The engine has a page of its own on the game’s site. [The Kubb Engine](https://throwingwood.com/engine/) sets out for a reader how its throws are checked, against score sheets, video of real play and a second physics simulator.

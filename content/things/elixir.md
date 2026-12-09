@@ -55,6 +55,11 @@ artifacts:
     caption: 'Elixir’s Updates page on December 1, 2026: “What changed, newest first.” The months at the left read November 2026, 261, October 2026, 217, and September 2026, 284. The newest entry, of Monday, November 30, is “Net trophies count real trophies only”.'
     date: '2026-12-01'
     source: https://elixir.poapkings.com/updates
+  - file: your-2026-in-elixir.png
+    title: Your 2026 in Elixir
+    caption: 'The update of December 6, 2026, marked Shipped: “A player’s page has a 2026 tab: their year in Clash Royale, as Elixir recorded it.” Four lines follow: swipe or scroll through battles, game modes, badges, the deck played most and the cards given away; every card says since when; facts only, with no ratings, no rankings and no comparing players; and Share on the last card, for a link anyone can open.'
+    date: '2026-12-08'
+    source: https://elixir.poapkings.com/updates/2026-12-06-your-2026-in-elixir
 story:
   color: '#8860d9'
   introduction: The game does the playing. Elixir is where friends see it.
@@ -107,6 +112,8 @@ Today, in the browser, Elixir is Home, Find, a [page for every player](https://e
 Clan management runs in the same application, and Elixir Drop signs its players in with Elixir. Reading Elixir [takes a free account](https://elixir.poapkings.com/updates/2026-11-11-elixir-is-for-members), and a battle link someone shares opens for anyone. A player’s own AI agent reads the same record over MCP. Collectors do all of the fetching, and for now Jamie runs every one of them. The [updates feed](https://elixir.poapkings.com/updates) records every user-visible change.
 
 [Its Updates page](#artifact-updates-november-2026.png) keeps what changes, newest first. In the last week of November 2026, for people who connect an AI assistant, [/mcp became the one address](https://elixir.poapkings.com/updates/2026-11-23-one-mcp-address-and-it-is-yours), and it answers as the person who connects; clan agents and their own addresses are gone. [A clan’s policy became its Rules](#artifact-clan-rules-update.png): leaders answer six short questions, and everyone else gets a Rules tab with their own numbers beside each weekly goal. And [its emails come three ways](#artifact-emails-update.png), a Daily brief, a Weekly recap and a Season recap, each turned on or off by itself.
+
+On December 6, 2026, a player’s page gained a 2026 tab, [their year in Clash Royale as Elixir recorded it](#artifact-your-2026-in-elixir.png): battles, game modes, badges, the deck played most and the cards given away. Every card says since when, and there are no ratings and no rankings. Share on the last card makes a link anyone can open, with a picture for a post. [A clan has its year too](https://elixir.poapkings.com/updates/2026-12-06-your-clan-s-2026-in-elixir), and [a leader can share it](https://elixir.poapkings.com/updates/2026-12-06-leaders-can-share-the-clan-s-year).
 
 Elixir is also the thing Jamie named when asked about wrong turns. For a while he had pointed it at the play of the top 200 players in the game, and [“I realized that I had taken the wrong turn and turned the project into something that was no longer fun and about community”](https://thingelstad.xyz/interviews/session-1/#q3). Undoing it took days. It was not the only time: [“Elixir has gone off the rails a couple of times. The way I noticed is that it became very difficult to make changes in the code.”](https://thingelstad.xyz/interviews/session-10/#q73) The lesson he took from it:
 
