@@ -1,7 +1,7 @@
 ---
 title: 'Kubb: Throwing Wood on the web'
 site_name: 'Kubb: Throwing Wood'
-summary: 'The Playdate game Kubb: Throwing Wood in a web browser: a match on a link with friends, a match against the computer, or the practice pitch, thrown with a dial, a linear meter or a swipe in place of the crank. Anyone can watch an open game and move the camera round the pitch. It runs the Kubb Engine, and a phone running the iPhone game can join its pitches. It reached version 1.0.0 on November 22, 2026, and has nine scenes to play in. Since December 1 it carries one engine, the newest.'
+summary: 'The Playdate game Kubb: Throwing Wood in a web browser: a match on a link with friends, a match against the computer, or the practice pitch, thrown with one timed move, a pull, a let-go and a tap, in place of the crank. Anyone can watch an open game and move the camera round the pitch. It runs the Kubb Engine, and a phone running the iPhone game can join its pitches. It reached version 1.0.0 on November 22, 2026, and has nine scenes to play in. Since December 1 it carries one engine, the newest, and since December 4 the game itself is at play.throwingwood.com.'
 tagline: 'The Playdate Kubb game in a web browser, with friends on one pitch at a link.'
 collection: Games
 status: active
@@ -26,6 +26,9 @@ sources:
   - kind: website
     url: https://www.thingelstad.com/2026/11/25/introducing-kubb-throwing-wood.html
     role: reference
+  - kind: website
+    url: https://weekly.thingelstad.com/archive/356/
+    role: reference
 connections:
   - to: kubb-engine
     label: runs
@@ -33,7 +36,7 @@ connections:
     source: https://github.com/jthingelstad/kubb.thingelstad.xyz
   - to: kubb-throwing-wood
     label: is the Playdate game, in a browser
-    detail: The Playdate game’s own Lua core, its geometry, physics, rules, throwing order, computer thrower and notation, runs unchanged in the browser, since November 17, 2026 as the Kubb Engine. The dial stands in for the crank, and the look is the game’s Woodcut in colour.
+    detail: The Playdate game’s own Lua core, its geometry, physics, rules, throwing order, computer thrower and notation, runs unchanged in the browser, since November 17, 2026 as the Kubb Engine. A pull and a timed tap stand in for the crank, and the look is the game’s Woodcut in colour.
     source: https://throwingwood.com/
 face: tok.png
 gadget:
@@ -44,14 +47,14 @@ story:
   introduction: Friends on one pitch, each on their own screen.
   engineering:
     - The Kubb Engine, the Playdate game’s Lua core with a session and a room around it, runs unchanged in the browser, compiled as Lua 5.4 in WebAssembly with wasmoon, so the same throw gives the same result in every browser. It is copied in from a tagged release. For a time the site carried several releases at once, so each match was played, replayed and drawn on the engine it began on. Since December 1, 2026, it carries the newest alone, and a match made on an older engine is no longer replayed.
-    - The crank is a dial, a straight linear meter or, since version 1.19.0, Direct, the player’s choice. In Direct the player touches a target, draws back and swipes forward. A press and a drag winds back, a swing forward and a let-go releases, and the pointer’s motion feeds the same swing code the crank does. On a touchscreen the finger works beside the control, never on it.
+    - Since version 1.26.0, on December 4, 2026, there is one throw. A press and a pull down sets the distance on a bar beside the finger, letting go starts a knob up the bar at the same pace for every throw, and a tap as it crosses the solid mark releases. An early or a late tap still throws, and the baton goes where the timing sent it. Before that the crank was a dial, a straight linear meter or, from version 1.19.0, a swipe called Direct, the player’s choice.
     - In a shared match the browser of whoever throws decides the throw and sends the launch. Every other browser replays it on its own copy of the pitch and checks a hash of the match. While someone aims, the others watch their aim and their dial move.
     - Since November 21, 2026, live play runs on a pitch server on Cloudflare, a Worker with one Durable Object for each pitch and one for the lobby of open games. It runs no engine and passes on only actions. What it keeps it pushes, signed, to an HTTPS API on AWS, which serves replays, reels and reports. There are no accounts.
     - On engine 1.5.0 and later, each browser checks an action from another player before it applies it, and a match offered by the pitch is rebuilt from its start and its log, never adopted.
     - A highlight reel is made on the server by a Lambda function that plays a finished match’s kept replay through the engine, draws its best throws frame by frame and encodes them with ffmpeg, as a tall video and a wide one.
     - A scene began as a look only, a name the engine kept and never read. Since engine 1.10.0 a scene, its ground and its set are one unit. Everything that draws a match, the game, its replay, the embed and the reel on the server, draws it through one stage that takes that name, and a name the browser does not know is drawn as the day.
     - The free camera is an orbit round a point on the pitch, made with the same lookAt arithmetic as the engine’s own camera, so every scene draws through it as through any other. It keeps the wide view’s lens, so closer means the eye moving, and it is off in the thrower’s view, which follows each throw.
-    - The site is static, on S3 behind CloudFront, drawn with JavaScript on a canvas.
+    - The site is static, on S3 behind CloudFront, drawn with JavaScript on a canvas. Since December 4, 2026, the game is at play.throwingwood.com, where it installs as an app and plays the computer and practice with no connection, and the pages about it stay at throwingwood.com.
   stack:
     - Lua 5.4
     - WebAssembly
@@ -70,7 +73,7 @@ story:
     - planet-kubb
   questions:
     - How do my friends join a match?
-    - How does a dial stand in for the crank?
+    - How is a baton thrown without a crank?
     - Why does every browser see the same throw?
 bundles:
   - id: on-the-web
@@ -97,6 +100,9 @@ bundles:
   - id: december-2
     title: 'December 2, in What’s new'
     caption: A capture of the live site’s What’s new page on the evening of December 4, 2026, when its newest entry was dated 2 December 2026.
+  - id: one-throw
+    title: 'One throw, and an address of its own'
+    caption: Captures of the live site on December 8, 2026, at version 1.44.9 (1.13.13). The game is at play.throwingwood.com, and the pages about it are at throwingwood.com.
 artifacts:
   - file: home.png
     bundle: on-the-web
@@ -267,6 +273,36 @@ artifacts:
     caption: 'The What’s new page under “2 December 2026”. Web 1.25.0, on engine 1.13.0, says “The king is in the way” over the meter while the line to a kubb passes the king. Engine 1.13.0 starts a baton’s circle on the nearest field kubb that can be hit with the king clear, and starts kubbs thrown in half a meter to one side of the middle. Web 1.24.0, on engine 1.12.0, begins under them.'
     date: '2026-12-04'
     source: https://throwingwood.com/changelog/
+  - file: play-home.png
+    bundle: one-throw
+    title: The game’s home screen
+    caption: 'play.throwingwood.com as it opens: the title over the Park, with a bench, a lamp post, a picnic blanket and a king on the centre line, and a card that offers PLAY ONLINE, PRACTICE, PLAY THE COMPUTER and WATCH THE COMPUTER. The card’s last line reads “Throwing Wood 1.44.9 (1.13.13)”.'
+    date: '2026-12-08'
+    source: https://play.throwingwood.com/
+  - file: throw-page.png
+    bundle: one-throw
+    title: How the throw works
+    caption: 'The top of the page at throwingwood.com/throw/: “Every throw is your own. How far you pull and when you tap decide where the wood goes.” Under “Pull, let go, tap” are the three moves, pull back for distance, let go to swing, and tap on the solid mark.'
+    date: '2026-12-08'
+    source: https://throwingwood.com/throw/
+  - file: how-to-throw-card.png
+    bundle: one-throw
+    title: 'How to throw, card 1 of 4'
+    caption: The practice pitch in the Park under the first How to throw card, “Pull back for distance”. It says to press on the bar’s knob and pull down into the stripes, or hold Space, and that a deeper pull throws farther. A drawing of the bar is labelled PULL DOWN, over CLOSE, BACK and NEXT.
+    date: '2026-12-08'
+    source: https://play.throwingwood.com/practice/
+  - file: court-neighbours.png
+    bundle: one-throw
+    title: 'The Court, with a court either side'
+    caption: 'The practice pitch on the Court: a teal and blue mat inside low boards, three banners on the far wall, and beyond the boards on each side another court with a kubb standing on it. The bar at the right reads “Pull, let go, tap · 8 m”, and ARC 22° and TILT 0 are at the left.'
+    date: '2026-12-08'
+    source: https://play.throwingwood.com/practice/?scene=court
+  - file: scenes-court-clip.png
+    bundle: one-throw
+    title: 'The Court, on The nine scenes'
+    caption: 'The Court on the page of the nine scenes: a clip of play stopped on its first frame, where Mighty Maple has 2 kubbs standing and the computer 6, in slow motion on turn 5, under the line “Mighty Maple: two kubbs with one baton”. The words under it begin “Indoors, on a foam mat laid over a hard floor”.'
+    date: '2026-12-08'
+    source: https://throwingwood.com/scenes/#court
 ---
 
 Kubb: Throwing Wood on the web is the [Playdate game](/things/kubb-throwing-wood/) in a web browser. The Playdate game’s own code runs in it, unchanged: the geometry, the physics, the rules, the throwing order, the computer thrower and the [Planet Kubb Notation](/things/planet-kubb-score/). It is compiled as Lua 5.4 in WebAssembly, so the same throw gives the same result in every browser.
@@ -310,3 +346,9 @@ Version 1.12.0, on November 29, on engine 1.8.1, brought the scenes to [nine](#a
 Version 1.19.0, on December 1, added a third way to throw, Direct, beside Clock and Linear ([the pull request](https://github.com/jthingelstad/kubb.thingelstad.xyz/pull/201)). A player touches a target, draws back to see the likely flight, then swipes forward and lifts, with a mouse or a finger. Version 1.20.0, the same day, dropped the engines of the 1.5 and 1.7 games, and since then the site carries one engine, the newest ([the pull request](https://github.com/jthingelstad/kubb.thingelstad.xyz/pull/204)).
 
 Six versions followed on December 2, one for each engine from 1.10.0 to 1.13.0 and two more, and [What’s new](#artifact-whats-new-december-2.png) lists them under that day. In version 1.21.0 the pitch no longer wears as a match is played, the Court is a foam mat, drawn matte, and Techno has electronic sounds of its own. In 1.22.0 every pitch is flat. Version 1.24.0 offers the iPhone app in a bar at the top of Safari on an iPhone or iPad, and a pitch’s own page opens the app on that pitch. In 1.25.0 the game says “The king is in the way” over the meter while the line to a kubb passes the king ([the pull request](https://github.com/jthingelstad/kubb.thingelstad.xyz/pull/231)). With each new engine, matches made on the one before could no longer be replayed. On December 3, when the iPhone app that plays online with it reached the App Store, the site stopped sending players to TestFlight.
+
+On December 4 the three ways to throw became one. Since version 1.26.0 every throw is [a pull, a let-go and a tap](#artifact-throw-page.png): pull back for distance, let go to start the swing, and tap as the knob crosses the solid mark ([the pull request](https://github.com/jthingelstad/kubb.thingelstad.xyz/pull/240)). Clock, Linear and Direct are gone. Two fingers move where the thrower stands, and One key in Settings makes each move a single press. The practice pitch teaches the throw on [four cards](#artifact-how-to-throw-card.png).
+
+The same day the game got an address of its own. From version 1.27.0 it is at [play.throwingwood.com](https://play.throwingwood.com/), the pages about it stay at throwingwood.com, and a pitch’s link is still at throwingwood.com ([the pull request](https://github.com/jthingelstad/kubb.thingelstad.xyz/pull/246)). Version 1.29.0 installs as an app and plays the computer and practice with no connection ([the pull request](https://github.com/jthingelstad/kubb.thingelstad.xyz/pull/248)). Since 1.30.0 it opens on [a home screen of its own](#artifact-play-home.png), with the computer playing behind the menu ([the pull request](https://github.com/jthingelstad/kubb.thingelstad.xyz/pull/261)), and since 1.32.0 the page of the nine scenes has [a clip of play in each](#artifact-scenes-court-clip.png) ([the pull request](https://github.com/jthingelstad/kubb.thingelstad.xyz/pull/264)).
+
+A pitch also began to keep every game played on it. Any player can press PLAY AGAIN, and a match can be the best of 3, 5 or 7. Each game has its own replay and its own link, and the browser keeps a list called Your online games ([the pull request](https://github.com/jthingelstad/kubb.thingelstad.xyz/pull/269)). A replay can be watched for 28 days, and the result is kept for a year ([the pull request](https://github.com/jthingelstad/kubb.thingelstad.xyz/pull/270)). The scenes filled in the same day: the Park, Techno and Camping in version 1.36.0 ([the pull request](https://github.com/jthingelstad/kubb.thingelstad.xyz/pull/244)) and the other six in 1.40.0, where [the Court](#artifact-court-neighbours.png) has a court on either side of it ([the pull request](https://github.com/jthingelstad/kubb.thingelstad.xyz/pull/272)).

@@ -1,6 +1,6 @@
 ---
 title: 'Kubb: Throwing Wood'
-summary: 'A game of Kubb for the Playdate, thrown with the crank. Jamie began it in November 2026, and its core became the Kubb Engine, which the web and iPhone games run too. Version 1.1.1 is on the game’s page to sideload, and on November 27, 2026, Jamie sent that build to Panic for the Playdate Catalog.'
+summary: 'A game of Kubb for the Playdate, thrown with the crank. Jamie began it in November 2026, and its core became the Kubb Engine, which the web and iPhone games run too. On November 27, 2026, Jamie sent version 1.1.1 to Panic for the Playdate Catalog. Version 1.7.1, with a timed throw on the crank, has been on the game’s page to sideload since December 6.'
 collection: Games
 status: active
 url: null
@@ -78,6 +78,9 @@ bundles:
   - id: launcher
     title: Launcher
     caption: How the game is to look on the Playdate’s home screen.
+  - id: version-1-7-1
+    title: 'Version 1.7.1, the timed throw'
+    caption: The game’s release notes as its repository had them on December 6, 2026, and a capture of the game’s page on throwingwood.com on December 8.
 artifacts:
   - file: rc-title.png
     bundle: release-candidate
@@ -473,6 +476,18 @@ artifacts:
     caption: 'The top of the page: “In development”, the title card, and “A game of Kubb for the Playdate. The crank is the throwing arm.” See it play begins under it, with the game’s How to play card for the pitch.'
     date: '2026-12-01'
     source: https://playdate.thingelstad.xyz/throwing-wood/
+  - file: releases-1.7.1.md
+    bundle: version-1-7-1
+    title: 'Releases, to 1.7.1'
+    caption: Each version with its build number and what it changed, to 1.7.1, build 27, on December 6, 2026, “the first release since 1.1.1, carrying 1.2.0 to 1.7.0”. Builds 20 to 26 are each marked “not yet released”.
+    date: '2026-12-06'
+    source: https://github.com/jthingelstad/playdate-kubb/blob/1517eb3524b6a72387d417a9c37ed9ea71a0d080/docs/notes/releases.md
+  - file: crank-to-throw.png
+    bundle: version-1-7-1
+    title: Crank to throw
+    caption: 'The “Crank to throw” part of the Playdate page on throwingwood.com: “The crank is your arm, and the throw is all timing.” Three numbered steps follow, wind it back, start the swing with the d-pad, A or B, and press again as the arm crosses the solid mark, over a table of the controls before the throw.'
+    date: '2026-12-08'
+    source: https://throwingwood.com/playdate/#crank
 ---
 
 Kubb: Throwing Wood is a game of [Kubb](/things/planet-kubb/) for the [Playdate](https://play.date/), the small yellow handheld with a crank on its side. The crank is the throwing arm, read as a clock. Pulled back up the left side it sets the power, about 4 meters at 9 o’clock and 8 at 10; swung forward, where it stops sets the arc, 3 o’clock for a base kubb and half past 3 for the king. The d-pad moves a target circle over the far half, A and the d-pad walk the thrower, and B plans the arc and a baton’s tilt or a drilled kubb’s spin. A player who never touches A or B can just point and throw.
@@ -494,6 +509,8 @@ On November 19 Jamie wrote down what one player had found: “a playdate user wa
 On November 20 its main branch moved twice. Version 0.9.8 carries engine core 0.8.2, with the low, firm throw at a kubb a step away, and the title shows the game’s version and the engine’s, 0.9.8 (0.8.2). A check run on a Playdate before and after found that the short throw’s plan had grown from about 2 milliseconds to about 25. With engine 0.8.2, and the plan worked out every other frame while the circle moves, [aiming at a kubb a step away](#artifact-device-short-aim.png) now costs about what it costs at 6 meters. The raise view gained REST OF GAME, which raises every kubb for the rest of the match. Crank traces are recorded only when a debug file is on the Playdate. And the kubb set is gone from the Playdate: a set is a look for colour screens. Version 0.10.0, build 10, carries engine core 0.9.0. VS PLAYDATE has a COMPUTER row in its match options, with B held a tap of the d-pad moves the arc, tilt or spin one tick and a hold slides it, and a kubb’s spin is kept for the turn. Neither is a test build on the game’s page yet; that is still 0.9.7. The same afternoon the game’s page on throwingwood.com, [/playdate/](/things/kubb-throwing-wood-web/#artifact-playdate-page.png), came to carry its reel and the download of 0.9.7 with the steps to sideload it, from the files on playdate.thingelstad.xyz.
 
 Version 1.0.0, build 17, was tagged on November 22 on the engine’s core 1.0.0 ([the pull request](https://github.com/jthingelstad/playdate-kubb/pull/165)). It has the drive, a low hard baton into a close group of kubbs, Kid matches with three base kubbs and a closer line to throw from, and made-up names for players. Version 1.1.0, build 18, on November 26, on engine 1.4.0, was the first build offered for download since 0.9.7 ([the pull request](https://github.com/jthingelstad/playdate-kubb/pull/169)). Each person throws on EASY, STANDARD or HARD, the throw to go decides who throws first, the view stays at the player’s own end while the Playdate throws, and lying kubbs are raised in any order. On November 27 Jamie sent the game to Panic for the Playdate Catalog as version 1.1.1, build 19, on engine 1.4.1 ([his post](https://www.thingelstad.com/2026/11/27/i-submitted-kubb-throwing-wood.html)), and the same build became the download on [the game’s page](#artifact-playdate-games-page.png). [The release notes at that tag](#artifact-releases-1.1.1.md) keep every version.
+
+Version 1.7.1, build 27, on engine 1.13.3, became the download on December 6, the first since 1.1.1. It carries everything from 1.2.0 to 1.7.0, and [the release notes](#artifact-releases-1.7.1.md) mark each of those “not yet released”. The throw is now a timed one: [wind the crank back, press to start the swing, and press again as the arm crosses the solid mark](#artifact-crank-to-throw.png) ([the pull request](https://github.com/jthingelstad/playdate-kubb/pull/195)). Against the Playdate no card waits for a press, and whose turn it is shows as a cue in the flag. The Playdate’s own throws are seen through the engine’s TV camera, from near, from the side or from the target, with one cut before the strike ([the pull request](https://github.com/jthingelstad/playdate-kubb/pull/196)). Since 1.5.0 the game plays on grass alone. Beside 1.7.0, version 1.7.1 skips drawing a frame of a flight whose picture has not changed, so busy throws settle 3 to 5% sooner ([the pull request](https://github.com/jthingelstad/playdate-kubb/pull/203)).
 
 Why the Playdate came first, in Jamie’s words of November 25: “I’ve had a Playdate since it was released and I like the little devices unique crank and thought it would be a great way to throw a baton.” And: “Throwing Wood was actually first built on the Playdate and was the first platform it ran on! Only after that did I pull the Kubb Engine out and create versions for the Web and iPhone.” ([his post](https://www.thingelstad.com/2026/11/25/introducing-kubb-throwing-wood.html)).
 

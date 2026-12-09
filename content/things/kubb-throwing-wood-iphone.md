@@ -1,6 +1,6 @@
 ---
 title: 'Kubb: Throwing Wood for iPhone'
-summary: 'Kubb: Throwing Wood as a native iPhone app, begun on November 17, 2026. It runs the Kubb Engine in Lua with musl’s math built in, so its throws match the web game’s hash for hash, and it plays on the same pitches. Since November 19 it plays on an iPad too, the same game on a bigger screen. It has been in the App Store since November 24, 2026, when Apple approved version 1.0.0, and version 1.4.0, on November 30, has nine pitches to play on. Version 1.9.0, on December 3, runs engine 1.13.0. Since December 2 the same project also builds an app for Apple TV that only watches a match, and a game for Apple Vision Pro.'
+summary: 'Kubb: Throwing Wood as a native iPhone app, begun on November 17, 2026. It runs the Kubb Engine in Lua with musl’s math built in, so its throws match the web game’s hash for hash, and it plays on the same pitches. Since November 19 it plays on an iPad too, the same game on a bigger screen. It has been in the App Store since November 24, 2026, when Apple approved version 1.0.0, and version 1.4.0, on November 30, has nine pitches to play on. Version 2.0.0, in the App Store since December 7, runs engine 1.13.10 and throws with one timed move, a pull, a let-go and a tap. Since December 2 the same project also builds an app for Apple TV and a game for Apple Vision Pro. The Apple TV app at first only showed a match, and since December 4 it also plays on its own with the remote.'
 collection: Games
 status: active
 url: https://apps.apple.com/us/app/kubb-throwing-wood/id6836326990
@@ -48,6 +48,7 @@ story:
     - The layout reads the window’s size, never the device’s. A window taller than 1.05 times its width is laid out upright and any other wide, so an iPad upright, on its side or in a resizable window gets one of the same two layouts as a phone.
     - Wood knocks on impact, and Core Haptics taps as the dial’s arm enters or leaves a target band and when the king falls; sound and haptics each have a switch.
     - Since December 2, 2026, the project also builds an Apple TV app and an Apple Vision Pro app, on the same kit and the same engine, under the iPhone app’s bundle id and one App Store record. The TV has no throw controls. It makes a pitch by joining it as a player that never takes a side, so the pitch server makes it the host. The headset draws the pitch in RealityKit, and hand tracking turns a swing into the throw the iPhone’s Direct control sends.
+    - Since December 4, 2026, the Apple TV plays practice and a match against the computer on its own. A swipe down on the Siri Remote’s clickpad is the pull, a lift starts the swing and a click releases, and a game controller’s right trigger pulls by its depth. Before its first throw the TV measures the remote’s lag over 8 sweeps. The same screens run on an iPad as PITCH DISPLAY, laid out at 1920 by 1080 and scaled whole to the window.
   stack:
     - Swift
     - SwiftUI
@@ -70,7 +71,7 @@ story:
   questions:
     - Can I play someone on the website from my iPhone?
     - Why does the app bring its own math library?
-    - What is the difference between the clock and the linear meter?
+    - How does the timed throw work?
 bundles:
   - id: review-pictures
     title: The review pictures
@@ -93,6 +94,9 @@ bundles:
   - id: version-1-9-0
     title: 'Version 1.9.0, and the Apple TV'
     caption: Five of the ten pictures the app’s repository keeps for the App Store at version 1.9.0, taken in the iOS simulator on an iPhone 17 Pro Max on December 2, 2026, with matches made up for them, and the Apple TV app’s Top Shelf picture, written by the app’s own icon tool that day. Brave Birch and Sleepy Oak are the pictures’ own names.
+  - id: version-2-0-0
+    title: Version 2.0.0
+    caption: Four of the pictures the app’s repository keeps for the App Store at version 2.0.0, taken in the iOS simulator on an iPhone 17 Pro Max on December 6, 2026, with matches made up for them. Brave Birch is the pictures’ own name.
 artifacts:
   - file: aim-clock.png
     bundle: review-pictures
@@ -291,6 +295,30 @@ artifacts:
     caption: 'The picture an Apple TV shows across the top of its home screen when the app is chosen, 2,320 pixels by 720: the king’s crown, close up, on the Park’s grass under a pale sky.'
     date: '2026-12-02'
     source: https://github.com/jthingelstad/throwingwood-ios/blob/8d8661d17d1d64ac54c75a7679863b1f9c21b9cb/ThrowingWoodTV/Assets.xcassets/App%20Icon%20%26%20Top%20Shelf%20Image.brandassets/Top%20Shelf%20Image%20Wide.imageset/TopShelfImageWide%401x.png
+  - file: store-2.0.0-meter.png
+    bundle: version-2-0-0
+    title: The timed throw
+    caption: 'Turn 9, baton 1 of 6, with 4 field kubbs, in the Park: Brave Birch aims at a group of field kubbs by the centre line. The bar beside the aim circle has a yellow block near its top, and the knob at its foot reads “Fling! · 4 m”. ARC 7° and TILT 0 are at the lower left, and the score boxes read 3 and 7.'
+    date: '2026-12-06'
+    source: https://github.com/jthingelstad/throwingwood-ios/blob/1b9660737e616b2109a92ef1d2e6c8b891b92c19/docs/store/iphone-17-pro-max-1-meter.png
+  - file: store-2.0.0-beach.png
+    bundle: version-2-0-0
+    title: The Beach
+    caption: 'A baton in flight over the sand, upright, with its shadow on the ground ahead of it. The sea and three gulls are behind the far baseline’s kubbs, and the king stands at the left edge. Turn 1, baton 1 of 2, 5 and 5, with SKIP at the lower left.'
+    date: '2026-12-06'
+    source: https://github.com/jthingelstad/throwingwood-ios/blob/1b9660737e616b2109a92ef1d2e6c8b891b92c19/docs/store/iphone-17-pro-max-3-beach.png
+  - file: store-2.0.0-camping.png
+    bundle: version-2-0-0
+    title: 'Camping, with sparks'
+    caption: 'The same throw at the campsite at night. The pitch’s lines glow, the king is lit gold, and the baton leaves a trail of sparks behind it. Dark pines stand under a few stars.'
+    date: '2026-12-06'
+    source: https://github.com/jthingelstad/throwingwood-ios/blob/1b9660737e616b2109a92ef1d2e6c8b891b92c19/docs/store/iphone-17-pro-max-4-camping.png
+  - file: store-2.0.0-tournament.png
+    bundle: version-2-0-0
+    title: 'The Tournament, with a pitch beyond'
+    caption: 'The same throw at the Tournament: mown stripes, kubbs with blue tops and red and white bands, and a king with a star on its crown. Beyond the far baseline is another pitch with its own kubbs and king, flags on poles, a red and white tent and small signs with pitch numbers.'
+    date: '2026-12-06'
+    source: https://github.com/jthingelstad/throwingwood-ios/blob/1b9660737e616b2109a92ef1d2e6c8b891b92c19/docs/store/iphone-17-pro-max-9-tournament.png
 ---
 
 Kubb: Throwing Wood for iPhone is the game Jamie began on the Playdate, made for a phone. It plays practice, a match against the computer, and matches on a shared pitch with friends, and a phone and a browser can play opposite sides of the same match. At the end of a match the score sheet is there in [Planet Kubb Notation](/things/planet-kubb-score/), with a rematch a button away.
@@ -322,5 +350,9 @@ Version 1.4.0, build 359, on engine 1.8.1, reached the App Store on November 30 
 On December 2 the app’s repository gained two more apps. One is for Apple TV, and it only watches ([the pull request](https://github.com/jthingelstad/throwingwood-ios/pull/119)). The television starts a pitch and shows its code and a QR code, the players throw on their phones or on the web, and the TV shows the match full screen. A throw that fells two kubbs or more, or the king, is played again at 0.4 of its speed. It can also watch any open game. [Its Top Shelf picture](#artifact-tv-top-shelf.png) is the king’s crown. The other is a game for Apple Vision Pro ([the pull request](https://github.com/jthingelstad/throwingwood-ios/pull/118)). The pitch lies at life size on the floor of the room, 5 meters by 8, or small on a table. A player pinches the baton waiting by the hand, swings underhand and opens the fingers, in a match against the computer or on the practice pitch, in any of the nine scenes. It had no play with friends when it was built. Both carry the iPhone app’s bundle id and share its one App Store record.
 
 Version 1.9.0, build 481, on engine 1.13.0, reached the App Store on December 3 ([What’s new](https://throwingwood.com/changelog/)). It plays online with the web again, which from December 2 ran engines the App Store’s version 1.4.0 did not have. The aim it offers keeps the king out of the line, every pitch is flat, each scene has its own ground, set and sounds, and Direct joins Clock and Linear in Settings. The Apple TV and Apple Vision Pro apps were still in Apple’s review that day ([the pull request](https://github.com/jthingelstad/kubb.thingelstad.xyz/pull/238)). [The pictures for the App Store](#artifacts-version-1-9-0) were taken again on December 2, ten for each of two iPhones and nine for an iPad ([the pull request](https://github.com/jthingelstad/throwingwood-ios/pull/142)). Among them are [a double in slow motion](#artifact-store-1.9.0-double.png), [a friend’s throw watched online](#artifact-store-1.9.0-online.png), [Mars](#artifact-store-1.9.0-mars.png), [the Court](#artifact-store-1.9.0-court.png) and [Snow](#artifact-store-1.9.0-snow.png).
+
+On December 4 the Apple TV app, which until then only showed a pitch, began to play on its own. Its start menu has PRACTICE and PLAY THE COMPUTER, thrown with the Siri Remote: a swipe down on the clickpad pulls, a lift starts the swing and a click releases. A game controller’s right trigger does the same. Before its first throw the TV measures the remote’s lag over 8 sweeps ([the pull request](https://github.com/jthingelstad/throwingwood-ios/pull/149)). The same day a spare iPad gained PITCH DISPLAY, the TV’s screens for a room to watch ([the pull request](https://github.com/jthingelstad/throwingwood-ios/pull/146)).
+
+Version 2.0.0, build 564, on engine 1.13.10, reached the App Store on December 7, for iPhone and iPad ([What’s new](https://throwingwood.com/changelog/)). Its throw is the web’s timed throw, [a pull, a let-go and a tap](#artifact-store-2.0.0-meter.png), and Clock, Linear and Direct are gone ([the pull request](https://github.com/jthingelstad/throwingwood-ios/pull/143)). A match can be the best of 3, 5 or 7, any player can start the next game, and the app keeps a list of its online games. The scenes are fuller, among them [the Beach](#artifact-store-2.0.0-beach.png), [Camping](#artifact-store-2.0.0-camping.png) and [the Tournament](#artifact-store-2.0.0-tournament.png). It went to Apple on the evening of December 6 ([the pull request](https://github.com/jthingelstad/throwingwood-ios/pull/187)). Apple approved the Apple Vision Pro game at 2.0.0 on December 7 as well, and the Apple TV app at 2.0.0 was still in review that day ([the pull request](https://github.com/jthingelstad/kubb.thingelstad.xyz/pull/295)).
 
 Its bundle id is `com.throwingwood.app`, at the game’s own domain, and its privacy page is [on throwingwood.com](https://throwingwood.com/privacy/). Every upload to TestFlight, and the App Store, is Jamie’s call.
