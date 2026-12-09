@@ -1,3 +1,95 @@
+- id: kubb-throwing-wood-iphone-2-0-0
+  date: 2026-12-07
+  kind: milestone
+  title: 'Kubb: Throwing Wood 2.0.0 for iPhone'
+  summary: 'Build 564, on engine 1.13.10, is in the App Store for iPhone and iPad. Every throw is one timed move, a pull, a let-go and a tap, and Clock, Linear and Direct are gone. A match can be the best of 3, 5 or 7, the app keeps a list of its online games, and the scenes are fuller. Apple approved the Apple Vision Pro game at 2.0.0 the same day, and the Apple TV app was still in review.'
+  source: https://throwingwood.com/changelog/
+  things:
+    - kubb-throwing-wood-iphone
+- id: things-4-good-jar-label-look
+  date: 2026-12-07
+  kind: development
+  title: 'Things 4 Good is drawn like its jar labels'
+  summary: 'The whole site takes the look of the hand-drawn labels on the candle jars: white paper, black ink, typewriter headings and square black buttons, with marigold the one accent. The cards the site shares were drawn again the same way that evening.'
+  source: https://github.com/jthingelstad/things4good.xyz/pull/79
+  things:
+    - things-4-good
+    - cards
+- id: escaping-things-openstreetmap
+  date: 2026-12-07
+  kind: development
+  title: 'Escaping Things moves its maps to OpenStreetMap'
+  summary: 'The tiles under the map and the trip maps had begun to answer with a stamp asking for a key, so both now draw on OpenStreetMap’s tiles, darkened to sit on the dark site. The same day the site’s words were rewritten more plainly and its /featured/ page was retired.'
+  source: https://github.com/jthingelstad/escape.thingelstad.com/pull/34
+  things:
+    - escaping-things
+- id: kubb-throwing-wood-playdate-1-7-1
+  date: 2026-12-06
+  kind: milestone
+  title: 'Kubb: Throwing Wood 1.7.1 for Playdate'
+  summary: 'Build 27, on engine 1.13.3, is the test build to sideload, the first since 1.1.1. The throw is a timed one on the crank: wind back, press to start the swing, and press again on the solid mark. Against the Playdate, cues replace the cards that waited for a press, and its throws are watched through the engine’s TV camera.'
+  source: https://throwingwood.com/changelog/
+  things:
+    - kubb-throwing-wood
+- id: elixir-your-2026
+  date: 2026-12-06
+  kind: development
+  title: 'Elixir shows a player their 2026'
+  summary: 'A player’s page has a 2026 tab, their year in Clash Royale as Elixir recorded it: battles, game modes, badges, the deck played most and the cards given away. Every card says since when, with no ratings and no rankings. Share makes a link anyone can open, a clan has its year too, and a leader can share it.'
+  source: https://elixir.poapkings.com/updates/2026-12-06-your-2026-in-elixir
+  things:
+    - elixir
+- id: weekly-thing-links-name-the-issue
+  date: 2026-12-06
+  kind: development
+  title: 'Weekly Thing links name the issue, never the reader'
+  summary: 'WT Builder tags every outbound link an issue prints, on the website, in the email and in the podcast’s chapters, with the issue’s number, as ref=weekly-thing-N and three utm tags. The tags are added as the edition is written out, so the items and the link records keep each address as it was typed.'
+  source: https://github.com/jthingelstad/wt-builder/pull/22
+  things:
+    - wt-builder
+    - weekly-thing
+- id: kubb-engine-wood-models
+  date: 2026-12-04
+  kind: development
+  title: 'The Kubb Engine holds the wood as 3D models'
+  summary: 'From version 1.13.5 each kubb, king and baton is one closed mesh with its paint, and from 1.13.6 the king’s top is carved into its crown. Versions 1.13.7 and 1.13.8 add what each scene paints, the stake, the pitch’s lines and the sets’ names. No golden hash moves. On December 5 the engine’s page began to draw the models, to be turned with a drag.'
+  source: https://github.com/jthingelstad/kubb-engine/pull/131
+  things:
+    - kubb-engine
+    - kubb-throwing-wood-web
+- id: kubb-throwing-wood-apple-tv-plays
+  date: 2026-12-04
+  kind: development
+  title: 'The Apple TV app plays on its own'
+  summary: 'The Apple TV app, which until now only showed a pitch, has PRACTICE and PLAY THE COMPUTER. A swipe down on the Siri Remote’s clickpad pulls, a lift starts the swing and a click releases, and a game controller’s trigger does the same. The TV measures the remote’s lag over 8 sweeps before the first throw. An iPad can be the pitch display too.'
+  source: https://github.com/jthingelstad/throwingwood-ios/pull/149
+  things:
+    - kubb-throwing-wood-iphone
+- id: kubb-throwing-wood-web-pitch-keeps-games
+  date: 2026-12-04
+  kind: development
+  title: 'A pitch keeps every game played on it'
+  summary: 'On the web, any player can press PLAY AGAIN and a match can be the best of 3, 5 or 7, on engine 1.13.1, with the teams taking turns to throw first. Each game has its own replay and link, the browser keeps a list called Your online games, a replay can be watched for 28 days and its result is kept for a year.'
+  source: https://github.com/jthingelstad/kubb.thingelstad.xyz/pull/269
+  things:
+    - kubb-throwing-wood-web
+    - kubb-engine
+- id: kubb-throwing-wood-web-play-address
+  date: 2026-12-04
+  kind: milestone
+  title: 'The game moves to play.throwingwood.com'
+  summary: 'From web version 1.27.0 the game has an address of its own, and the pages about it stay at throwingwood.com. It installs as an app, plays the computer and practice with no connection, and since 1.30.0 opens on its own home screen with the computer playing behind the menu.'
+  source: https://github.com/jthingelstad/kubb.thingelstad.xyz/pull/246
+  things:
+    - kubb-throwing-wood-web
+- id: kubb-throwing-wood-web-one-throw
+  date: 2026-12-04
+  kind: milestone
+  title: 'One way to throw'
+  summary: 'Web version 1.26.0 replaces Clock, Linear and Direct with one throw: pull back for distance, let go to start the swing, and tap as the knob crosses the solid mark. Two fingers move where the thrower stands, and One key in Settings makes each move a single press.'
+  source: https://github.com/jthingelstad/kubb.thingelstad.xyz/pull/240
+  things:
+    - kubb-throwing-wood-web
 - id: thingelstad-com-mcp-escaping-things
   date: 2026-12-06
   kind: milestone
