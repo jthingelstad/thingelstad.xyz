@@ -2,9 +2,10 @@
   "kind": "commits",
   "repository": "jthingelstad/elixir-mcp",
   "url": "https://github.com/jthingelstad/elixir-mcp",
-  "observedAt": "2026-12-08T00:30:17.748Z",
+  "observedAt": "2026-12-10T01:29:33.353Z",
   "branch": "main",
   "commits": [
+    {"sha":"ff07fae10aea","date":"2026-12-09T12:47:39.000Z","subject":"Daily series test: seed the season before, so 'previous' resolves after a rollover","by":"agent","agents":["claude"]},
     {"sha":"bc90a8b086d5","date":"2026-12-06T19:53:44.000Z","subject":"Year recap: a war week counts only once it is over","by":"agent","agents":["claude"]},
     {"sha":"06c888f301a1","date":"2026-12-06T19:44:34.000Z","subject":"Clan year post test: its second client ends in a finally","by":"agent","agents":["claude"]},
     {"sha":"18f23d00b137","date":"2026-12-06T19:44:34.000Z","subject":"Clan's year: which one is you, a leader shares it, and the year freezes","by":"agent","agents":["claude"],"paths":["packages/clan"]},

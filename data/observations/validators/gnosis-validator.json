@@ -2,8 +2,8 @@
   "kind": "validators",
   "thing": "gnosis-validator",
   "chain": "gnosis",
-  "observedAt": "2026-12-08T22:23:23.451Z",
-  "until": 1972189,
+  "observedAt": "2026-12-10T01:29:33.353Z",
+  "until": 1973408,
   "indices": [
     106644, 106645, 106646, 106647, 106678, 106679, 106680, 106681, 106697, 106698, 106699, 106700, 106701, 106702,
     106703, 106704, 106823, 106824, 106825, 106826, 106860, 106861, 106862, 106863, 106864, 106865, 106866, 106867,
@@ -13,11 +13,11 @@
   "active": 32,
   "online": 32,
   "slashed": 0,
-  "proposed": 3438,
+  "proposed": 3440,
   "missed": 360,
   "orphaned": 0,
   "firstProposal": "2022-09-15",
-  "latestProposal": "2026-12-08",
+  "latestProposal": "2026-12-09",
   "months": [
     { "month": "2022-09", "proposed": 32, "missed": 3, "orphaned": 0 },
     { "month": "2022-10", "proposed": 120, "missed": 0, "orphaned": 0 },
@@ -70,6 +70,6 @@
     { "month": "2026-09", "proposed": 0, "missed": 46, "orphaned": 0 },
     { "month": "2026-10", "proposed": 0, "missed": 72, "orphaned": 0 },
     { "month": "2026-11", "proposed": 24, "missed": 35, "orphaned": 0 },
-    { "month": "2026-12", "proposed": 16, "missed": 0, "orphaned": 0 }
+    { "month": "2026-12", "proposed": 18, "missed": 0, "orphaned": 0 }
   ]
 }
