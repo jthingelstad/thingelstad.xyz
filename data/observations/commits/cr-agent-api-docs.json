@@ -2,9 +2,10 @@
   "kind": "commits",
   "repository": "jthingelstad/cr-agent-api-docs",
   "url": "https://github.com/jthingelstad/cr-agent-api-docs",
-  "observedAt": "2026-11-24T13:10:07.694Z",
+  "observedAt": "2026-12-10T01:29:33.353Z",
   "branch": "main",
   "commits": [
+    {"sha":"75fdea75c961","date":"2026-12-09T00:08:54.000Z","subject":"Leader Message: add Supercell's official 12-hour cooldown","by":"agent","agents":["claude"]},
     {"sha":"2ba4063cd2d0","date":"2026-11-18T00:37:49.000Z","subject":"Constrain docs audit to the approved dev-only picomatch advisory","by":"agent"},
     {"sha":"dfef1528d598","date":"2026-11-18T00:37:49.000Z","subject":"Document current Evo Hero and Wild slot rules with source provenance","by":"agent"},
     {"sha":"be3b85d006ab","date":"2026-11-17T11:40:49.000Z","subject":"Badges: the icon is one image per badge and tier","by":"agent","agents":["claude"]},

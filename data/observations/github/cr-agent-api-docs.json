@@ -2,7 +2,7 @@
   "kind": "github",
   "repository": "jthingelstad/cr-agent-api-docs",
   "url": "https://github.com/jthingelstad/cr-agent-api-docs",
-  "observedAt": "2026-12-01T00:03:26.140Z",
+  "observedAt": "2026-12-10T01:29:33.353Z",
   "repositoryCreatedAt": "2026-03-10T00:39:15.000Z",
   "archived": false,
   "description": "Agent-first reference documentation for the public Clash Royale API (api.clashroyale.com/v1) — built for LLM agents, automation workflows, and API clients.",
@@ -10,7 +10,7 @@
   "forks": 0,
   "languages": [
     { "name": "Python", "bytes": 87305 },
-    { "name": "JavaScript", "bytes": 38874 },
+    { "name": "JavaScript", "bytes": 39028 },
     { "name": "Shell", "bytes": 2407 }
   ],
   "release": null,
@@ -19,17 +19,18 @@
       "path": null,
       "branch": "main",
       "since": "2026-09-01T00:00:00.000Z",
-      "until": "2026-12-01T00:03:26.140Z",
-      "count": 96,
+      "until": "2026-12-10T01:29:33.353Z",
+      "count": 97,
       "complete": true,
       "months": [
         { "month": "2026-09", "count": 69 },
         { "month": "2026-10", "count": 12 },
-        { "month": "2026-11", "count": 15 }
+        { "month": "2026-11", "count": 15 },
+        { "month": "2026-12", "count": 1 }
       ],
       "latestCommit": {
-        "date": "2026-11-18T00:37:49.000Z",
-        "url": "https://github.com/jthingelstad/cr-agent-api-docs/commit/2ba4063cd2d0c09199a8df98bac31e3f0bcb568f"
+        "date": "2026-12-09T00:08:54.000Z",
+        "url": "https://github.com/jthingelstad/cr-agent-api-docs/commit/75fdea75c961c72d0e3d315b23c8ffda26e83ea1"
       }
     }
   ]
