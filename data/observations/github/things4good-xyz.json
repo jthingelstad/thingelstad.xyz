@@ -2,14 +2,14 @@
   "kind": "github",
   "repository": "jthingelstad/things4good.xyz",
   "url": "https://github.com/jthingelstad/things4good.xyz",
-  "observedAt": "2026-12-08T22:23:23.451Z",
+  "observedAt": "2026-12-11T04:23:11.256Z",
   "repositoryCreatedAt": "2026-06-04T03:37:10.000Z",
   "archived": false,
   "description": "Things 4 Good — a handmade candle fundraiser site. Built with Eleventy.",
   "stars": 1,
   "forks": 0,
   "languages": [
-    { "name": "JavaScript", "bytes": 242108 },
+    { "name": "JavaScript", "bytes": 243779 },
     { "name": "Nunjucks", "bytes": 174775 },
     { "name": "CSS", "bytes": 72327 },
     { "name": "Smarty", "bytes": 430 }
@@ -20,18 +20,18 @@
       "path": null,
       "branch": "main",
       "since": "2026-09-01T00:00:00.000Z",
-      "until": "2026-12-08T22:23:23.451Z",
-      "count": 87,
+      "until": "2026-12-11T04:23:11.256Z",
+      "count": 88,
       "complete": true,
       "months": [
         { "month": "2026-09", "count": 2 },
         { "month": "2026-10", "count": 14 },
         { "month": "2026-11", "count": 61 },
-        { "month": "2026-12", "count": 10 }
+        { "month": "2026-12", "count": 11 }
       ],
       "latestCommit": {
-        "date": "2026-12-08T01:17:00.000Z",
-        "url": "https://github.com/jthingelstad/things4good.xyz/commit/fa72ccd10c0402dd0082bbab3518077d3c6298d5"
+        "date": "2026-12-10T22:51:20.000Z",
+        "url": "https://github.com/jthingelstad/things4good.xyz/commit/e9ca9e26b84649a55cb7e5e44fc7dcd54bb2deb4"
       }
     }
   ]
