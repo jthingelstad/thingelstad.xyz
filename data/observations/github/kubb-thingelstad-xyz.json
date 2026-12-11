@@ -2,17 +2,17 @@
   "kind": "github",
   "repository": "jthingelstad/kubb.thingelstad.xyz",
   "url": "https://github.com/jthingelstad/kubb.thingelstad.xyz",
-  "observedAt": "2026-12-10T01:29:33.353Z",
+  "observedAt": "2026-12-11T04:23:11.256Z",
   "repositoryCreatedAt": "2026-11-15T23:52:08.000Z",
   "archived": false,
   "description": "Play Kubb: Throwing Wood in a browser. Share a pitch link for online multiplayer, play the computer, or practice your throw.",
   "stars": 1,
   "forks": 0,
   "languages": [
-    { "name": "JavaScript", "bytes": 4895524 },
-    { "name": "CSS", "bytes": 126524 },
+    { "name": "JavaScript", "bytes": 5481356 },
+    { "name": "CSS", "bytes": 146361 },
     { "name": "HTML", "bytes": 17539 },
-    { "name": "TypeScript", "bytes": 6433 },
+    { "name": "TypeScript", "bytes": 6430 },
     { "name": "Shell", "bytes": 3809 },
     { "name": "Go Template", "bytes": 311 },
     { "name": "Smarty", "bytes": 153 }
@@ -23,16 +23,13 @@
       "path": null,
       "branch": "main",
       "since": "2026-09-01T00:00:00.000Z",
-      "until": "2026-12-10T01:29:33.353Z",
+      "until": "2026-12-11T04:23:11.256Z",
       "count": 300,
       "complete": false,
-      "months": [
-        { "month": "2026-11", "count": 25 },
-        { "month": "2026-12", "count": 275 }
-      ],
+      "months": [{ "month": "2026-12", "count": 300 }],
       "latestCommit": {
-        "date": "2026-12-10T01:12:29.000Z",
-        "url": "https://github.com/jthingelstad/kubb.thingelstad.xyz/commit/f1bc2188fa40170ae974845e2b4ae2264aea5b16"
+        "date": "2026-12-11T03:54:39.000Z",
+        "url": "https://github.com/jthingelstad/kubb.thingelstad.xyz/commit/cb7fb5b60ba34d900f32def5175f16c59e2df650"
       }
     }
   ]
