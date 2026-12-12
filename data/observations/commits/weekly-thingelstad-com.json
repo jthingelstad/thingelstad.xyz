@@ -2,9 +2,10 @@
   "kind": "commits",
   "repository": "jthingelstad/weekly.thingelstad.com",
   "url": "https://github.com/jthingelstad/weekly.thingelstad.com",
-  "observedAt": "2026-12-11T04:23:11.256Z",
+  "observedAt": "2026-12-12T04:11:07.933Z",
   "branch": "main",
   "commits": [
+    {"sha":"923d4bdabcff","date":"2026-12-11T06:33:29.000Z","subject":"Refresh librarian graph","by":"me"},
     {"sha":"b36fbf910b20","date":"2026-12-10T11:41:25.000Z","subject":"Refresh librarian graph","by":"me"},
     {"sha":"376a78aed848","date":"2026-12-09T12:39:38.000Z","subject":"Take ws 8.23.1 for the dev server's high advisory","by":"agent","agents":["claude"]},
     {"sha":"fbfb26930842","date":"2026-12-09T11:39:55.000Z","subject":"Refresh librarian graph","by":"me"},

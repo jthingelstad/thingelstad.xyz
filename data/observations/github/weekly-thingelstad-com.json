@@ -2,7 +2,7 @@
   "kind": "github",
   "repository": "jthingelstad/weekly.thingelstad.com",
   "url": "https://github.com/jthingelstad/weekly.thingelstad.com",
-  "observedAt": "2026-12-11T04:23:11.256Z",
+  "observedAt": "2026-12-12T04:11:07.933Z",
   "repositoryCreatedAt": "2026-04-07T23:18:30.000Z",
   "archived": false,
   "description": "Public website and archive for The Weekly Thing, Jamie Thingelstad's weekend newsletter since 2017 — a render surface of the Studio publishing brain.",
@@ -21,18 +21,18 @@
       "path": null,
       "branch": "main",
       "since": "2026-09-01T00:00:00.000Z",
-      "until": "2026-12-11T04:23:11.256Z",
+      "until": "2026-12-12T04:11:07.933Z",
       "count": 300,
       "complete": false,
       "months": [
-        { "month": "2026-09", "count": 49 },
+        { "month": "2026-09", "count": 48 },
         { "month": "2026-10", "count": 152 },
         { "month": "2026-11", "count": 68 },
-        { "month": "2026-12", "count": 31 }
+        { "month": "2026-12", "count": 32 }
       ],
       "latestCommit": {
-        "date": "2026-12-10T11:41:25.000Z",
-        "url": "https://github.com/jthingelstad/weekly.thingelstad.com/commit/b36fbf910b206bb6e0df0eb4f4b92d5bf53a21b1"
+        "date": "2026-12-11T06:33:29.000Z",
+        "url": "https://github.com/jthingelstad/weekly.thingelstad.com/commit/923d4bdabcff4a5b42c65d545e2e5c3379669c7f"
       }
     }
   ]
