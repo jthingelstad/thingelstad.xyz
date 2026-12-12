@@ -2,7 +2,7 @@
   "kind": "github",
   "repository": "jthingelstad/links.thingelstad.xyz",
   "url": "https://github.com/jthingelstad/links.thingelstad.xyz",
-  "observedAt": "2026-12-11T04:23:11.256Z",
+  "observedAt": "2026-12-12T04:11:07.933Z",
   "repositoryCreatedAt": "2026-10-23T20:39:28.000Z",
   "archived": false,
   "description": "Linking Things: every link Jamie has saved since 2005, searchable and connected.",
@@ -23,17 +23,17 @@
       "path": null,
       "branch": "main",
       "since": "2026-09-01T00:00:00.000Z",
-      "until": "2026-12-11T04:23:11.256Z",
-      "count": 210,
+      "until": "2026-12-12T04:11:07.933Z",
+      "count": 211,
       "complete": true,
       "months": [
         { "month": "2026-10", "count": 146 },
         { "month": "2026-11", "count": 43 },
-        { "month": "2026-12", "count": 21 }
+        { "month": "2026-12", "count": 22 }
       ],
       "latestCommit": {
-        "date": "2026-12-10T12:46:47.000Z",
-        "url": "https://github.com/jthingelstad/links.thingelstad.xyz/commit/e776b354bed1ee96b8c02aca0b3a7f97ef69cd26"
+        "date": "2026-12-11T06:30:33.000Z",
+        "url": "https://github.com/jthingelstad/links.thingelstad.xyz/commit/af0bdf202eb865599816cb1651b3aa1b582e75bf"
       }
     }
   ]
