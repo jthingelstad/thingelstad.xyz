@@ -1,3 +1,69 @@
+- id: kubb-throwing-wood-iphone-3-0-0-testers
+  date: 2026-12-10
+  kind: development
+  title: 'Kubb: Throwing Wood 3.0.0 goes to testers'
+  summary: 'Build 696, on engine 3.0.2, is uploaded for iPhone and iPad, Apple TV and Apple Vision Pro and sent to Beta App Review. It brings the web’s accounts, badges, tags and pitches that last to the apps, and the Apple TV signs in with a code that a phone confirms. Versions 2.1.0 and 2.1.2 before it were test builds only, so the App Store stays at 2.0.0.'
+  source: https://github.com/jthingelstad/throwingwood-ios/pull/246
+  things:
+    - kubb-throwing-wood-iphone
+- id: kubb-throwing-wood-web-pitches-and-tags
+  date: 2026-12-10
+  kind: milestone
+  title: 'Pitches that last, tags and typed names on the web'
+  summary: 'From version 1.74.0 a pitch is made once, with its scene, who can find it and an optional PIN, and a signed-in player’s pitches are listed on the home. Every player, pitch and game gets a tag, such as #K7QM3RXT, a signed-in player may type a name, and six new badges come from the server. The game runs engine 3.0 beside 2.1 and 1.13, so the apps in the App Store still join.'
+  source: https://throwingwood.com/changelog/
+  things:
+    - kubb-throwing-wood-web
+- id: kubb-engine-3-0-0
+  date: 2026-12-10
+  kind: milestone
+  title: 'Kubb Engine 3.0.0'
+  summary: 'A pitch’s scene, who can join and name are set once, when the pitch is made, and a game’s options stay the host’s. Three patches follow the same day: 3.0.1 checks a name a signed-in player types, 3.0.2 checks a tag, and 3.0.3 names a bot by its level. Every throw lands as before.'
+  source: https://github.com/jthingelstad/kubb-engine/pull/148
+  things:
+    - kubb-engine
+- id: kubb-throwing-wood-apple-tv-2-0-0
+  date: 2026-12-09
+  kind: milestone
+  title: 'Kubb: Throwing Wood 2.0.0 for Apple TV'
+  summary: 'Build 565 is in the App Store for Apple TV, two days after iPhone, iPad and Apple Vision Pro. Version 2.0.0 is now the App Store’s version on all three platforms.'
+  source: https://github.com/jthingelstad/throwingwood-ios/pull/202
+  things:
+    - kubb-throwing-wood-iphone
+- id: kubb-throwing-wood-kid-mode-removed
+  date: 2026-12-09
+  kind: development
+  title: 'Kid mode leaves Kubb: Throwing Wood'
+  summary: 'Engine 2.1.1 takes out the Kid rules, the Kid meter and the Kid computer, and the two Kid matches leave the golden set. The web drops Kid mode in version 1.51.0, where a saved Kid level becomes Beginner, and the Apple apps drop it in their next test build. The 2.0.0 apps in the App Store keep their Kid level, on engine 1.13.'
+  source: https://github.com/jthingelstad/kubb-engine/pull/146
+  things:
+    - kubb-engine
+    - kubb-throwing-wood-web
+    - kubb-throwing-wood-iphone
+- id: kubb-throwing-wood-web-accounts
+  date: 2026-12-08
+  kind: milestone
+  title: 'Accounts, badges and house pitches on the web'
+  summary: 'Version 1.45.0 lets a player sign in with an email address for a profile, and an account stays optional. Version 1.47.0, later that night, opens three house pitches, Beginner, Club and Pro, with bots in the empty seats, lists what is playing now, and gives a signed-in player badges. The computer is now called a bot.'
+  source: https://github.com/jthingelstad/kubb.thingelstad.xyz/pull/315
+  things:
+    - kubb-throwing-wood-web
+- id: kubb-engine-2-1-0
+  date: 2026-12-08
+  kind: milestone
+  title: 'Kubb Engine 2.1.0, numbered for the release'
+  summary: 'From 2.0 the engine’s major and minor version are the app release that carries it, so 1.13 is followed by 2.1.0. It counts 21 badges at Beginner, Club and Pro from a finished match’s log, adds 45 name words in five themes and names a pitch from its scene’s own words. Earlier the same day versions 1.13.11 and 1.13.12 let a host serve newer name words and the game’s colours as data.'
+  source: https://github.com/jthingelstad/kubb-engine/pull/144
+  things:
+    - kubb-engine
+- id: kubb-throwing-wood-web-pitch-link-30-days
+  date: 2026-12-08
+  kind: development
+  title: 'A pitch link lasts 30 days'
+  summary: 'A pitch nobody is on is kept 30 days after its last change, where it had been 48 hours, so a group can keep one link. A player who arrives after an hour with nobody on gets a fresh lobby, a match whose players have all been gone 10 minutes is ended, and a finished match’s link shows who won only after the server has replayed it.'
+  source: https://github.com/jthingelstad/kubb.thingelstad.xyz/pull/293
+  things:
+    - kubb-throwing-wood-web
 - id: kubb-throwing-wood-iphone-2-0-0
   date: 2026-12-07
   kind: milestone
