@@ -312,7 +312,7 @@ artifacts:
   - file: art-contact-sheet.png
     bundle: players-and-pitches
     title: Every profile picture and badge picture
-    caption: 'The contact sheet from the game’s art notes. First the 28 profile pictures, a king, a kubb and a baton in each of the nine scenes with Techno’s second kubb, then a bot’s picture for each level. Under them is a picture for each badge, at Beginner, Club and Pro where it has levels, with each badge’s short name beside it. A tool draws every one from the engine’s own pieces and scenes. The file was re-encoded for this page with a smaller palette.'
+    caption: 'The contact sheet from the game’s art notes. First the 28 profile pictures, a king, a kubb and a baton in each of the nine scenes with Techno’s second kubb, then a bot’s picture for each level. Under them is a picture for each badge, at Beginner, Club and Pro where it has levels, with each badge’s short name beside it. A tool draws every one from the engine’s own pieces and scenes.'
     date: '2026-12-10'
     source: https://github.com/jthingelstad/kubb.thingelstad.xyz/blob/4da8eba15ea2361481ef875d293252d2757f48a2/docs/art/contact-sheet.png
   - file: profile-picture-picker.png

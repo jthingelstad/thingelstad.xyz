@@ -57,7 +57,7 @@ bundles:
     caption: 'The two pictures a link to the site shows when it is shared, from the site’s repository, as they are there. Both were made on May 7, 2026, four days after the site was first shared.'
   - id: december-2026
     title: The site in December 2026
-    caption: 'Captures of yourversionnumber.com on December 11, 2026, in a window 1280 pixels wide. The people, roles and dates in the views are made up.'
+    caption: 'The pages of yourversionnumber.com on December 11, 2026. The people, roles and dates in the views are made up.'
 artifacts:
   - file: og-birthday.png
     bundle: share-pictures
