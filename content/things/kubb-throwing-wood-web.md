@@ -1,7 +1,7 @@
 ---
 title: 'Kubb: Throwing Wood on the web'
 site_name: 'Kubb: Throwing Wood'
-summary: 'The Playdate game Kubb: Throwing Wood in a web browser: a match on a link with friends, a match against the computer, or the practice pitch, thrown with one timed move, a pull, a let-go and a tap, in place of the crank. Anyone can watch an open game and move the camera round the pitch. It runs the Kubb Engine, and a phone running the iPhone game can join its pitches. It reached version 1.0.0 on November 22, 2026, and has nine scenes to play in. Since December 1 it carries one engine, the newest, and since December 4 the game itself is at play.throwingwood.com.'
+summary: 'The Playdate game Kubb: Throwing Wood in a web browser: a match on a link with friends, a match against the computer, or the practice pitch, thrown with one timed move, a pull, a let-go and a tap, in place of the crank. Anyone can watch an open game and move the camera round the pitch. It runs the Kubb Engine, and a phone running the iPhone game can join its pitches. It reached version 1.0.0 on November 22, 2026, and has nine scenes to play in. Since December 4 the game itself is at play.throwingwood.com. Since December 8 a player can sign in for a profile and badges, and since December 10 a signed-in player makes pitches that last, each with a tag of its own.'
 tagline: 'The Playdate Kubb game in a web browser, with friends on one pitch at a link.'
 collection: Games
 status: active
@@ -46,11 +46,14 @@ story:
   color: '#3f7a2e'
   introduction: Friends on one pitch, each on their own screen.
   engineering:
-    - The Kubb Engine, the Playdate game’s Lua core with a session and a room around it, runs unchanged in the browser, compiled as Lua 5.4 in WebAssembly with wasmoon, so the same throw gives the same result in every browser. It is copied in from a tagged release. For a time the site carried several releases at once, so each match was played, replayed and drawn on the engine it began on. Since December 1, 2026, it carries the newest alone, and a match made on an older engine is no longer replayed.
+    - The Kubb Engine, the Playdate game’s Lua core with a session and a room around it, runs unchanged in the browser, compiled as Lua 5.4 in WebAssembly with wasmoon, so the same throw gives the same result in every browser. It is copied in from a tagged release. For a time the site carried several releases at once, so each match was played, replayed and drawn on the engine it began on. From December 1, 2026, it carried the newest alone, and a match made on an older engine was no longer replayed. Since December 8 it carries more than one again, on December 10 engine 3.0 beside 2.1 and 1.13, and a pitch plays on the newest engine every member carries.
     - Since version 1.26.0, on December 4, 2026, there is one throw. A press and a pull down sets the distance on a bar beside the finger, letting go starts a knob up the bar at the same pace for every throw, and a tap as it crosses the solid mark releases. An early or a late tap still throws, and the baton goes where the timing sent it. Before that the crank was a dial, a straight linear meter or, from version 1.19.0, a swipe called Direct, the player’s choice.
     - In a shared match the browser of whoever throws decides the throw and sends the launch. Every other browser replays it on its own copy of the pitch and checks a hash of the match. While someone aims, the others watch their aim and their dial move.
-    - Since November 21, 2026, live play runs on a pitch server on Cloudflare, a Worker with one Durable Object for each pitch and one for the lobby of open games. It runs no engine and passes on only actions. What it keeps it pushes, signed, to an HTTPS API on AWS, which serves replays, reels and reports. There are no accounts.
+    - Since November 21, 2026, live play runs on a pitch server on Cloudflare, a Worker with one Durable Object for each pitch and one for the lobby of open games. It runs no engine and passes on only actions. What it keeps it pushes, signed, to an HTTPS API on AWS, which serves replays, reels and reports. Accounts came on December 8, 2026, and are optional. A player signs in with an email address, and a guest still plays.
     - On engine 1.5.0 and later, each browser checks an action from another player before it applies it, and a match offered by the pitch is rebuilt from its start and its log, never adopted.
+    - Since December 8, 2026, a finished pitch match’s result shows on its link only after the server has played the kept replay again on the match’s own engine and reached the same final state.
+    - The profile pictures and the badge pictures are not drawn by hand. A tool poses the engine’s own pieces on each scene’s ground, films them with the engine’s camera and draws them with the game’s renderer.
+    - The badge list is served. Since version 1.78.0, /badges.json is the newest engine’s list with the server’s own badges laid over it, so a new badge needs no release of the apps.
     - A highlight reel is made on the server by a Lambda function that plays a finished match’s kept replay through the engine, draws its best throws frame by frame and encodes them with ffmpeg, as a tall video and a wide one.
     - A scene began as a look only, a name the engine kept and never read. Since engine 1.10.0 a scene, its ground and its set are one unit. Everything that draws a match, the game, its replay, the embed and the reel on the server, draws it through one stage that takes that name, and a name the browser does not know is drawn as the day.
     - The free camera is an orbit round a point on the pitch, made with the same lookAt arithmetic as the engine’s own camera, so every scene draws through it as through any other. It keeps the wide view’s lens, so closer means the eye moving, and it is off in the thrower’s view, which follows each throw.
@@ -103,6 +106,9 @@ bundles:
   - id: one-throw
     title: 'One throw, and an address of its own'
     caption: Captures of the live site on December 8, 2026, at version 1.44.9 (1.13.13). The game is at play.throwingwood.com, and the pages about it are at throwingwood.com.
+  - id: players-and-pitches
+    title: 'Players, pitches and badges'
+    caption: 'Pictures from the game’s pull requests of December 9 and 10, 2026, the sheet of its profile pictures and badge pictures as it stood in the repository on the night of December 10, and the badge list play.throwingwood.com served on December 11.'
 artifacts:
   - file: home.png
     bundle: on-the-web
@@ -303,6 +309,36 @@ artifacts:
     caption: 'The Court on the page of the nine scenes: a clip of play stopped on its first frame, where Mighty Maple has 2 kubbs standing and the computer 6, in slow motion on turn 5, under the line “Mighty Maple: two kubbs with one baton”. The words under it begin “Indoors, on a foam mat laid over a hard floor”.'
     date: '2026-12-08'
     source: https://throwingwood.com/scenes/#court
+  - file: art-contact-sheet.png
+    bundle: players-and-pitches
+    title: Every profile picture and badge picture
+    caption: 'The contact sheet from the game’s art notes. First the 28 profile pictures, a king, a kubb and a baton in each of the nine scenes with Techno’s second kubb, then a bot’s picture for each level. Under them is a picture for each badge, at Beginner, Club and Pro where it has levels, with each badge’s short name beside it. A tool draws every one from the engine’s own pieces and scenes. The file was re-encoded for this page with a smaller palette.'
+    date: '2026-12-10'
+    source: https://github.com/jthingelstad/kubb.thingelstad.xyz/blob/4da8eba15ea2361481ef875d293252d2757f48a2/docs/art/contact-sheet.png
+  - file: profile-picture-picker.png
+    bundle: players-and-pitches
+    title: Picking a profile picture
+    caption: 'The picker from the pull request that opened all 28 pictures to every player: three to a row, a king, a kubb and a baton for each scene from Park to Mars, with Camping King chosen and Techno Kubb B last.'
+    date: '2026-12-09'
+    source: https://github.com/jthingelstad/kubb.thingelstad.xyz/pull/355
+  - file: make-a-pitch.png
+    bundle: players-and-pitches
+    title: 'Making a pitch, once'
+    caption: 'The lower half of the card that makes a pitch, from the pull request for version 1.74.0, with Camping picked: the three Unreal scenes, the name Starry Glade with SHUFFLE, Who can find it set to Open, nearby, a place kept to about 1 km, and an optional PIN of four numbers, here 2468 on a test pitch.'
+    date: '2026-12-10'
+    source: https://github.com/jthingelstad/kubb.thingelstad.xyz/pull/370
+  - file: lobby-pitch-made.png
+    bundle: players-and-pitches
+    title: The lobby of a pitch that keeps its choices
+    caption: 'The same test pitch’s lobby on a wide screen: Pick a side, with Team A and Team B empty, and on the right the game’s options, Raising, Wind and Throw to go, which the host still sets. About this pitch shows Starry Glade, Open, nearby and a hidden PIN as plain lines, with nothing to switch.'
+    date: '2026-12-10'
+    source: https://github.com/jthingelstad/kubb.thingelstad.xyz/pull/370
+  - file: badges-2026-12-11.json
+    bundle: players-and-pitches
+    title: The badge list the game serves
+    caption: 'The file at play.throwingwood.com/badges.json on December 11, 2026: 27 badges in five families, each with its words, its levels and where its pictures are. Twenty-one are the engine’s. Six were added on the server on December 10: Pitch maker, Pitch hopper, US Nationals 2027, First 100, First 25 makers and Tester.'
+    date: '2026-12-11'
+    source: https://play.throwingwood.com/badges.json
 ---
 
 Kubb: Throwing Wood on the web is the [Playdate game](/things/kubb-throwing-wood/) in a web browser. The Playdate game’s own code runs in it, unchanged: the geometry, the physics, the rules, the throwing order, the computer thrower and the [Planet Kubb Notation](/things/planet-kubb-score/). It is compiled as Lua 5.4 in WebAssembly, so the same throw gives the same result in every browser.
@@ -352,3 +388,9 @@ On December 4 the three ways to throw became one. Since version 1.26.0 every thr
 The same day the game got an address of its own. From version 1.27.0 it is at [play.throwingwood.com](https://play.throwingwood.com/), the pages about it stay at throwingwood.com, and a pitch’s link is still at throwingwood.com ([the pull request](https://github.com/jthingelstad/kubb.thingelstad.xyz/pull/246)). Version 1.29.0 installs as an app and plays the computer and practice with no connection ([the pull request](https://github.com/jthingelstad/kubb.thingelstad.xyz/pull/248)). Since 1.30.0 it opens on [a home screen of its own](#artifact-play-home.png), with the computer playing behind the menu ([the pull request](https://github.com/jthingelstad/kubb.thingelstad.xyz/pull/261)), and since 1.32.0 the page of the nine scenes has [a clip of play in each](#artifact-scenes-court-clip.png) ([the pull request](https://github.com/jthingelstad/kubb.thingelstad.xyz/pull/264)).
 
 A pitch also began to keep every game played on it. Any player can press PLAY AGAIN, and a match can be the best of 3, 5 or 7. Each game has its own replay and its own link, and the browser keeps a list called Your online games ([the pull request](https://github.com/jthingelstad/kubb.thingelstad.xyz/pull/269)). A replay can be watched for 28 days, and the result is kept for a year ([the pull request](https://github.com/jthingelstad/kubb.thingelstad.xyz/pull/270)). The scenes filled in the same day: the Park, Techno and Camping in version 1.36.0 ([the pull request](https://github.com/jthingelstad/kubb.thingelstad.xyz/pull/244)) and the other six in 1.40.0, where [the Court](#artifact-court-neighbours.png) has a court on either side of it ([the pull request](https://github.com/jthingelstad/kubb.thingelstad.xyz/pull/272)).
+
+On December 8 a pitch’s link began to last. A pitch nobody is on is kept 30 days after its last change, where it had been 48 hours. A player who arrives after an hour with nobody on gets a fresh lobby, and a match whose players have all been gone 10 minutes is ended ([the pull request](https://github.com/jthingelstad/kubb.thingelstad.xyz/pull/293)). The same day a finished match’s link began to show who won only once the server had played the kept replay again and reached the same end ([the pull request](https://github.com/jthingelstad/kubb.thingelstad.xyz/pull/298)).
+
+That evening accounts came to the web, in version 1.45.0 ([the pull request](https://github.com/jthingelstad/kubb.thingelstad.xyz/pull/310)). An account is optional: a player signs in with an email address for a profile, and a guest plays as before. Version 1.47.0, hours later, turned on the rest ([the pull request](https://github.com/jthingelstad/kubb.thingelstad.xyz/pull/315)): three house pitches, Beginner, Club and Pro, always open with bots in the empty seats, a list called Playing now, badges for a signed-in player, and names built a word at a time. The computer became a bot. On December 9 Kid mode left the game in version 1.51.0, and version 1.56.0 dropped the Games setting, so every START is one game ([What’s new](https://throwingwood.com/changelog/)). A profile’s picture is [one of 28 pictures](#artifact-profile-picture-picker.png), and each badge has a picture at each level. [All of them](#artifact-art-contact-sheet.png) are drawn by a tool from the engine’s own pieces ([the pull request](https://github.com/jthingelstad/kubb.thingelstad.xyz/pull/341)).
+
+December 10 was about pitches. Since version 1.74.0 [a pitch is made once](#artifact-make-a-pitch.png), with its scene, who can find it and an optional PIN of four numbers, and [its lobby](#artifact-lobby-pitch-made.png) shows those as settled while the host still sets each game’s options ([the pull request](https://github.com/jthingelstad/kubb.thingelstad.xyz/pull/370)). Without an account a player starts a Quick Pitch for the people sent its link. Version 1.75.0 runs engine 3.0 beside 2.1 and 1.13, so the apps in the App Store still join ([the pull request](https://github.com/jthingelstad/kubb.thingelstad.xyz/pull/374)), and 1.77.0 lists Your pitches on the home ([the pull request](https://github.com/jthingelstad/kubb.thingelstad.xyz/pull/377)). Since 1.79.0 every player, pitch and game has a tag, such as #K7QM3RXT, and Find by tag opens any of them ([the pull request](https://github.com/jthingelstad/kubb.thingelstad.xyz/pull/384)). Since 1.80.0 a signed-in player may type a name for themselves and for a pitch, and the game checks that it is family friendly ([the pull request](https://github.com/jthingelstad/kubb.thingelstad.xyz/pull/391)). [The badge list](#artifact-badges-2026-12-11.json) is served from the site since 1.78.0, with six badges the engine does not hold ([the pull request](https://github.com/jthingelstad/kubb.thingelstad.xyz/pull/381)). Someone watching a pitch can holler too, in a Crowd line along the top.

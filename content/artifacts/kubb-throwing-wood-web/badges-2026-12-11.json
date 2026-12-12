@@ -1,0 +1,387 @@
+{
+  "v": 1,
+  "badges": [
+    {
+      "id": "double",
+      "kind": "play",
+      "family": "throws",
+      "name": "Double",
+      "words": "Two field kubbs with one baton.",
+      "levels": {
+        "beginner": 1,
+        "club": 20,
+        "pro": 75
+      },
+      "icon": "/art/badges/double-{level}-{size}.png"
+    },
+    {
+      "id": "triple",
+      "kind": "play",
+      "family": "throws",
+      "name": "Triple",
+      "words": "Three or more field kubbs with one baton.",
+      "levels": {
+        "beginner": 1,
+        "club": 10,
+        "pro": 50
+      },
+      "icon": "/art/badges/triple-{level}-{size}.png"
+    },
+    {
+      "id": "firstBase",
+      "kind": "play",
+      "family": "throws",
+      "name": "First baseline kubb",
+      "words": "The first baseline kubb of the match.",
+      "levels": {
+        "beginner": 1,
+        "club": 10,
+        "pro": 40
+      },
+      "icon": "/art/badges/firstBase-{level}-{size}.png"
+    },
+    {
+      "id": "eightMetres",
+      "kind": "play",
+      "family": "throws",
+      "name": "Eight metres",
+      "words": "A baseline kubb down.",
+      "levels": {
+        "beginner": 1,
+        "club": 25,
+        "pro": 120
+      },
+      "icon": "/art/badges/eightMetres-{level}-{size}.png"
+    },
+    {
+      "id": "kingsEnd",
+      "kind": "play",
+      "family": "throws",
+      "name": "King's end",
+      "words": "Win the match on the king.",
+      "levels": {
+        "beginner": 1,
+        "club": 10,
+        "pro": 50
+      },
+      "icon": "/art/badges/kingsEnd-{level}-{size}.png"
+    },
+    {
+      "id": "cleanTurn",
+      "kind": "play",
+      "family": "throws",
+      "name": "Clean turn",
+      "words": "Every kubb down with batons to spare.",
+      "levels": {
+        "beginner": 1,
+        "club": 10,
+        "pro": 50
+      },
+      "icon": "/art/badges/cleanTurn-{level}-{size}.png"
+    },
+    {
+      "id": "tightDrill",
+      "kind": "play",
+      "family": "throws",
+      "name": "Tight drill",
+      "words": "Throw in kubbs that end up touching.",
+      "levels": {
+        "beginner": 1,
+        "club": 5,
+        "pro": 20
+      },
+      "icon": "/art/badges/tightDrill-{level}-{size}.png"
+    },
+    {
+      "id": "played",
+      "kind": "play",
+      "family": "matches",
+      "name": "Played",
+      "words": "Play a match to its end.",
+      "levels": {
+        "beginner": 1,
+        "club": 25,
+        "pro": 150
+      },
+      "icon": "/art/badges/played-{level}-{size}.png"
+    },
+    {
+      "id": "winner",
+      "kind": "play",
+      "family": "matches",
+      "name": "Winner",
+      "words": "Win a match.",
+      "levels": {
+        "beginner": 1,
+        "club": 10,
+        "pro": 50
+      },
+      "icon": "/art/badges/winner-{level}-{size}.png"
+    },
+    {
+      "id": "comeback",
+      "kind": "play",
+      "family": "matches",
+      "name": "Comeback",
+      "words": "Win after trailing by three baseline kubbs.",
+      "levels": {
+        "beginner": 1,
+        "club": 5,
+        "pro": 20
+      },
+      "icon": "/art/badges/comeback-{level}-{size}.png"
+    },
+    {
+      "id": "winStreak",
+      "kind": "play",
+      "family": "matches",
+      "name": "Win streak",
+      "words": "Win matches in a row.",
+      "levels": {
+        "beginner": 3,
+        "club": 5,
+        "pro": 10
+      },
+      "icon": "/art/badges/winStreak-{level}-{size}.png"
+    },
+    {
+      "id": "beatPro",
+      "kind": "play",
+      "family": "matches",
+      "name": "Beat the Pro bot",
+      "words": "Win a match against the Pro bot.",
+      "levels": {
+        "beginner": 1,
+        "club": 5,
+        "pro": 25
+      },
+      "icon": "/art/badges/beatPro-{level}-{size}.png"
+    },
+    {
+      "id": "fullPitch",
+      "kind": "play",
+      "family": "together",
+      "name": "Full pitch",
+      "words": "Play six on six.",
+      "levels": {
+        "beginner": 1,
+        "club": 5,
+        "pro": 25
+      },
+      "icon": "/art/badges/fullPitch-{level}-{size}.png"
+    },
+    {
+      "id": "regular",
+      "kind": "play",
+      "family": "together",
+      "name": "Regular",
+      "words": "Play 10 games on one pitch.",
+      "levels": {
+        "beginner": 10,
+        "club": 30,
+        "pro": 100
+      },
+      "icon": "/art/badges/regular-{level}-{size}.png"
+    },
+    {
+      "id": "threeCountries",
+      "kind": "play",
+      "family": "together",
+      "name": "Three countries",
+      "words": "Play with people from three countries.",
+      "levels": {
+        "beginner": 1,
+        "club": 5,
+        "pro": 20
+      },
+      "icon": "/art/badges/threeCountries-{level}-{size}.png"
+    },
+    {
+      "id": "host",
+      "kind": "play",
+      "family": "together",
+      "name": "Host",
+      "words": "Start 10 games.",
+      "levels": {
+        "beginner": 10,
+        "club": 50,
+        "pro": 200
+      },
+      "icon": "/art/badges/host-{level}-{size}.png"
+    },
+    {
+      "id": "rivals",
+      "kind": "play",
+      "family": "together",
+      "name": "Rivals",
+      "words": "Play 20 games against one player.",
+      "levels": {
+        "beginner": 20,
+        "club": 50,
+        "pro": 150
+      },
+      "icon": "/art/badges/rivals-{level}-{size}.png"
+    },
+    {
+      "id": "kubbNight",
+      "kind": "play",
+      "family": "rhythm",
+      "name": "Kubb night",
+      "words": "A game on the same pitch in 4 of any 6 weeks.",
+      "levels": {
+        "beginner": 1,
+        "club": 10,
+        "pro": 40
+      },
+      "icon": "/art/badges/kubbNight-{level}-{size}.png"
+    },
+    {
+      "id": "allScenes",
+      "kind": "play",
+      "family": "rhythm",
+      "name": "All nine scenes",
+      "words": "Play a match in every scene.",
+      "levels": {
+        "beginner": 3,
+        "club": 6,
+        "pro": 9
+      },
+      "icon": "/art/badges/allScenes-{level}-{size}.png"
+    },
+    {
+      "id": "everySurface",
+      "kind": "play",
+      "family": "rhythm",
+      "name": "Every surface",
+      "words": "Play on every surface.",
+      "levels": {
+        "beginner": 2,
+        "club": 4,
+        "pro": 6
+      },
+      "icon": "/art/badges/everySurface-{level}-{size}.png"
+    },
+    {
+      "id": "yearOfKubb",
+      "kind": "play",
+      "family": "rhythm",
+      "name": "A year of kubb",
+      "words": "Play in twelve seasons.",
+      "levels": {
+        "beginner": 3,
+        "club": 6,
+        "pro": 12
+      },
+      "icon": "/art/badges/yearOfKubb-{level}-{size}.png"
+    },
+    {
+      "id": "pitchMaker",
+      "kind": "count",
+      "family": "together",
+      "name": "Pitch maker",
+      "words": "Make a pitch for your crew.",
+      "levels": {
+        "beginner": 1,
+        "club": 5,
+        "pro": 20
+      },
+      "icon": "/art/badges/pitchMaker-{level}-{size}.png"
+    },
+    {
+      "id": "pitchHopper",
+      "kind": "count",
+      "family": "rhythm",
+      "name": "Pitch hopper",
+      "words": "Play a match on lots of different pitches.",
+      "levels": {
+        "beginner": 3,
+        "club": 10,
+        "pro": 30
+      },
+      "icon": "/art/badges/pitchHopper-{level}-{size}.png"
+    },
+    {
+      "id": "usNationals",
+      "kind": "event",
+      "family": "special",
+      "name": "US Nationals 2027",
+      "words": "Play on the Tournament scene July 9 to 11, 2027, the days of the US National Kubb Championship.",
+      "levels": {
+        "one": 1
+      },
+      "icon": "/art/badges/usNationals-{level}-{size}.png"
+    },
+    {
+      "id": "firstHundred",
+      "kind": "first",
+      "family": "special",
+      "name": "First 100",
+      "words": "One of the first 100 players with an account.",
+      "levels": {
+        "one": 1
+      },
+      "icon": "/art/badges/firstHundred-{level}-{size}.png"
+    },
+    {
+      "id": "firstMakers",
+      "kind": "first",
+      "family": "special",
+      "name": "First 25 makers",
+      "words": "One of the first 25 players to make a pitch.",
+      "levels": {
+        "one": 1
+      },
+      "icon": "/art/badges/firstMakers-{level}-{size}.png"
+    },
+    {
+      "id": "tester",
+      "kind": "build",
+      "family": "special",
+      "name": "Tester",
+      "words": "Play a match on a test build of the app. Thanks for the help!",
+      "levels": {
+        "one": 1
+      },
+      "icon": "/art/badges/tester-{level}-{size}.png"
+    }
+  ],
+  "families": [
+    "throws",
+    "matches",
+    "together",
+    "rhythm",
+    "special"
+  ],
+  "familyNames": {
+    "matches": "Matches",
+    "rhythm": "Rhythm and range",
+    "throws": "Throws",
+    "together": "Together",
+    "special": "Special"
+  },
+  "levels": [
+    "beginner",
+    "club",
+    "pro",
+    "one"
+  ],
+  "levelNames": {
+    "beginner": "Beginner",
+    "club": "Club",
+    "pro": "Pro",
+    "one": "Got it"
+  },
+  "adornments": [
+    10,
+    30,
+    60
+  ],
+  "icons": {
+    "sizes": [
+      64,
+      128,
+      256,
+      512
+    ]
+  }
+}

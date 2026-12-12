@@ -1,6 +1,6 @@
 ---
 title: 'Kubb: Throwing Wood for iPhone'
-summary: 'Kubb: Throwing Wood as a native iPhone app, begun on November 17, 2026. It runs the Kubb Engine in Lua with musl’s math built in, so its throws match the web game’s hash for hash, and it plays on the same pitches. Since November 19 it plays on an iPad too, the same game on a bigger screen. It has been in the App Store since November 24, 2026, when Apple approved version 1.0.0, and version 1.4.0, on November 30, has nine pitches to play on. Version 2.0.0, in the App Store since December 7, runs engine 1.13.10 and throws with one timed move, a pull, a let-go and a tap. Since December 2 the same project also builds an app for Apple TV and a game for Apple Vision Pro. The Apple TV app at first only showed a match, and since December 4 it also plays on its own with the remote.'
+summary: 'Kubb: Throwing Wood as a native iPhone app, begun on November 17, 2026. It runs the Kubb Engine in Lua with musl’s math built in, so its throws match the web game’s hash for hash, and it plays on the same pitches. Since November 19 it plays on an iPad too, the same game on a bigger screen. It has been in the App Store since November 24, 2026, when Apple approved version 1.0.0, and version 1.4.0, on November 30, has nine pitches to play on. Version 2.0.0, in the App Store since December 7, runs engine 1.13.10 and throws with one timed move, a pull, a let-go and a tap. Since December 2 the same project also builds an app for Apple TV and a game for Apple Vision Pro. The Apple TV app at first only showed a match, and since December 4 it also plays on its own with the remote. Version 2.0.0 for Apple TV has been in the App Store since December 9, and version 3.0.0, with accounts, pitches that last and badges, went to testers on December 10.'
 collection: Games
 status: active
 url: https://apps.apple.com/us/app/kubb-throwing-wood/id6836326990
@@ -49,6 +49,8 @@ story:
     - Wood knocks on impact, and Core Haptics taps as the dial’s arm enters or leaves a target band and when the king falls; sound and haptics each have a switch.
     - Since December 2, 2026, the project also builds an Apple TV app and an Apple Vision Pro app, on the same kit and the same engine, under the iPhone app’s bundle id and one App Store record. The TV has no throw controls. It makes a pitch by joining it as a player that never takes a side, so the pitch server makes it the host. The headset draws the pitch in RealityKit, and hand tracking turns a swing into the throw the iPhone’s Direct control sends.
     - Since December 4, 2026, the Apple TV plays practice and a match against the computer on its own. A swipe down on the Siri Remote’s clickpad is the pull, a lift starts the swing and a click releases, and a game controller’s right trigger pulls by its depth. Before its first throw the TV measures the remote’s lag over 8 sweeps. The same screens run on an iPad as PITCH DISPLAY, laid out at 1920 by 1080 and scaled whole to the window.
+    - Since version 2.1.0 the app carries two engines, this release’s and the previous release’s, so a pitch with an App Store build on it still plays.
+    - In version 3.0.0 the Apple TV signs in with a code on its screen, which a signed-in player confirms on a page of the web game in a phone’s browser.
   stack:
     - Swift
     - SwiftUI
@@ -97,6 +99,9 @@ bundles:
   - id: version-2-0-0
     title: Version 2.0.0
     caption: Four of the pictures the app’s repository keeps for the App Store at version 2.0.0, taken in the iOS simulator on an iPhone 17 Pro Max on December 6, 2026, with matches made up for them. Brave Birch is the pictures’ own name.
+  - id: version-3-0-0
+    title: 'Version 3.0.0, with testers'
+    caption: 'Files from the app’s repository on December 10, 2026, as they are there: the words drafted for the App Store, and the three bot pictures the app carries.'
 artifacts:
   - file: aim-clock.png
     bundle: review-pictures
@@ -319,6 +324,30 @@ artifacts:
     caption: 'The same throw at the Tournament: mown stripes, kubbs with blue tops and red and white bands, and a king with a star on its crown. Beyond the far baseline is another pitch with its own kubbs and king, flags on poles, a red and white tent and small signs with pitch numbers.'
     date: '2026-12-06'
     source: https://github.com/jthingelstad/throwingwood-ios/blob/1b9660737e616b2109a92ef1d2e6c8b891b92c19/docs/store/iphone-17-pro-max-9-tournament.png
+  - file: listing-3.0.0.md
+    bundle: version-3-0-0
+    title: 'The App Store words for 3.0.0, as drafted'
+    caption: 'The description, promotional text, keywords and What’s New written for version 3.0.0 on iPhone and iPad, Apple TV and Apple Vision Pro, with a table of where in the code each claim is true. The file calls them drafts for Jamie, not yet in App Store Connect, and carries a line of his.'
+    date: '2026-12-10'
+    source: https://github.com/jthingelstad/throwingwood-ios/blob/feb0e099ec90e3dbeedd2635c6a91efc8dff0370/docs/store/LISTING.md
+  - file: bot-beginner.png
+    bundle: version-3-0-0
+    title: Beginner Bot
+    caption: 'The picture beside a Beginner Bot’s name on a pitch: a plain kubb standing over a baton on the Park’s grass, in a pale ring.'
+    date: '2026-12-10'
+    source: https://github.com/jthingelstad/throwingwood-ios/blob/574fbc047d2021487b25a83d0b687665338c5ad5/ThrowingWoodKit/Sources/KubbRenderer/Art/bots/bot-beginner-512.png
+  - file: bot-club.png
+    bundle: version-3-0-0
+    title: Club Bot
+    caption: 'A Club Bot’s picture: the same kubb and baton on grass, the kubb with a blue top, white stars and red stripes, in a gold ring.'
+    date: '2026-12-10'
+    source: https://github.com/jthingelstad/throwingwood-ios/blob/574fbc047d2021487b25a83d0b687665338c5ad5/ThrowingWoodKit/Sources/KubbRenderer/Art/bots/bot-club-512.png
+  - file: bot-pro.png
+    bundle: version-3-0-0
+    title: Pro Bot
+    caption: 'A Pro Bot’s picture: a kubb with a pale top and a dark starred band over a baton on Mars’s red ground, in a black ring.'
+    date: '2026-12-10'
+    source: https://github.com/jthingelstad/throwingwood-ios/blob/574fbc047d2021487b25a83d0b687665338c5ad5/ThrowingWoodKit/Sources/KubbRenderer/Art/bots/bot-pro-512.png
 ---
 
 Kubb: Throwing Wood for iPhone is the game Jamie began on the Playdate, made for a phone. It plays practice, a match against the computer, and matches on a shared pitch with friends, and a phone and a browser can play opposite sides of the same match. At the end of a match the score sheet is there in [Planet Kubb Notation](/things/planet-kubb-score/), with a rematch a button away.
@@ -354,5 +383,9 @@ Version 1.9.0, build 481, on engine 1.13.0, reached the App Store on December 3 
 On December 4 the Apple TV app, which until then only showed a pitch, began to play on its own. Its start menu has PRACTICE and PLAY THE COMPUTER, thrown with the Siri Remote: a swipe down on the clickpad pulls, a lift starts the swing and a click releases. A game controller’s right trigger does the same. Before its first throw the TV measures the remote’s lag over 8 sweeps ([the pull request](https://github.com/jthingelstad/throwingwood-ios/pull/149)). The same day a spare iPad gained PITCH DISPLAY, the TV’s screens for a room to watch ([the pull request](https://github.com/jthingelstad/throwingwood-ios/pull/146)).
 
 Version 2.0.0, build 564, on engine 1.13.10, reached the App Store on December 7, for iPhone and iPad ([What’s new](https://throwingwood.com/changelog/)). Its throw is the web’s timed throw, [a pull, a let-go and a tap](#artifact-store-2.0.0-meter.png), and Clock, Linear and Direct are gone ([the pull request](https://github.com/jthingelstad/throwingwood-ios/pull/143)). A match can be the best of 3, 5 or 7, any player can start the next game, and the app keeps a list of its online games. The scenes are fuller, among them [the Beach](#artifact-store-2.0.0-beach.png), [Camping](#artifact-store-2.0.0-camping.png) and [the Tournament](#artifact-store-2.0.0-tournament.png). It went to Apple on the evening of December 6 ([the pull request](https://github.com/jthingelstad/throwingwood-ios/pull/187)). Apple approved the Apple Vision Pro game at 2.0.0 on December 7 as well, and the Apple TV app at 2.0.0 was still in review that day ([the pull request](https://github.com/jthingelstad/kubb.thingelstad.xyz/pull/295)).
+
+Version 2.0.0 for Apple TV, build 565, reached the App Store on December 9, so 2.0.0 is the App Store’s version on all three platforms ([the pull request](https://github.com/jthingelstad/throwingwood-ios/pull/202)).
+
+The rest of that week’s work went to testers. Version 2.1.0 was built on December 8 on engine 2.1.0 with 1.13 beside it, the app now carrying this release’s engine and the last one’s ([the pull request](https://github.com/jthingelstad/throwingwood-ios/pull/189)). By the morning of December 10 version 2.1.2 had the web’s accounts, profiles, house pitches and badges on iPhone and iPad, and its PIN and hollers on the Apple TV as well. That day it became 3.0.0. Build 696, on engine 3.0.2, was uploaded for iPhone and iPad, Apple TV and Apple Vision Pro and sent to Beta App Review that afternoon ([the pull request](https://github.com/jthingelstad/throwingwood-ios/pull/246)). It makes a pitch that lasts, lists Your pitches, shows tags and takes its badges from the server. The Apple TV starts a Quick Pitch with no sign-in, and signs in with a code that a phone confirms ([the pull request](https://github.com/jthingelstad/throwingwood-ios/pull/244)). The Vision Pro game has no online play, so it takes the engine and none of the rest. [The App Store words for 3.0.0](#artifact-listing-3.0.0.md) were drafted the same day. Late that night, after the build, a bot on a pitch got a picture for its level, [Beginner](#artifact-bot-beginner.png), [Club](#artifact-bot-club.png) and [Pro](#artifact-bot-pro.png) ([the pull request](https://github.com/jthingelstad/throwingwood-ios/pull/255)).
 
 Its bundle id is `com.throwingwood.app`, at the game’s own domain, and its privacy page is [on throwingwood.com](https://throwingwood.com/privacy/). Every upload to TestFlight, and the App Store, is Jamie’s call.
