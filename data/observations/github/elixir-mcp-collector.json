@@ -2,14 +2,14 @@
   "kind": "github",
   "repository": "jthingelstad/elixir-mcp-collector",
   "url": "https://github.com/jthingelstad/elixir-mcp-collector",
-  "observedAt": "2026-11-24T13:10:07.694Z",
+  "observedAt": "2026-12-13T02:51:17.001Z",
   "repositoryCreatedAt": "2026-09-04T16:09:29.000Z",
   "archived": false,
   "description": "The operator-run collector for Elixir MCP — fetches Clash Royale history (via your own IP-bound API key) so AI agents can query it. Zero-trust: no cloud access. Unofficial; not endorsed by Supercell.",
   "stars": 1,
   "forks": 0,
   "languages": [
-    { "name": "Go", "bytes": 225288 },
+    { "name": "Go", "bytes": 225745 },
     { "name": "Shell", "bytes": 57986 },
     { "name": "PowerShell", "bytes": 17513 }
   ],
@@ -22,17 +22,18 @@
     {
       "path": null,
       "branch": "main",
-      "since": "2026-08-01T00:00:00.000Z",
-      "until": "2026-11-24T13:10:07.694Z",
-      "count": 67,
+      "since": "2026-09-01T00:00:00.000Z",
+      "until": "2026-12-13T02:51:17.001Z",
+      "count": 68,
       "complete": true,
       "months": [
         { "month": "2026-09", "count": 65 },
-        { "month": "2026-11", "count": 2 }
+        { "month": "2026-11", "count": 2 },
+        { "month": "2026-12", "count": 1 }
       ],
       "latestCommit": {
-        "date": "2026-11-15T12:52:30.000Z",
-        "url": "https://github.com/jthingelstad/elixir-mcp-collector/commit/06a95d8582836fe20bc45f19589eb18d3cf96b1b"
+        "date": "2026-12-13T00:12:39.000Z",
+        "url": "https://github.com/jthingelstad/elixir-mcp-collector/commit/57c23ca311a4c84b88c33973ab9fca8e7f13e54a"
       }
     }
   ]
