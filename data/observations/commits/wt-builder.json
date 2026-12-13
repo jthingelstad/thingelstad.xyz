@@ -2,9 +2,11 @@
   "kind": "commits",
   "repository": "jthingelstad/wt-builder",
   "url": "https://github.com/jthingelstad/wt-builder",
-  "observedAt": "2026-12-08T00:30:17.748Z",
+  "observedAt": "2026-12-13T02:51:17.001Z",
   "branch": "main",
   "commits": [
+    {"sha":"e145b5b13af6","date":"2026-12-12T13:43:44.000Z","subject":"Stop the website check flagging the template's avatar as a hotlink","by":"agent","agents":["claude"]},
+    {"sha":"26d5c2b541e2","date":"2026-12-12T13:39:44.000Z","subject":"The editorial review says whether the issue can go","by":"agent","agents":["claude"]},
     {"sha":"e07fa82a64aa","date":"2026-12-07T00:11:53.000Z","subject":"Outbound rules name the copy weekly.thingelstad.com keeps of taggedUrl","by":"agent","agents":["claude"]},
     {"sha":"93c870e34f06","date":"2026-12-06T20:01:22.000Z","subject":"Before it goes keeps a failed write beside a recent omission, and counts the last edition off as hidden","by":"agent","agents":["claude"]},
     {"sha":"dede58791d6c","date":"2026-12-06T20:01:22.000Z","subject":"Send names a section removed before it, and held-out lines say how they return","by":"agent","agents":["claude"]},
