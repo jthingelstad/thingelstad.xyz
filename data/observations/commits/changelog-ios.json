@@ -2,9 +2,11 @@
   "kind": "commits",
   "repository": "jthingelstad/changelog-ios",
   "url": "https://github.com/jthingelstad/changelog-ios",
-  "observedAt": "2026-11-10T18:40:18.027Z",
+  "observedAt": "2026-12-14T02:27:50.468Z",
   "branch": "main",
   "commits": [
+    {"sha":"a5d5116651f0","date":"2026-12-13T13:33:05.000Z","subject":"Keep cancellation separate from sign-out and copy shares before releasing them","by":"agent"},
+    {"sha":"1c383b41fd5f","date":"2026-12-13T13:33:05.000Z","subject":"Keep offline notes recoverable and isolate reads and extension sends by session","by":"agent"},
     {"sha":"0efe49aad9fe","date":"2026-11-10T15:18:59.000Z","subject":"Voice memo records again: voice processing's input pulled, and a way back without it","by":"agent","agents":["claude"]},
     {"sha":"f93bbd32e6dd","date":"2026-11-10T14:32:48.000Z","subject":"Voice memo: Apple's voice processing, and bars on a steady beat","by":"agent","agents":["claude"]},
     {"sha":"2ef157362257","date":"2026-11-10T14:10:30.000Z","subject":"Voice memo's waveform draws a voice, not the room","by":"agent","agents":["claude"]},
