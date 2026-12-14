@@ -2,8 +2,10 @@
   "kind": "publications",
   "url": "https://elixir.poapkings.com/",
   "feed": "https://elixir.poapkings.com/feed.xml",
-  "observedAt": "2026-12-08T00:30:17.748Z",
+  "observedAt": "2026-12-14T02:27:50.468Z",
   "items": [
+    {"url":"https://elixir.poapkings.com/updates/2026-12-13-deleting-your-account-and-the-newsletter","title":"Deleting your account and the newsletter","date":"2026-12-13T12:00:00.000Z"},
+    {"url":"https://elixir.poapkings.com/updates/2026-12-12-retry-a-timeline-read-without-skipping-a-window","title":"Retry a Timeline read without skipping a window","date":"2026-12-12T12:00:00.000Z"},
     {"url":"https://elixir.poapkings.com/updates/2026-12-06-every-email-off-covers-new-mail-too","title":"Every email off covers new mail too","date":"2026-12-06T12:00:00.000Z"},
     {"url":"https://elixir.poapkings.com/updates/2026-12-06-leaders-can-share-the-clan-s-year","title":"Leaders can share the clan's year","date":"2026-12-06T12:00:00.000Z"},
     {"url":"https://elixir.poapkings.com/updates/2026-12-06-your-2026-in-elixir","title":"Your 2026 in Elixir","date":"2026-12-06T12:00:00.000Z"},

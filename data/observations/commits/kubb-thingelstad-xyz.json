@@ -2,9 +2,12 @@
   "kind": "commits",
   "repository": "jthingelstad/kubb.thingelstad.xyz",
   "url": "https://github.com/jthingelstad/kubb.thingelstad.xyz",
-  "observedAt": "2026-12-13T02:51:17.001Z",
+  "observedAt": "2026-12-14T02:27:50.468Z",
   "branch": "main",
   "commits": [
+    {"sha":"c6fa57fbde79","date":"2026-12-13T04:13:49.000Z","subject":"Record the renderer and api deployed with Pitchside's score sheets","by":"agent","agents":["claude"]},
+    {"sha":"fb5f3203ca53","date":"2026-12-13T04:02:07.000Z","subject":"Check names when a score sheet's game is played again","by":"agent","agents":["claude"]},
+    {"sha":"2e3ccc7fe83f","date":"2026-12-13T04:02:07.000Z","subject":"Give Pitchside its own session slot and a game's score sheet","by":"agent","agents":["claude"]},
     {"sha":"08e2a61e8484","date":"2026-12-13T01:38:13.000Z","subject":"Record the pages and renderer revisions deployed with web 3.0.22","by":"agent"},
     {"sha":"4a10e16a0cfb","date":"2026-12-13T01:30:43.000Z","subject":"Finish interrupted deletion on verified return and cover combined verification through Lambda","by":"agent"},
     {"sha":"e2a204d8bd15","date":"2026-12-13T01:30:43.000Z","subject":"Resume social writes safely, narrow discovery reads and verify games once (3.0.22)","by":"agent"},
