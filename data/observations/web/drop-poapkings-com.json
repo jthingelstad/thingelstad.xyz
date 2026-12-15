@@ -1,14 +1,15 @@
 {
   "kind": "web",
   "url": "https://drop.poapkings.com/",
-  "observedAt": "2026-12-08T00:30:17.748Z",
+  "observedAt": "2026-12-15T08:38:12.881Z",
   "sitemap": {
     "url": "https://drop.poapkings.com/sitemap.xml",
     "pages": 13,
-    "newestModified": "2026-11-18T06:37:43.000Z",
+    "newestModified": "2026-12-14T17:20:12.000Z",
     "months": [
       { "month": "2026-08", "count": 3 },
-      { "month": "2026-11", "count": 10 }
+      { "month": "2026-11", "count": 9 },
+      { "month": "2026-12", "count": 1 }
     ],
     "complete": true
   },

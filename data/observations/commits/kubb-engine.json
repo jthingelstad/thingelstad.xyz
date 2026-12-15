@@ -2,9 +2,11 @@
   "kind": "commits",
   "repository": "jthingelstad/kubb-engine",
   "url": "https://github.com/jthingelstad/kubb-engine",
-  "observedAt": "2026-12-13T02:51:17.001Z",
+  "observedAt": "2026-12-15T08:38:12.881Z",
   "branch": "main",
   "commits": [
+    {"sha":"b5c52e0fd43b","date":"2026-12-15T05:54:59.000Z","subject":"Give Easy Standard's meter; clients swing Easy slower (3.1.1)","by":"agent","agents":["claude"]},
+    {"sha":"1c105329ac12","date":"2026-12-14T23:23:07.000Z","subject":"Drive low through close field kubbs on the ordinary swing (3.1.0)","by":"agent"},
     {"sha":"fa17ec270e7b","date":"2026-12-13T01:19:52.000Z","subject":"Verify the replay and collect badge facts in one forward pass (3.0.5)","by":"agent"},
     {"sha":"ba7aec54175e","date":"2026-12-12T16:11:19.000Z","subject":"Pin public output examples from 3.0.3 and cover a queued resignation","by":"agent"},
     {"sha":"57137cd51fc3","date":"2026-12-12T16:11:19.000Z","subject":"Prepare 3.0.4 with a single serialization for a snapshot and its hash","by":"agent"},
