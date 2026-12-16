@@ -511,7 +511,18 @@ test('artifacts are published beside their thing, shown by an image where there 
   assert.equal(byFile.get('color-palette.ase')!.image, null, 'a file with no preview is a download only');
   for (const artifact of velo.artifacts)
     assert.equal(artifact.bytes, readFileSync(`content/artifacts/velotweets/${artifact.file}`).length);
-  assert.deepEqual(model.things.find((t) => t.id === 'elixir-drop')!.artifacts, []);
+  // A thing with none, made from a copy of the record, so that no real thing has to stay without any.
+  const bareRecord = {
+    ...registry.things.find((t) => t.id === 'velotweets')!,
+    artifacts: undefined,
+    bundles: undefined
+  };
+  const bare = buildSiteModel(
+    { ...registry, things: registry.things.map((t) => (t.id === 'velotweets' ? bareRecord : t)) },
+    observations,
+    now
+  ).things.find((t) => t.id === 'velotweets')!;
+  assert.deepEqual(bare.artifacts, []);
 
   const { frontmatter } = splitFrontmatter(thingMarkdown(velo), 'twin') as { frontmatter: Record<string, unknown> };
   const twinArtifacts = frontmatter.artifacts as Record<string, unknown>[];
@@ -523,7 +534,7 @@ test('artifacts are published beside their thing, shown by an image where there 
     preview: 'jerseys.png',
     url: `${siteUrl}/things/velotweets/artifacts/jerseys.zip`
   });
-  assert.ok(!thingMarkdown(model.things.find((t) => t.id === 'elixir-drop')!).includes('artifacts:'));
+  assert.ok(!thingMarkdown(bare).includes('artifacts:'));
   const json = thingsJson(model).things.find((t) => t.id === 'velotweets')!;
   assert.equal(json.artifacts?.[0].url, `${siteUrl}/things/velotweets/artifacts/masthead-logo.png`);
   assert.equal(json.artifacts?.[0].kind, 'PNG image');

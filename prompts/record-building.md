@@ -209,6 +209,9 @@ another one.
 
 1. `npm run check` and `npm run test:browser`. Both must pass. A budget or
    anchor failure is a fact to fix, not a test to change.
+   The exception is a test that uses a real thing as its example of having
+   nothing, such as no artifacts. It never keeps that thing from being recorded:
+   make the test use a copy of a record instead, and say so in the pull request.
 2. Commit with `git add <paths>`, in a few commits worth reading (artifacts and
    records, then history). Push. Open the pull request with a title like
    `Record the building through <Month D>`. The body must contain:
