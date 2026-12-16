@@ -2,9 +2,10 @@
   "kind": "commits",
   "repository": "jthingelstad/elixir-mcp",
   "url": "https://github.com/jthingelstad/elixir-mcp",
-  "observedAt": "2026-12-16T05:01:39.186Z",
+  "observedAt": "2026-12-16T20:16:10.923Z",
   "branch": "main",
   "commits": [
+    {"sha":"1c52462b5920","date":"2026-12-16T12:26:59.000Z","subject":"Drop three timeline re-exports nothing imports","by":"agent","agents":["claude"]},
     {"sha":"d94fa3460101","date":"2026-12-16T00:15:32.000Z","subject":"Read a missing mail object as gone too, with one shared outbox reader","by":"agent","agents":["claude"]},
     {"sha":"d269fc0b1e95","date":"2026-12-16T00:15:32.000Z","subject":"Read a missing web-push object as gone, not a 403 to retry","by":"agent","agents":["claude"]},
     {"sha":"b696990a12c8","date":"2026-12-13T15:38:48.000Z","subject":"Describe the best-effort newsletter request after account removal","by":"agent"},

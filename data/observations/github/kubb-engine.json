@@ -2,15 +2,15 @@
   "kind": "github",
   "repository": "jthingelstad/kubb-engine",
   "url": "https://github.com/jthingelstad/kubb-engine",
-  "observedAt": "2026-12-15T08:38:12.881Z",
+  "observedAt": "2026-12-16T20:16:10.923Z",
   "repositoryCreatedAt": "2026-11-17T19:00:51.000Z",
   "archived": false,
   "description": "Shared Lua rules, throw physics, and Planet Kubb Notation for Kubb: Throwing Wood on Playdate, web, and iPhone. Includes the session layer for web and iPhone.",
   "stars": 1,
   "forks": 0,
   "languages": [
-    { "name": "Lua", "bytes": 3346373 },
-    { "name": "JavaScript", "bytes": 404086 },
+    { "name": "Lua", "bytes": 3363107 },
+    { "name": "JavaScript", "bytes": 404949 },
     { "name": "Python", "bytes": 57293 },
     { "name": "Makefile", "bytes": 12121 },
     { "name": "Smarty", "bytes": 219 }
@@ -21,16 +21,16 @@
       "path": null,
       "branch": "main",
       "since": "2026-09-01T00:00:00.000Z",
-      "until": "2026-12-15T08:38:12.881Z",
+      "until": "2026-12-16T20:16:10.923Z",
       "count": 300,
       "complete": false,
       "months": [
-        { "month": "2026-11", "count": 245 },
-        { "month": "2026-12", "count": 55 }
+        { "month": "2026-11", "count": 238 },
+        { "month": "2026-12", "count": 62 }
       ],
       "latestCommit": {
-        "date": "2026-12-15T05:54:59.000Z",
-        "url": "https://github.com/jthingelstad/kubb-engine/commit/b5c52e0fd43bf91fabfe7348b5ee492bcc2c638e"
+        "date": "2026-12-16T14:42:30.000Z",
+        "url": "https://github.com/jthingelstad/kubb-engine/commit/94b08a3f507444aabedbaed70620790da18cc9f6"
       }
     }
   ]
