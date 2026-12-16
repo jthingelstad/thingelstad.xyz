@@ -2,9 +2,10 @@
   "kind": "commits",
   "repository": "jthingelstad/weekly.thingelstad.com",
   "url": "https://github.com/jthingelstad/weekly.thingelstad.com",
-  "observedAt": "2026-12-13T02:51:17.001Z",
+  "observedAt": "2026-12-16T05:01:39.186Z",
   "branch": "main",
   "commits": [
+    {"sha":"01ea8354c9f9","date":"2026-12-15T12:52:10.000Z","subject":"Refresh librarian graph","by":"me"},
     {"sha":"7f100ec1573a","date":"2026-12-12T13:11:32.000Z","subject":"Add issue 357 from WT Builder","by":"me"},
     {"sha":"923d4bdabcff","date":"2026-12-11T06:33:29.000Z","subject":"Refresh librarian graph","by":"me"},
     {"sha":"b36fbf910b20","date":"2026-12-10T11:41:25.000Z","subject":"Refresh librarian graph","by":"me"},

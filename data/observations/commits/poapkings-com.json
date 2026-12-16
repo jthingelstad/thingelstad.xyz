@@ -2,9 +2,10 @@
   "kind": "commits",
   "repository": "jthingelstad/poapkings.com",
   "url": "https://github.com/jthingelstad/poapkings.com",
-  "observedAt": "2026-12-15T08:38:12.881Z",
+  "observedAt": "2026-12-16T05:01:39.186Z",
   "branch": "main",
   "commits": [
+    {"sha":"0b24e5693a5b","date":"2026-12-16T00:15:41.000Z","subject":"Refresh Clash Royale data","by":"agent"},
     {"sha":"9d4fcfe14b30","date":"2026-12-15T00:15:35.000Z","subject":"Refresh Clash Royale data","by":"agent"},
     {"sha":"9e19253906ce","date":"2026-12-14T00:15:31.000Z","subject":"Refresh Clash Royale data","by":"agent"},
     {"sha":"c43b02bc4143","date":"2026-12-13T00:15:34.000Z","subject":"Refresh Clash Royale data","by":"agent"},

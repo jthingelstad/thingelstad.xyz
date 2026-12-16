@@ -2,9 +2,11 @@
   "kind": "commits",
   "repository": "jthingelstad/elixir-mcp",
   "url": "https://github.com/jthingelstad/elixir-mcp",
-  "observedAt": "2026-12-14T02:27:50.468Z",
+  "observedAt": "2026-12-16T05:01:39.186Z",
   "branch": "main",
   "commits": [
+    {"sha":"d94fa3460101","date":"2026-12-16T00:15:32.000Z","subject":"Read a missing mail object as gone too, with one shared outbox reader","by":"agent","agents":["claude"]},
+    {"sha":"d269fc0b1e95","date":"2026-12-16T00:15:32.000Z","subject":"Read a missing web-push object as gone, not a 403 to retry","by":"agent","agents":["claude"]},
     {"sha":"b696990a12c8","date":"2026-12-13T15:38:48.000Z","subject":"Describe the best-effort newsletter request after account removal","by":"agent"},
     {"sha":"a24ee1f223c6","date":"2026-12-13T15:28:03.000Z","subject":"Keep interrupted feedback archives reachable through removal","by":"agent"},
     {"sha":"8fe53490cd1a","date":"2026-12-13T15:18:15.000Z","subject":"Remove five unused collector delete grants and verify effective access","by":"agent"},
