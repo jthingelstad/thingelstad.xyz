@@ -1,6 +1,6 @@
 ---
 title: 'Kubb: Pitchside'
-summary: 'An iPhone scorekeeper for real games of Kubb. A scorer at the edge of the pitch taps the kubbs that fell, and the app keeps the game throw by throw in Planet Kubb Notation, with a score sheet and stats at the end. Jamie began it on November 24, 2026, and version 1.0.0 reached the App Store on November 29.'
+summary: 'An iPhone scorekeeper for real games of Kubb. A scorer at the edge of the pitch taps the kubbs that fell, and the app keeps the game throw by throw in Planet Kubb Notation, with a score sheet and stats at the end. Jamie began it on November 24, 2026, and version 1.0.0 reached the App Store on November 29. Version 1.1.0, sent to testers on December 13, also lists a player’s games from Kubb: Throwing Wood.'
 tagline: 'An iPhone scorekeeper for real games of Kubb.'
 collection: Games
 status: active
@@ -43,7 +43,8 @@ story:
     - The game’s state is kept by the Kubb Engine’s record mode, in Lua 5.4.5 with musl’s math, from a tagged release that is carried byte for byte and checked by sha256.
     - A game is its setup and a list of events. A correction to an old throw plays the list again, and the app shows what changes in later turns before it is kept.
     - Each game is a plain-text Planet Kubb Notation file, read back with the notation’s own reader, and a score sheet is a US Letter PDF.
-    - Games stay on the phone. A finished game’s file is also saved in the scorer’s own iCloud Drive, and nothing is sent to a server.
+    - 'Version 1.1.0 moved from engine 1.5.0 to 3.0.5, and the files record mode is tested against came out byte for byte the same. Its sign-in to Throwing Wood is optional and only reads: it fetches the account’s list of games and a game’s score sheet.'
+    - Games stay on the phone. A finished game’s file is also saved in the scorer’s own iCloud Drive, and no game, name or score is sent to Pitchside’s maker. It sends anonymous counts of the screens and buttons used.
   stack:
     - Swift
     - SwiftUI
@@ -77,6 +78,16 @@ artifacts:
     caption: 'The preview of a six-page PDF for a match from Throwing Wood on the Playdate, Six Pack against Full House, with made-up players: twelve turns in notation, At a glance, a turn note, then a team comparison and player stats, such as 15 of 36 batons hit against 21 of 33.'
     date: '2026-11-26'
     source: https://github.com/jthingelstad/pitchside/blob/main/docs/design/build-shots/Printable-score-sheet.png
+  - file: throwing-wood-games.png
+    title: 'Games from Throwing Wood'
+    caption: 'The Throwing Wood section in version 1.1.0, with an account and games made up for the picture. Wren, #K7QM3RXT, won at Lantern Hollow, lost to a Pro Bot in the Backyard and watched a game at Birch Court. A game over a year old is listed without its score sheet.'
+    date: '2026-12-12'
+    source: https://github.com/jthingelstad/pitchside/blob/1f8b5b0/docs/design/build-shots/ThrowingWood-games.png
+  - file: throwing-wood-signed-out.png
+    title: 'Before signing in'
+    caption: 'The same section signed out, under the heading Your Throwing Wood games. It says the games never count in Stats or a player’s totals.'
+    date: '2026-12-12'
+    source: https://github.com/jthingelstad/pitchside/blob/1f8b5b0/docs/design/build-shots/ThrowingWood-signed-out.png
 ---
 
 Kubb: Pitchside is an iPhone app for keeping score of a real game of [Kubb](/things/planet-kubb/), the kind played on grass with wood. The scorer stands at the edge of the pitch and [taps the kubbs that fell](#artifact-landscape-turn-history.png), records a miss, or marks where a throw landed. The app knows whose turn it is, how many batons are left and when the inkast is done, and an old turn can be opened to change a throw.
@@ -85,4 +96,6 @@ It is the companion to [Kubb: Throwing Wood](/things/kubb-throwing-wood-iphone/)
 
 The repository began on November 24, 2026, the day the engine’s record mode was released. Version 1.0.0 went to App Review on November 26 and reached [the App Store](https://apps.apple.com/us/app/kubb-pitchside/id6838913656) on November 29 as build 73, on engine 1.1.0 ([What’s new](https://throwingwood.com/changelog/)). Its pages are on the game’s site, at [throwingwood.com/pitchside/](https://throwingwood.com/pitchside/), where since November 29 a browser can also read the stats of a notation file. A match played in Throwing Wood can be opened in Pitchside, from the iPhone game’s score sheet since its version 1.4.0, or from a saved file.
 
-Games are kept on the phone, and a finished game’s file is also in the scorer’s own iCloud Drive. Its README says it plainly: “Nothing is sent to us.”
+Version 1.1.0 was built on December 12, on engine 3.0.5, and went to testers the next morning as build 98 ([the pull request](https://github.com/jthingelstad/pitchside/pull/37)). A scorer who also plays Throwing Wood can sign in with that account, and [every game of the account](#artifact-throwing-wood-games.png) is listed with its pitch, who played and who won. A tap opens its score sheet, its stats and its play by play, to read only ([the pull request](https://github.com/jthingelstad/pitchside/pull/36)). Those games stay in [a section of their own](#artifact-throwing-wood-signed-out.png) and never count in a player’s totals. The App Store still has 1.0.0.
+
+Games are kept on the phone, and a finished game’s file is also in the scorer’s own iCloud Drive. [Its README](https://github.com/jthingelstad/pitchside) says it plainly: “No game, name or score is sent to us: only anonymous counts of the screens and buttons used.”
