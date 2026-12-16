@@ -1,3 +1,68 @@
+- id: kubb-throwing-wood-web-new-look
+  date: 2026-12-14
+  kind: milestone
+  title: 'A new look and a three-tap throw on the web'
+  summary: 'From version 3.1.1 the game opens on PLAY, with tabs for the pitches, the Locker, the badges and the player. Version 3.1.2 takes out the pull: a throw is three timed taps, THROW, POWER and RELEASE. It runs engine 3.1 beside 3.0, 2.1 and 1.13.'
+  source: https://github.com/jthingelstad/kubb.thingelstad.xyz/pull/471
+  things:
+    - kubb-throwing-wood-web
+- id: kubb-engine-3-1-0
+  date: 2026-12-14
+  kind: milestone
+  title: 'Kubb Engine 3.1.0'
+  summary: 'A baton thrown close to the line now comes out low and hard: 7 meters a second at one meter, where 3.0 gave 3.7. Pulling farther adds speed and raising the arc softens it. Version 3.1.1, late that night, gives Easy the targets of Standard, and the games swing it slower instead.'
+  source: https://github.com/jthingelstad/kubb-engine/pull/155
+  things:
+    - kubb-engine
+- id: kubb-throwing-wood-web-chips-and-emotes
+  date: 2026-12-14
+  kind: milestone
+  title: 'Chips and emotes on the web'
+  summary: 'Version 3.0.25 turns them on for every player. The first five matches of a day pay chips, and so does a badge. Chips buy emotes, 72 kubbs, kings, batons and flags to send during a match, of which eight are free.'
+  source: https://github.com/jthingelstad/kubb.thingelstad.xyz/pull/459
+  things:
+    - kubb-throwing-wood-web
+- id: kubb-throwing-wood-reels-removed
+  date: 2026-12-14
+  kind: development
+  title: 'Highlight reels leave Kubb: Throwing Wood'
+  summary: 'Version 3.0.24 of the web game stops making videos of a match’s best throws, which it had done since November, and the Apple apps drop them on their main branch. Replays stay, and a match against a bot still gets a link when it is shared.'
+  source: https://github.com/jthingelstad/kubb.thingelstad.xyz/pull/455
+  things:
+    - kubb-throwing-wood-web
+    - kubb-throwing-wood-iphone
+- id: kubb-pitchside-1-1-0-testers
+  date: 2026-12-13
+  kind: development
+  title: 'Kubb: Pitchside 1.1.0 goes to testers'
+  summary: 'Build 98, on engine 3.0.5, is in external TestFlight. A scorer can sign in with a Throwing Wood account to see its games and open their score sheets, to read only. The App Store stays at 1.0.0.'
+  source: https://github.com/jthingelstad/pitchside/pull/37
+  things:
+    - kubb-pitchside
+- id: kubb-throwing-wood-iphone-pick-a-pitch-testers
+  date: 2026-12-12
+  kind: development
+  title: 'Pick a pitch goes to testers on iPhone, iPad, Apple TV and Vision Pro'
+  summary: 'Builds 751 and 758 of version 3.0.0 are uploaded and sent to Beta App Review. On iPhone and iPad the app opens on a list of pitches, with the Backyard, a game against bots on the device, at the top. The second build runs engine 3.0.4.'
+  source: https://github.com/jthingelstad/throwingwood-ios/pull/276
+  things:
+    - kubb-throwing-wood-iphone
+- id: wt-builder-review-verdict
+  date: 2026-12-12
+  kind: development
+  title: 'WT Builder says when an issue is ready'
+  summary: 'Its editorial read now answers whether a Weekly Thing issue can go: ready, ready with notes, or worth another pass. Each note is marked to fix or to consider, and the next read remembers what became of the last one’s.'
+  source: https://github.com/jthingelstad/wt-builder/pull/26
+  things:
+    - wt-builder
+- id: kubb-throwing-wood-web-pick-a-pitch
+  date: 2026-12-11
+  kind: milestone
+  title: 'Pick a pitch, and the Backyard, on the web'
+  summary: 'Version 1.91.0 opens on a list of pitches to search, filter, join or watch. At the top is the Backyard, a game against bots on the player’s own device, up to six a side. Later that day the web takes the apps’ version numbers, beginning at 3.0.4.'
+  source: https://github.com/jthingelstad/kubb.thingelstad.xyz/pull/419
+  things:
+    - kubb-throwing-wood-web
 - id: kubb-throwing-wood-iphone-3-0-0-testers
   date: 2026-12-10
   kind: development
