@@ -2,9 +2,12 @@
   "kind": "commits",
   "repository": "jthingelstad/things4good.xyz",
   "url": "https://github.com/jthingelstad/things4good.xyz",
-  "observedAt": "2026-12-16T20:16:10.923Z",
+  "observedAt": "2026-12-17T17:13:30.302Z",
   "branch": "main",
   "commits": [
+    {"sha":"cf4d86667ea5","date":"2026-12-16T23:12:34.000Z","subject":"Favicon: the coral candle jar","by":"agent","agents":["claude"]},
+    {"sha":"d9acf78bb2fb","date":"2026-12-16T20:51:15.000Z","subject":"Order service: leave off products ticked Hide on site","by":"agent","agents":["claude"]},
+    {"sha":"8c4829ca37cc","date":"2026-12-16T20:51:15.000Z","subject":"Copy QA before the SPS visit: FAQ, Numbers, Preorder, Candles, Impact","by":"agent","agents":["claude"]},
     {"sha":"62e3f095c366","date":"2026-12-16T19:17:09.000Z","subject":"Stats: the biggest dollar jump is the largest growth year, not the latest","by":"agent","agents":["claude"]},
     {"sha":"54e08a208c85","date":"2026-12-16T19:17:09.000Z","subject":"Candles page: show how many of each scent are left","by":"agent","agents":["claude"]},
     {"sha":"6e0b7f423856","date":"2026-12-16T19:09:43.000Z","subject":"Home share card kicker: Annual candle fundraiser","by":"agent","agents":["claude"]},
