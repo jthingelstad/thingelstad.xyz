@@ -2,15 +2,15 @@
   "kind": "github",
   "repository": "jthingelstad/kubb.thingelstad.xyz",
   "url": "https://github.com/jthingelstad/kubb.thingelstad.xyz",
-  "observedAt": "2026-12-17T17:13:30.302Z",
+  "observedAt": "2026-12-18T16:45:51.194Z",
   "repositoryCreatedAt": "2026-11-15T23:52:08.000Z",
   "archived": false,
   "description": "Play Kubb: Throwing Wood in a browser. Share a pitch link for online multiplayer, play the computer, or practice your throw.",
   "stars": 1,
   "forks": 0,
   "languages": [
-    { "name": "JavaScript", "bytes": 6841820 },
-    { "name": "CSS", "bytes": 270865 },
+    { "name": "JavaScript", "bytes": 7157975 },
+    { "name": "CSS", "bytes": 277985 },
     { "name": "HTML", "bytes": 27838 },
     { "name": "TypeScript", "bytes": 6430 },
     { "name": "Shell", "bytes": 3809 },
@@ -23,13 +23,13 @@
       "path": null,
       "branch": "main",
       "since": "2026-09-01T00:00:00.000Z",
-      "until": "2026-12-17T17:13:30.302Z",
+      "until": "2026-12-18T16:45:51.194Z",
       "count": 300,
       "complete": false,
       "months": [{ "month": "2026-12", "count": 300 }],
       "latestCommit": {
-        "date": "2026-12-17T13:06:31.000Z",
-        "url": "https://github.com/jthingelstad/kubb.thingelstad.xyz/commit/77818d43df326205d71847fda261e15862d3d59f"
+        "date": "2026-12-18T16:39:36.000Z",
+        "url": "https://github.com/jthingelstad/kubb.thingelstad.xyz/commit/141fefa893de0a80aff0dbf0a64299aa070fdec0"
       }
     }
   ]

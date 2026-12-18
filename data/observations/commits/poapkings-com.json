@@ -2,9 +2,10 @@
   "kind": "commits",
   "repository": "jthingelstad/poapkings.com",
   "url": "https://github.com/jthingelstad/poapkings.com",
-  "observedAt": "2026-12-17T17:13:30.302Z",
+  "observedAt": "2026-12-18T16:45:51.194Z",
   "branch": "main",
   "commits": [
+    {"sha":"b5f080b3ba61","date":"2026-12-18T00:15:38.000Z","subject":"Refresh Clash Royale data","by":"agent"},
     {"sha":"40c23f002277","date":"2026-12-17T00:15:37.000Z","subject":"Refresh Clash Royale data","by":"agent"},
     {"sha":"05d1ce69ad8d","date":"2026-12-16T12:51:36.000Z","subject":"Move minimatch to 11.0.13 for the cache-key advisory","by":"agent","agents":["claude"]},
     {"sha":"0b24e5693a5b","date":"2026-12-16T00:15:41.000Z","subject":"Refresh Clash Royale data","by":"agent"},

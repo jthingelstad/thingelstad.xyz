@@ -2,9 +2,10 @@
   "kind": "commits",
   "repository": "jthingelstad/weekly.thingelstad.com",
   "url": "https://github.com/jthingelstad/weekly.thingelstad.com",
-  "observedAt": "2026-12-17T17:13:30.302Z",
+  "observedAt": "2026-12-18T16:45:51.194Z",
   "branch": "main",
   "commits": [
+    {"sha":"22ad3d37307d","date":"2026-12-17T18:23:22.000Z","subject":"Refresh librarian graph","by":"me"},
     {"sha":"75247e7b0aae","date":"2026-12-17T11:38:17.000Z","subject":"Refresh librarian graph","by":"me"},
     {"sha":"3310171c9a54","date":"2026-12-16T11:39:39.000Z","subject":"Refresh librarian graph","by":"me"},
     {"sha":"a13167dcf767","date":"2026-12-16T06:29:44.000Z","subject":"Refresh librarian graph","by":"me"},
