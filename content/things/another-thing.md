@@ -20,6 +20,17 @@ sources:
   - kind: website
     url: https://weekly.thingelstad.com/archive/329/
     role: reference
+artifacts:
+  - file: front-page.png
+    title: 'The front page'
+    caption: 'The top of another.thingelstad.com on December 18, 2026. Under the sites strip, where Podcast is in crimson, the show’s name stands beside three dots, two grey and one crimson, over a line that calls it a podcast by Jamie Thingelstad. A dark cover tile carries the name again, with buttons to listen to the latest episode and to subscribe, and the latest episode’s row begins below.'
+    date: '2026-12-18'
+    source: https://another.thingelstad.com/
+  - file: first-episode.png
+    title: 'Episode 1, and its player'
+    caption: 'The page of the only episode so far, on December 18, 2026: “Episode 1 · October 5, 2025 · 11 min”, the title “How do you start a podcast?”, and a dark player that stands at 00:00 of 10:35, with skips back and ahead and a speed of 1x. Under the notes are a list headed “Mentioned in this episode” and “A note on the title”.'
+    date: '2026-12-18'
+    source: https://another.thingelstad.com/2025/10/05/how-do-you-start-a.html
 ---
 
 Another Thing is Jamie’s podcast and his third “thing,” after the blog and the Weekly Thing. The [first episode](https://another.thingelstad.com/2025/10/05/how-do-you-start-a.html), “How do you start a podcast?”, came out on October 5, 2025, and he announced it in [Weekly Thing 329](https://weekly.thingelstad.com/archive/329/) as “the podcast that I’ve been thinking about creating for a couple of years.” In it he talks about a chalkboard sign that told him to “be brave enough to suck at something new,” a story about Dr. John Carlis, whose class he took while studying computer science at the University of Minnesota, and an earlier attempt to turn the Weekly Thing into an AI-narrated show.
