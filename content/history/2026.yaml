@@ -1,3 +1,51 @@
+- id: kubb-throwing-wood-web-engine-3-2
+  date: 2026-12-17
+  kind: milestone
+  title: 'The web game plays engine 3.2 alone'
+  summary: 'Version 3.2.0 drops engines 3.0, 2.1 and 1.13 at once, so a save or replay from before says it was made on an older version. A release reads EARLY, ON TIME or LATE, and ARC sets how high the baton leaves. That night the home page began to offer a preview for Android as an APK.'
+  source: https://github.com/jthingelstad/kubb.thingelstad.xyz/pull/506
+  things:
+    - kubb-throwing-wood-web
+- id: kubb-throwing-wood-iphone-3-2-0-testers
+  date: 2026-12-17
+  kind: development
+  title: 'Version 3.2.0 goes to testers on iPhone, iPad, Apple TV and Vision Pro'
+  summary: 'The apps move to engine 3.2.0 alone, hours after the web, and build 877 is in TestFlight that night. The thirty pictures kept for the App Store are taken again from it. The App Store stays at 2.0.0.'
+  source: https://github.com/jthingelstad/throwingwood-ios/pull/326
+  things:
+    - kubb-throwing-wood-iphone
+- id: kubb-engine-3-2-0
+  date: 2026-12-17
+  kind: milestone
+  title: 'Kubb Engine 3.2.0'
+  summary: 'The games and the engine now share one set of rounded pieces, a kubb of 400 grams, a baton of 250 and a king of 1,200. ARC alone sets the angle a baton leaves at, a release before the mark pulls right and one after pulls left, and the computer throws with the same timed launch. It shares a match only with 3.2.x.'
+  source: https://github.com/jthingelstad/kubb-engine/pull/160
+  things:
+    - kubb-engine
+- id: things-4-good-2026-results
+  date: 2026-12-16
+  kind: milestone
+  title: 'The 2026 results go on the Things 4 Good site'
+  summary: 'The sixth sale raised $8,260 from 278 candles, with 75 people taking part, for Cure Alzheimer’s Fund, Wilderness Canoe Base, Bridging and Physicians for a National Health Program. A holiday market a friend hosted added $1,290, and the site’s count reached $42,062 for 26 organizations.'
+  source: https://github.com/jthingelstad/things4good.xyz/pull/86
+  things:
+    - things-4-good
+- id: kubb-throwing-wood-web-home-page-for-friends
+  date: 2026-12-15
+  kind: development
+  title: 'A new home page at throwingwood.com'
+  summary: 'With web version 3.1.27 the home page is about getting friends into a game: send a link, take turns throwing, talk a little trash. Version 3.1.29, the same day, shakes the pitch when the king goes over and says KING!'
+  source: https://github.com/jthingelstad/kubb.thingelstad.xyz/pull/498
+  things:
+    - kubb-throwing-wood-web
+- id: kubb-throwing-wood-iphone-3-1-0-testers
+  date: 2026-12-15
+  kind: development
+  title: 'Version 3.1.0 goes to testers on iPhone, iPad, Apple TV and Vision Pro'
+  summary: 'Build 836, on engine 3.1.1, is in TestFlight for all four devices. It carries the three-tap throw, chips and emotes that the web took on December 14. The App Store stays at 2.0.0.'
+  source: https://github.com/jthingelstad/throwingwood-ios/pull/316
+  things:
+    - kubb-throwing-wood-iphone
 - id: kubb-throwing-wood-web-new-look
   date: 2026-12-14
   kind: milestone
