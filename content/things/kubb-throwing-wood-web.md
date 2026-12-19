@@ -119,7 +119,7 @@ bundles:
     caption: 'The game as it stood on December 11 and 14, 2026, at versions 3.0.10 and 3.1.16, with a player made up for the pictures, Brave Birch. The emote sheets are from the game’s repository.'
   - id: home-and-3-2
     title: 'A new home page, and engine 3.2'
-    caption: 'Captures of the live sites on December 18, 2026, at version 3.2.17: three parts of the home page at throwingwood.com, and the practice pitch at play.throwingwood.com at a phone’s width, with nobody signed in.'
+    caption: 'Captures of the live sites on December 18, 2026, at version 3.2.17: three parts of the home page at throwingwood.com, and the practice pitch at play.throwingwood.com, with nobody signed in.'
 artifacts:
   - file: home.png
     bundle: on-the-web
