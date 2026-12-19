@@ -2,9 +2,11 @@
   "kind": "commits",
   "repository": "jthingelstad/librarian-thing",
   "url": "https://github.com/jthingelstad/librarian-thing",
-  "observedAt": "2026-12-16T05:01:39.186Z",
+  "observedAt": "2026-12-19T15:54:04.474Z",
   "branch": "main",
   "commits": [
+    {"sha":"5e8851495ebd","date":"2026-12-19T13:57:23.000Z","subject":"Deploy: stop packaging the retired digest folder","by":"agent","agents":["claude"]},
+    {"sha":"eb9941daeed3","date":"2026-12-19T13:33:02.000Z","subject":"Retire the Librarian subscribe digest","by":"agent","agents":["claude"]},
     {"sha":"78e5a970ccd3","date":"2026-12-15T12:25:11.000Z","subject":"Accept the Ethereum recall growth in the eval baseline","by":"agent","agents":["claude"]},
     {"sha":"cfaa96927d36","date":"2026-12-06T23:02:29.000Z","subject":"Librarian 2.15.0: the outside review of the thingelstad.com MCP","by":"agent","agents":["claude"]},
     {"sha":"e24c0212c8ef","date":"2026-12-06T20:29:08.000Z","subject":"Librarian: Thingy reads no saved links; the MCP keeps them","by":"agent","agents":["claude"]},

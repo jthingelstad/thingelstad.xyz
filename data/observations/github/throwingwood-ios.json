@@ -2,19 +2,19 @@
   "kind": "github",
   "repository": "jthingelstad/throwingwood-ios",
   "url": "https://github.com/jthingelstad/throwingwood-ios",
-  "observedAt": "2026-12-18T16:45:51.194Z",
+  "observedAt": "2026-12-19T15:54:04.474Z",
   "repositoryCreatedAt": "2026-11-17T18:58:50.000Z",
   "archived": false,
   "description": "Kubb: Throwing Wood for iPhone. Play solo or share an online pitch with a friend on iPhone or the web.",
   "stars": 1,
   "forks": 0,
   "languages": [
-    { "name": "Swift", "bytes": 4882839 },
+    { "name": "Swift", "bytes": 4938052 },
     { "name": "Lua", "bytes": 1784843 },
     { "name": "C", "bytes": 1000779 },
     { "name": "Python", "bytes": 62437 },
     { "name": "Shell", "bytes": 55256 },
-    { "name": "JavaScript", "bytes": 51148 }
+    { "name": "JavaScript", "bytes": 51438 }
   ],
   "release": null,
   "activity": [
@@ -22,13 +22,13 @@
       "path": null,
       "branch": "main",
       "since": "2026-09-01T00:00:00.000Z",
-      "until": "2026-12-18T16:45:51.194Z",
+      "until": "2026-12-19T15:54:04.474Z",
       "count": 300,
       "complete": false,
       "months": [{ "month": "2026-12", "count": 300 }],
       "latestCommit": {
-        "date": "2026-12-18T16:42:21.000Z",
-        "url": "https://github.com/jthingelstad/throwingwood-ios/commit/4d118da0535dc7d1adbb5965b4a176fb83cc8556"
+        "date": "2026-12-18T21:01:54.000Z",
+        "url": "https://github.com/jthingelstad/throwingwood-ios/commit/1b59967d9477cae46d71b633e287b05c68fd4a03"
       }
     }
   ]

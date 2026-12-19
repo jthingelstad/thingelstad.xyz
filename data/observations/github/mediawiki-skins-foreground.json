@@ -2,7 +2,7 @@
   "kind": "github",
   "repository": "wikimedia/mediawiki-skins-Foreground",
   "url": "https://github.com/wikimedia/mediawiki-skins-Foreground",
-  "observedAt": "2026-10-23T23:01:15.615Z",
+  "observedAt": "2026-12-19T15:54:04.474Z",
   "repositoryCreatedAt": "2022-08-05T14:33:50.000Z",
   "archived": false,
   "description": "Github mirror of \"mediawiki/skins/Foreground\" - our actual code is hosted with Gerrit (please see https://www.mediawiki.org/wiki/Developer_access for contributing)",
@@ -18,14 +18,14 @@
     {
       "path": null,
       "branch": "master",
-      "since": "2026-07-01T00:00:00.000Z",
-      "until": "2026-10-23T23:01:15.615Z",
-      "count": 0,
+      "since": "2026-09-01T00:00:00.000Z",
+      "until": "2026-12-19T15:54:04.474Z",
+      "count": 1,
       "complete": true,
-      "months": [],
+      "months": [{ "month": "2026-12", "count": 1 }],
       "latestCommit": {
-        "date": "2026-04-01T00:48:44.000Z",
-        "url": "https://github.com/wikimedia/mediawiki-skins-Foreground/commit/dbf7969180cda75cc01843da39ed1812b3f1f408"
+        "date": "2026-12-19T15:45:32.000Z",
+        "url": "https://github.com/wikimedia/mediawiki-skins-Foreground/commit/39650456e571c2035ff1627d0a5c722df52d62cb"
       }
     }
   ]
