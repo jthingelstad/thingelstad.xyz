@@ -2,9 +2,11 @@
   "kind": "commits",
   "repository": "jthingelstad/mb",
   "url": "https://github.com/jthingelstad/mb",
-  "observedAt": "2026-11-24T21:10:14.687Z",
+  "observedAt": "2026-12-19T15:54:04.474Z",
   "branch": "main",
   "commits": [
+    {"sha":"0cac6f7d011c","date":"2026-12-19T14:57:08.000Z","subject":"Keep page verification in receipts; document pages in mb://guide","by":"agent","agents":["claude"]},
+    {"sha":"7997daadea59","date":"2026-12-19T14:57:08.000Z","subject":"Add mb page: manage a blog's pages by ID over XML-RPC","by":"agent","agents":["claude"]},
     {"sha":"cd816ff4e56f","date":"2026-11-24T17:31:45.000Z","subject":"Live smoke runs only on demand, for a new build (#41)","pr":41,"by":"agent","agents":["claude"]},
     {"sha":"1811bbe0ec2b","date":"2026-11-04T12:53:55.000Z","subject":"Bump certifi and opentelemetry-api for Dependabot alerts (#40)","pr":40,"by":"agent","agents":["claude"]},
     {"sha":"bacbb98475e1","date":"2026-10-05T22:21:58.000Z","subject":"Release mb 2.2.1 (#37)","pr":37,"by":"agent","agents":["claude"]},

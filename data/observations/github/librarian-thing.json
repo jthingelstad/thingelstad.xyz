@@ -2,16 +2,16 @@
   "kind": "github",
   "repository": "jthingelstad/librarian-thing",
   "url": "https://github.com/jthingelstad/librarian-thing",
-  "observedAt": "2026-12-16T05:01:39.186Z",
+  "observedAt": "2026-12-19T15:54:04.474Z",
   "repositoryCreatedAt": "2026-06-03T23:21:50.000Z",
   "archived": false,
   "description": "Studio — the brain behind Jamie Thingelstad's publishing: capture, research, the editorial source of truth, the production pipeline, and the authoring agents. Downstream surfaces (blog, newsletter, podcast, Thingy) consume what it produces.",
   "stars": 2,
   "forks": 0,
   "languages": [
-    { "name": "Python", "bytes": 1941400 },
-    { "name": "TypeScript", "bytes": 993562 },
-    { "name": "JavaScript", "bytes": 799330 },
+    { "name": "Python", "bytes": 1940476 },
+    { "name": "TypeScript", "bytes": 979224 },
+    { "name": "JavaScript", "bytes": 791899 },
     { "name": "Makefile", "bytes": 4288 },
     { "name": "Shell", "bytes": 3340 },
     { "name": "Smarty", "bytes": 930 }
@@ -22,17 +22,17 @@
       "path": null,
       "branch": "main",
       "since": "2026-09-01T00:00:00.000Z",
-      "until": "2026-12-16T05:01:39.186Z",
+      "until": "2026-12-19T15:54:04.474Z",
       "count": 296,
       "complete": false,
       "months": [
-        { "month": "2026-10", "count": 193 },
+        { "month": "2026-10", "count": 191 },
         { "month": "2026-11", "count": 84 },
-        { "month": "2026-12", "count": 19 }
+        { "month": "2026-12", "count": 21 }
       ],
       "latestCommit": {
-        "date": "2026-12-15T12:25:11.000Z",
-        "url": "https://github.com/jthingelstad/librarian-thing/commit/78e5a970ccd3eae5b531ee9955c7604aa71761e9"
+        "date": "2026-12-19T13:57:23.000Z",
+        "url": "https://github.com/jthingelstad/librarian-thing/commit/5e8851495ebdddab320f75819285dd9689a80769"
       }
     }
   ]
