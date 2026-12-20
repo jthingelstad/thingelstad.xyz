@@ -2,9 +2,11 @@
   "kind": "commits",
   "repository": "jthingelstad/librarian-thing",
   "url": "https://github.com/jthingelstad/librarian-thing",
-  "observedAt": "2026-12-19T15:54:04.474Z",
+  "observedAt": "2026-12-20T16:07:21.733Z",
   "branch": "main",
   "commits": [
+    {"sha":"6f5e99bffcab","date":"2026-12-20T00:23:50.000Z","subject":"Keep the chat's own deadline out of reader cancellations","by":"agent","agents":["claude"]},
+    {"sha":"5c0c608005e3","date":"2026-12-20T00:23:50.000Z","subject":"Count a reader who leaves mid-answer as cancelled, not failed","by":"agent","agents":["claude"]},
     {"sha":"5e8851495ebd","date":"2026-12-19T13:57:23.000Z","subject":"Deploy: stop packaging the retired digest folder","by":"agent","agents":["claude"]},
     {"sha":"eb9941daeed3","date":"2026-12-19T13:33:02.000Z","subject":"Retire the Librarian subscribe digest","by":"agent","agents":["claude"]},
     {"sha":"78e5a970ccd3","date":"2026-12-15T12:25:11.000Z","subject":"Accept the Ethereum recall growth in the eval baseline","by":"agent","agents":["claude"]},
