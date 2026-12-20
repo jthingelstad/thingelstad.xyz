@@ -2,7 +2,7 @@
   "kind": "github",
   "repository": "wikimedia/mediawiki-skins-Foreground",
   "url": "https://github.com/wikimedia/mediawiki-skins-Foreground",
-  "observedAt": "2026-12-19T15:54:04.474Z",
+  "observedAt": "2026-12-20T16:07:21.733Z",
   "repositoryCreatedAt": "2022-08-05T14:33:50.000Z",
   "archived": false,
   "description": "Github mirror of \"mediawiki/skins/Foreground\" - our actual code is hosted with Gerrit (please see https://www.mediawiki.org/wiki/Developer_access for contributing)",
@@ -10,7 +10,7 @@
   "forks": 2,
   "languages": [
     { "name": "CSS", "bytes": 47886 },
-    { "name": "PHP", "bytes": 11175 },
+    { "name": "PHP", "bytes": 11192 },
     { "name": "JavaScript", "bytes": 770 }
   ],
   "release": null,
@@ -19,7 +19,7 @@
       "path": null,
       "branch": "master",
       "since": "2026-09-01T00:00:00.000Z",
-      "until": "2026-12-19T15:54:04.474Z",
+      "until": "2026-12-20T16:07:21.733Z",
       "count": 1,
       "complete": true,
       "months": [{ "month": "2026-12", "count": 1 }],
