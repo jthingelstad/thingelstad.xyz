@@ -2,18 +2,18 @@
   "kind": "github",
   "repository": "jthingelstad/throwingwood-apple",
   "url": "https://github.com/jthingelstad/throwingwood-apple",
-  "observedAt": "2026-12-20T16:07:21.733Z",
+  "observedAt": "2026-12-21T20:14:19.049Z",
   "repositoryCreatedAt": "2026-11-17T18:58:50.000Z",
   "archived": false,
   "description": "Kubb: Throwing Wood for iPhone, iPad, Apple TV and Apple Vision Pro.",
   "stars": 1,
   "forks": 0,
   "languages": [
-    { "name": "Swift", "bytes": 5088522 },
-    { "name": "Lua", "bytes": 1784843 },
+    { "name": "Swift", "bytes": 5171141 },
+    { "name": "Lua", "bytes": 3612396 },
     { "name": "C", "bytes": 1000779 },
-    { "name": "Python", "bytes": 75843 },
-    { "name": "Shell", "bytes": 67479 },
+    { "name": "Python", "bytes": 113056 },
+    { "name": "Shell", "bytes": 81056 },
     { "name": "JavaScript", "bytes": 51394 }
   ],
   "release": null,
@@ -22,13 +22,13 @@
       "path": null,
       "branch": "main",
       "since": "2026-09-01T00:00:00.000Z",
-      "until": "2026-12-20T16:07:21.733Z",
+      "until": "2026-12-21T20:14:19.049Z",
       "count": 300,
       "complete": false,
       "months": [{ "month": "2026-12", "count": 300 }],
       "latestCommit": {
-        "date": "2026-12-20T15:46:37.000Z",
-        "url": "https://github.com/jthingelstad/throwingwood-apple/commit/743f8de3a506d44a9f79cab4a10d69eee5b0e25f"
+        "date": "2026-12-21T19:42:54.000Z",
+        "url": "https://github.com/jthingelstad/throwingwood-apple/commit/d335b562fe2792dc3a545dae4a8f53fc7d23dcb1"
       }
     }
   ]

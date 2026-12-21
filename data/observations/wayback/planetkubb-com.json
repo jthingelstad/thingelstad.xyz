@@ -1,9 +1,9 @@
 {
   "kind": "wayback",
   "url": "http://planetkubb.com/",
-  "observedAt": "2026-10-18T10:38:59.915Z",
+  "observedAt": "2026-12-21T20:14:19.049Z",
   "firstCapture": "2012-06-16",
-  "latestCapture": "2026-06-17",
+  "latestCapture": "2026-09-06",
   "years": [
     { "year": "2012", "days": 2 },
     { "year": "2013", "days": 11 },
@@ -19,6 +19,6 @@
     { "year": "2023", "days": 5 },
     { "year": "2024", "days": 15 },
     { "year": "2025", "days": 13 },
-    { "year": "2026", "days": 6 }
+    { "year": "2026", "days": 7 }
   ]
 }
