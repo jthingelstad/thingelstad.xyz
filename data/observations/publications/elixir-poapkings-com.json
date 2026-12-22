@@ -2,8 +2,9 @@
   "kind": "publications",
   "url": "https://elixir.poapkings.com/",
   "feed": "https://elixir.poapkings.com/feed.xml",
-  "observedAt": "2026-12-19T15:54:04.474Z",
+  "observedAt": "2026-12-22T17:57:54.808Z",
   "items": [
+    {"url":"https://elixir.poapkings.com/updates/2026-12-22-elixir-clan-drafts-with-claude-opus-5-6","title":"Elixir Clan drafts with Claude Opus 5.6","date":"2026-12-22T12:00:00.000Z"},
     {"url":"https://elixir.poapkings.com/updates/2026-12-19-tidier-find-and-stats","title":"Tidier Find and Stats","date":"2026-12-19T12:00:00.000Z"},
     {"url":"https://elixir.poapkings.com/updates/2026-12-19-tidier-settings","title":"Tidier Settings","date":"2026-12-19T12:00:00.000Z"},
     {"url":"https://elixir.poapkings.com/updates/2026-12-18-a-tidier-timeline","title":"A tidier Timeline","date":"2026-12-18T12:00:00.000Z"},
