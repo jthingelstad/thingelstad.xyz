@@ -2,7 +2,7 @@
   "kind": "github",
   "repository": "jthingelstad/yvn-release-notes",
   "url": "https://github.com/jthingelstad/yvn-release-notes",
-  "observedAt": "2026-12-14T02:27:50.468Z",
+  "observedAt": "2026-12-22T17:57:54.808Z",
   "repositoryCreatedAt": "2026-10-07T10:00:44.000Z",
   "archived": false,
   "description": "Release Notes: a daily version-number email from Your Version Number; replies become the day's notes",
@@ -22,17 +22,17 @@
       "path": null,
       "branch": "main",
       "since": "2026-09-01T00:00:00.000Z",
-      "until": "2026-12-14T02:27:50.468Z",
+      "until": "2026-12-22T17:57:54.808Z",
       "count": 296,
       "complete": false,
       "months": [
-        { "month": "2026-10", "count": 180 },
+        { "month": "2026-10", "count": 179 },
         { "month": "2026-11", "count": 105 },
-        { "month": "2026-12", "count": 11 }
+        { "month": "2026-12", "count": 12 }
       ],
       "latestCommit": {
-        "date": "2026-12-13T13:38:23.000Z",
-        "url": "https://github.com/jthingelstad/yvn-release-notes/commit/c6d75e23ad66e91bd1be487310cd1318b80d2939"
+        "date": "2026-12-22T15:20:29.000Z",
+        "url": "https://github.com/jthingelstad/yvn-release-notes/commit/df599c638ab210722f78c86f813cae4417489c33"
       }
     }
   ]

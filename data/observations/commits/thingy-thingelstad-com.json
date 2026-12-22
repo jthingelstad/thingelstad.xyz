@@ -2,9 +2,10 @@
   "kind": "commits",
   "repository": "jthingelstad/thingy.thingelstad.com",
   "url": "https://github.com/jthingelstad/thingy.thingelstad.com",
-  "observedAt": "2026-12-08T00:30:17.748Z",
+  "observedAt": "2026-12-22T17:57:54.808Z",
   "branch": "main",
   "commits": [
+    {"sha":"823eb12cbdc0","date":"2026-12-22T12:21:18.000Z","subject":"Bump vite to 8.4.5 for GHSA-p4f5-76q4-ffq7","by":"agent","agents":["claude"]},
     {"sha":"e2d8da84115a","date":"2026-12-06T21:19:51.000Z","subject":"Thingy no longer claims the saved links of Linking Things","by":"agent","agents":["claude"]},
     {"sha":"f68238258e83","date":"2026-12-06T21:19:51.000Z","subject":"web: ws 8.23.1 for GHSA-37g9-w4hg-h9qr","by":"agent","agents":["claude"]},
     {"sha":"169302f3ae96","date":"2026-12-06T19:59:46.000Z","subject":"Librarian contract 4.20.0: the MCP quota fields and memory actions go","by":"agent","agents":["claude"]},

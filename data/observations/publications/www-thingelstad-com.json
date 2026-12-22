@@ -2,8 +2,9 @@
   "kind": "publications",
   "url": "https://www.thingelstad.com/",
   "feed": "https://www.thingelstad.com/feed.json",
-  "observedAt": "2026-12-19T15:54:04.474Z",
+  "observedAt": "2026-12-22T17:57:54.808Z",
   "items": [
+    {"url":"https://www.thingelstad.com/2026/12/22/time-to-queue-up-a.html","title":null,"excerpt":"Time to queue up a bunch of prompts for Claude Code to work on! Thanks Anthropic!","date":"2026-12-22T15:01:46.000Z"},
     {"url":"https://www.thingelstad.com/2026/12/18/i-pushed-throwing-wood-to.html","title":null,"excerpt":"I pushed Throwing Wood 3.2 to App Store and it is already up for distribution! Get it in the App…","date":"2026-12-19T04:31:42.000Z"},
     {"url":"https://www.thingelstad.com/2026/12/16/throwing-wood-has-a-new.html","title":null,"excerpt":"Throwing Wood has a new image!","date":"2026-12-17T03:35:30.000Z"},
     {"url":"https://www.thingelstad.com/2026/12/14/kubb-set-inspection-in-d.html","title":null,"excerpt":"Kubb set inspection in 3D for Throwing Wood.","date":"2026-12-15T01:22:56.000Z"},

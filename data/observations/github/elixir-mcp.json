@@ -2,14 +2,14 @@
   "kind": "github",
   "repository": "jthingelstad/elixir-mcp",
   "url": "https://github.com/jthingelstad/elixir-mcp",
-  "observedAt": "2026-12-19T15:54:04.474Z",
+  "observedAt": "2026-12-22T17:57:54.808Z",
   "repositoryCreatedAt": "2026-09-03T14:18:34.000Z",
   "archived": false,
   "description": "Clash Royale history recorder + remote MCP server. Unofficial; not endorsed by Supercell.",
   "stars": 2,
   "forks": 0,
   "languages": [
-    { "name": "JavaScript", "bytes": 15089478 },
+    { "name": "JavaScript", "bytes": 15091388 },
     { "name": "TypeScript", "bytes": 1584448 },
     { "name": "CSS", "bytes": 334994 },
     { "name": "Nunjucks", "bytes": 92521 },
@@ -24,56 +24,57 @@
       "path": null,
       "branch": "main",
       "since": "2026-09-01T00:00:00.000Z",
-      "until": "2026-12-19T15:54:04.474Z",
+      "until": "2026-12-22T17:57:54.808Z",
       "count": 282,
       "complete": false,
       "months": [
-        { "month": "2026-11", "count": 219 },
-        { "month": "2026-12", "count": 63 }
+        { "month": "2026-11", "count": 218 },
+        { "month": "2026-12", "count": 64 }
       ],
       "latestCommit": {
-        "date": "2026-12-19T01:36:30.000Z",
-        "url": "https://github.com/jthingelstad/elixir-mcp/commit/e5c7eb0afe6bf4c8097dabd05f5cf707ab2ee1fd"
+        "date": "2026-12-22T15:42:17.000Z",
+        "url": "https://github.com/jthingelstad/elixir-mcp/commit/f53dc2d6189f070a125f9c66ae69327b0567d41a"
       }
     },
     {
       "path": "packages/clan",
       "branch": "main",
       "since": "2026-09-01T00:00:00.000Z",
-      "until": "2026-12-19T15:54:04.474Z",
-      "count": 155,
+      "until": "2026-12-22T17:57:54.808Z",
+      "count": 156,
       "complete": true,
       "months": [
         { "month": "2026-10", "count": 79 },
         { "month": "2026-11", "count": 72 },
-        { "month": "2026-12", "count": 4 }
+        { "month": "2026-12", "count": 5 }
       ],
       "latestCommit": {
-        "date": "2026-12-06T19:44:34.000Z",
-        "url": "https://github.com/jthingelstad/elixir-mcp/commit/18f23d00b137a7b4460b9ff2d64d3efbdd11d3d6"
+        "date": "2026-12-22T15:42:17.000Z",
+        "url": "https://github.com/jthingelstad/elixir-mcp/commit/f53dc2d6189f070a125f9c66ae69327b0567d41a"
       }
     },
     {
       "path": "packages/clan-engine",
       "branch": "main",
       "since": "2026-09-01T00:00:00.000Z",
-      "until": "2026-12-19T15:54:04.474Z",
-      "count": 112,
+      "until": "2026-12-22T17:57:54.808Z",
+      "count": 113,
       "complete": true,
       "months": [
         { "month": "2026-10", "count": 69 },
-        { "month": "2026-11", "count": 43 }
+        { "month": "2026-11", "count": 43 },
+        { "month": "2026-12", "count": 1 }
       ],
       "latestCommit": {
-        "date": "2026-11-26T18:58:10.000Z",
-        "url": "https://github.com/jthingelstad/elixir-mcp/commit/8061798e9ed58205b2cd007296b9e4399b5f2c3e"
+        "date": "2026-12-22T15:42:17.000Z",
+        "url": "https://github.com/jthingelstad/elixir-mcp/commit/f53dc2d6189f070a125f9c66ae69327b0567d41a"
       }
     },
     {
       "path": "packages/clan-state",
       "branch": "main",
       "since": "2026-09-01T00:00:00.000Z",
-      "until": "2026-12-19T15:54:04.474Z",
+      "until": "2026-12-22T17:57:54.808Z",
       "count": 30,
       "complete": true,
       "months": [
@@ -89,7 +90,7 @@
       "path": "packages/clan-web",
       "branch": "main",
       "since": "2026-09-01T00:00:00.000Z",
-      "until": "2026-12-19T15:54:04.474Z",
+      "until": "2026-12-22T17:57:54.808Z",
       "count": 126,
       "complete": true,
       "months": [
