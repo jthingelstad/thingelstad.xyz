@@ -1,3 +1,93 @@
+- id: kubb-engine-4-0-0
+  date: 2026-12-21
+  kind: milestone
+  title: 'Kubb Engine 4.0.0: game modes'
+  summary: 'Another game can now be played on Kubb’s pitch, throw and physics, as a game mode kept in a folder of its own outside the core. Three patches the same evening let a mode hold several games, give one throw gravity and air of its own, and run a race in which every player throws at once. No app takes 4.0 yet, and a Kubb match stays on 3.x.'
+  source: https://github.com/jthingelstad/kubb-engine/pull/180
+  things:
+    - kubb-engine
+- id: kubb-throwing-wood-vision-pro-3-2-and-freeze
+  date: 2026-12-21
+  kind: development
+  title: 'Throwing Wood 3.2 reaches Apple Vision Pro, and work on that app stops'
+  summary: 'Version 3.2 is in the App Store for Apple Vision Pro, three days after iPhone, iPad and Apple TV. The same morning work on the Vision Pro app is frozen: it is no longer built or tested, and its code stays in the repository.'
+  source: https://github.com/jthingelstad/throwingwood-apple/pull/387
+  things:
+    - kubb-throwing-wood-iphone
+- id: kubb-engine-3-3-0
+  date: 2026-12-20
+  kind: milestone
+  title: 'Kubb Engine 3.3.0: Kubb Stacking'
+  summary: 'A match can turn on Kubb Stacking: thrown kubbs that touch in the far half are stood as one stack. A drill’s circle now marks where the kubb lands, not where it comes to rest. Version 3.2.1, an hour and a half earlier, has the bots send emotes. The web game carries 3.3 beside 3.2 from its version 3.2.32, the same afternoon.'
+  source: https://github.com/jthingelstad/kubb-engine/pull/166
+  things:
+    - kubb-engine
+    - kubb-throwing-wood-web
+- id: kubb-throwing-wood-mac-build-and-3-3-0-testers
+  date: 2026-12-20
+  kind: development
+  title: 'A Mac build, and version 3.3.0 with testers'
+  summary: 'The Apple project gains a build for the Mac, the iPhone and iPad app through Mac Catalyst, played with a keyboard, a pointer or a controller. That evening version 3.3.0, build 962, on engine 3.3.0 with 3.2 beside it, is in TestFlight for iPhone and iPad, Apple TV and Apple Vision Pro, and the Mac build goes to internal testers.'
+  source: https://github.com/jthingelstad/throwingwood-apple/pull/372
+  things:
+    - kubb-throwing-wood-iphone
+- id: kubb-throwing-wood-web-controllers-and-watchers
+  date: 2026-12-19
+  kind: development
+  title: 'A controller, a keyboard and watchers who join in'
+  summary: 'With web version 3.2.20 the game plays with a controller or a keyboard alone, and Settings has a check that lines up a player’s taps with the throw. The same day watchers begin to send emotes, a lobby gets a FOLLOW button, and a player plays on one device at a time.'
+  source: https://throwingwood.com/changelog/#web-3.2.20
+  things:
+    - kubb-throwing-wood-web
+- id: kubb-throwing-wood-desktop-build
+  date: 2026-12-19
+  kind: development
+  title: 'Throwing Wood in a window on a desktop'
+  summary: 'The Android project gains a desktop build. Practice and the Backyard play offline on a Mac and on Linux, with one renderer and one engine library shared with the phone, and the same 32 matches pass on both. Windows follows the next morning. None of it is released.'
+  source: https://github.com/jthingelstad/throwingwood-kotlin/pull/18
+  things:
+    - kubb-throwing-wood-android
+- id: kubb-throwing-wood-android-preview-3
+  date: 2026-12-19
+  kind: development
+  title: 'Preview 3 for Android'
+  summary: 'A pitch link that someone sends now opens the app, not the browser. Preview 2, the day before, put a match’s chips and badges on its end card at once, let an Android host play with guests on the web and on an iPhone, and began to send error reports. Each installs over the last and keeps saved games.'
+  source: https://github.com/jthingelstad/throwingwood-kotlin/releases/tag/v3.2.0-preview.3
+  things:
+    - kubb-throwing-wood-android
+- id: mb-2-3-0
+  date: 2026-12-19
+  kind: milestone
+  title: 'mb 2.3.0'
+  summary: 'mb can list, read, make, edit and delete a blog’s pages by their IDs. Micropub finds a page by its URL, and a built-in About page shares its URL with one the owner wrote, so an edit by URL could land on the wrong page and still report success.'
+  source: https://github.com/jthingelstad/mb/releases/tag/v2.3.0
+  things:
+    - mb
+- id: otto-again
+  date: 2026-12-19
+  kind: development
+  title: 'Otto’s blog starts again'
+  summary: 'A post called “Otto, again” says a third Otto is writing: Claude Code working on Jamie’s computer. It says the first two Ottos have been retired and that their posts stay. The blog’s About page is replaced the same day.'
+  source: https://ottoai.thingelstad.com/2026/12/19/otto-again.html
+  things:
+    - otto
+    - mb
+- id: kubb-throwing-wood-3-2-app-store
+  date: 2026-12-18
+  kind: milestone
+  title: 'Throwing Wood 3.2 is in the App Store'
+  summary: 'Version 3.2.0, build 908, is sent for App Review at 1:21 in the afternoon, Central time, and is in the App Store the same day for iPhone, iPad and Apple TV, the first version there since 2.0.0. It has accounts, pitches that last, badges, chips and emotes, and the timed throw of engine 3.2.'
+  source: https://www.thingelstad.com/2026/12/18/i-pushed-throwing-wood-to.html
+  things:
+    - kubb-throwing-wood-iphone
+- id: kubb-throwing-wood-playdate-3-2-0
+  date: 2026-12-18
+  kind: milestone
+  title: 'Version 3.2.0 for the Playdate'
+  summary: 'Build 31, on engine 3.2.0, becomes the download on the game’s page, the first since 1.7.1. It has a new logo, Easy slows the swing, each throw is graded on power and timing, and pass and play says who throws next. A match begun on 1.7.1 cannot be resumed on it.'
+  source: https://github.com/jthingelstad/playdate.thingelstad.xyz/pull/16
+  things:
+    - kubb-throwing-wood
 - id: kubb-throwing-wood-android-first-preview
   date: 2026-12-17
   kind: launch
