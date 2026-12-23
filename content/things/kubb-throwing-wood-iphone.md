@@ -1,6 +1,6 @@
 ---
 title: 'Kubb: Throwing Wood for iPhone'
-summary: 'Kubb: Throwing Wood as a native iPhone app, begun on November 17, 2026. It runs the Kubb Engine in Lua with musl’s math built in, so its throws match the web game’s hash for hash, and it plays on the same pitches. Since November 19 it plays on an iPad too, the same game on a bigger screen. It has been in the App Store since November 24, 2026, when Apple approved version 1.0.0, and version 1.4.0, on November 30, has nine pitches to play on. Version 2.0.0, in the App Store since December 7, runs engine 1.13.10 and throws with one timed move, a pull, a let-go and a tap. Since December 2 the same project also builds an app for Apple TV and a game for Apple Vision Pro. Since December 4 the Apple TV app plays on its own with the remote. Version 2.0.0 for Apple TV has been in the App Store since December 9, and version 3.0.0, with accounts, pitches that last and badges, went to testers on December 10. Version 3.2.0, on engine 3.2.0 alone, went to testers on December 17.'
+summary: 'Kubb: Throwing Wood as a native iPhone app, begun on November 17, 2026. It runs the Kubb Engine in Lua with musl’s math built in, so its throws match the web game’s hash for hash, and it plays on the same pitches. Since November 19 it plays on an iPad too, the same game on a bigger screen. It has been in the App Store since November 24, 2026, when Apple approved version 1.0.0. Since December 2 the same project also builds an app for Apple TV and a game for Apple Vision Pro. Version 2.0.0, in the App Store since December 7, throws with one timed move. Version 3.2.0, in the App Store since December 18 for iPhone, iPad and Apple TV, has accounts, pitches that last, badges, chips and emotes, and the timed throw of engine 3.2. It reached Apple Vision Pro on December 21, the day work on that app was frozen. Since December 20 the project also builds the game for a Mac, which has not been released.'
 collection: Games
 status: active
 url: https://apps.apple.com/us/app/kubb-throwing-wood/id6836326990
@@ -108,6 +108,9 @@ bundles:
   - id: version-3-2-0
     title: 'Version 3.2.0, with testers'
     caption: 'Three of the thirty pictures the app’s repository keeps for the App Store at version 3.2.0, taken in the iOS simulator on an iPhone 17 on December 17, 2026, with a match made up for them. Brave Birch is the pictures’ own name.'
+  - id: app-store-3-2
+    title: '3.2 in the App Store, and a Mac'
+    caption: 'The app’s entry on What’s new at throwingwood.com as it read on December 22, 2026, and two parts of the notes in the app’s repository as they stood on December 21, cut out of longer files.'
 artifacts:
   - file: aim-clock.png
     bundle: review-pictures
@@ -390,6 +393,24 @@ artifacts:
     caption: 'The same turn on the Snow pitch, with blue lines on white ground, pines behind and flakes falling. The baton meets the first kubb under a KLAK and a round white burst, with three puffs of snow at its foot. The kubbs here wear dark blue tops.'
     date: '2026-12-17'
     source: https://github.com/jthingelstad/throwingwood-ios/blob/6bea8f28f75208cc082f08c24c4f03820daf3470/docs/store/iphone-17-8-snow.png
+  - file: whats-new-3.2.0.png
+    bundle: app-store-3-2
+    title: 'iPhone 3.2.0, on the App Store'
+    caption: 'The entry on What’s new: iPhone 3.2.0, “On the App Store, build 908, engine 3.2.0.” Four lines follow: a free account that keeps a name, earns badges and chips and spends chips on emotes, pitches picked from one list, new throws where the release says early, on time or late, and “The Apple TV gets 3.2 too.”'
+    date: '2026-12-22'
+    source: https://throwingwood.com/changelog/#iphone-3.2.0
+  - file: mac-3.3.0.md
+    bundle: app-store-3-2
+    title: 'The Mac build'
+    caption: 'The Mac section of the app’s notes on distribution. The Mac app is the iPhone and iPad app built through Mac Catalyst, with the same account and engine and a sandbox of its own, and it goes to internal testers only. It lists the keys: Space or Return for THROW, POWER and RELEASE, arrows to aim, W A S D to move, R and F for arc, Q and E for side. A controller plays it too, and Command-comma opens Settings.'
+    date: '2026-12-21'
+    source: https://github.com/jthingelstad/throwingwood-apple/blob/495e5f14/docs/DISTRIBUTION.md
+  - file: vision-pro-frozen.md
+    bundle: app-store-3-2
+    title: 'The Vision Pro app, frozen'
+    caption: 'The top of the notes on the Vision Pro app. A note dated December 21, 2026 says it is frozen: no further work and no builds, with the code left as it is. Under it the notes say the headset app draws the engine’s session in RealityKit, and that a hand’s pull, or three presses of THROW, makes the same throw the iPhone sends.'
+    date: '2026-12-21'
+    source: https://github.com/jthingelstad/throwingwood-apple/blob/495e5f14/docs/VISIONOS.md
 ---
 
 Kubb: Throwing Wood for iPhone is the game Jamie began on the Playdate, made for a phone. It plays practice, a match against the computer, and matches on a shared pitch with friends, and a phone and a browser can play opposite sides of the same match. At the end of a match the score sheet is there in [Planet Kubb Notation](/things/planet-kubb-score/), with a rematch a button away.
@@ -433,5 +454,9 @@ The rest of that week’s work went to testers. Version 2.1.0 was built on Decem
 The next four days were spent on 3.0.0, with the App Store still at 2.0.0. On December 11 [Pick a pitch](#artifact-pick-a-pitch.png) became the app’s first screen on iPhone and iPad ([the pull request](https://github.com/jthingelstad/throwingwood-ios/pull/257)), and [the Backyard’s lobby](#artifact-backyard-lobby.png) seats a player and bots, up to six a side, each bot at its own level ([the pull request](https://github.com/jthingelstad/throwingwood-ios/pull/260)). Builds 751 and 758 were sent to testers with it on December 12, on iPhone and iPad, Apple TV and Apple Vision Pro ([the pull request](https://github.com/jthingelstad/throwingwood-ios/pull/276)). On December 14 the app’s main branch followed the web. Highlight reels came out ([the pull request](https://github.com/jthingelstad/throwingwood-ios/pull/279)), chips and emotes went in, the app got [an opening](#artifact-opening-art.png) with the king and two kubbs ([the pull request](https://github.com/jthingelstad/throwingwood-ios/pull/286)), and it moved to engine 3.1.0 as version 3.1.0 ([the pull request](https://github.com/jthingelstad/throwingwood-ios/pull/288)).
 
 Version 3.1.0, build 836, on engine 3.1.1, went to testers on December 15, for iPhone and iPad, Apple TV and Apple Vision Pro ([the pull request](https://github.com/jthingelstad/throwingwood-ios/pull/316)). Two days later the app moved to engine 3.2.0 alone as version 3.2.0, hours after the web did ([the pull request](https://github.com/jthingelstad/throwingwood-ios/pull/321)). Every older engine left the app, so it plays online only with a game on 3.2. Build 877 went to testers that night, and the thirty pictures kept for the App Store were taken again from it, among them [the three taps of a throw](#artifact-store-3.2.0-meter.png), [a double in slow motion](#artifact-store-3.2.0-double.png) and [the same throw in Snow](#artifact-store-3.2.0-snow.png) ([the pull request](https://github.com/jthingelstad/throwingwood-ios/pull/326)). The App Store stayed at 2.0.0.
+
+Build 908 followed on December 18 and was sent for App Review at 1:21 that afternoon, Central time, for iPhone and iPad, Apple TV and Apple Vision Pro ([the pull request](https://github.com/jthingelstad/throwingwood-apple/pull/343)). The same day [3.2.0 was in the App Store](#artifact-whats-new-3.2.0.png) for iPhone, iPad and Apple TV, the first version there since 2.0.0 ([Jamie’s post](https://www.thingelstad.com/2026/12/18/i-pushed-throwing-wood-to.html)). It reached Apple Vision Pro on December 21 ([What’s new](https://throwingwood.com/changelog/)).
+
+On December 20 the project gained [a build for the Mac](#artifact-mac-3.3.0.md), the iPhone and iPad app through Mac Catalyst, played with a keyboard, a pointer or a controller ([the pull request](https://github.com/jthingelstad/throwingwood-apple/pull/354)). That evening version 3.3.0, build 962, on engine 3.3.0 with 3.2 beside it, went to testers on iPhone and iPad, Apple TV and Apple Vision Pro, and the Mac build went to internal testers ([the pull request](https://github.com/jthingelstad/throwingwood-apple/pull/372)). The next morning [work on the Vision Pro app was frozen](#artifact-vision-pro-frozen.md): it is no longer built, and its code stays ([the pull request](https://github.com/jthingelstad/throwingwood-apple/pull/387)).
 
 Its bundle id is `com.throwingwood.app`, at the game’s own domain, and its privacy page is [on throwingwood.com](https://throwingwood.com/privacy/). Every upload to TestFlight, and the App Store, is Jamie’s call.

@@ -1,7 +1,7 @@
 ---
 title: 'Kubb: Throwing Wood on the web'
 site_name: 'Kubb: Throwing Wood'
-summary: 'The Playdate game Kubb: Throwing Wood in a web browser: a match on a link with friends, a match against the computer, or the practice pitch, thrown with three timed taps in place of the crank. Anyone can watch an open game and move the camera round the pitch. It runs the Kubb Engine, and a phone running the iPhone game can join its pitches. It reached version 1.0.0 on November 22, 2026, and has nine scenes to play in. Since December 4 the game itself is at play.throwingwood.com. Since December 8 a player can sign in for a profile and badges, and since December 10 a signed-in player makes pitches that last, each with a tag of its own. Since December 14 matches earn chips, and chips buy emotes. Since December 17 it plays engine 3.2 alone.'
+summary: 'The Playdate game Kubb: Throwing Wood in a web browser: a match on a link with friends, a match against the computer, or the practice pitch, thrown with three timed taps in place of the crank. Anyone can watch an open game and move the camera round the pitch. It runs the Kubb Engine, and a phone running the iPhone game can join its pitches. It reached version 1.0.0 on November 22, 2026, and has nine scenes to play in. Since December 4 the game itself is at play.throwingwood.com. Since December 8 a player can sign in for a profile and badges, and since December 10 a signed-in player makes pitches that last, each with a tag of its own. Since December 14 matches earn chips, and chips buy emotes. Since December 17 it plays engine 3.2 alone. Since December 19 it plays with a controller or a keyboard, and since December 20 a match can turn on Kubb Stacking.'
 tagline: 'The Playdate Kubb game in a web browser, with friends on one pitch at a link.'
 collection: Games
 status: active
@@ -120,6 +120,9 @@ bundles:
   - id: home-and-3-2
     title: 'A new home page, and engine 3.2'
     caption: 'Captures of the live sites on December 18, 2026, at version 3.2.17: three parts of the home page at throwingwood.com, and the practice pitch at play.throwingwood.com, with nobody signed in.'
+  - id: controllers-and-stacking
+    title: 'A controller, Kubb Stacking and a landing spot'
+    caption: 'Captures of the game at play.throwingwood.com on December 22, 2026, at version 3.2.67, with nobody signed in. Each shows something added between December 19 and 21. Polite Baobab is the name the game made up for the visit.'
 artifacts:
   - file: home.png
     bundle: on-the-web
@@ -422,6 +425,24 @@ artifacts:
     caption: 'The practice pitch in the Park with batons and five base kubbs. THROW is ticked, 2 POWER is lit and 3 RELEASE waits. The bar at the right has its yellow mark above a white line, the target is at 8 M, ARC is 22° and TILT 0, and the wide yellow button now reads POWER.'
     date: '2026-12-18'
     source: https://play.throwingwood.com/
+  - file: controller-check.png
+    bundle: controllers-and-stacking
+    title: 'Check the controller'
+    caption: 'A card over Settings. A green panel holds the throw’s bar, with its yellow mark and a white ball at the foot, beside “1 / 8 · 0 taps”. BACK and a yellow RELEASE are under it, and the button that opened it, CHECK THE CONTROLLER, shows behind. The foot of Settings reads 3.2.67 (3.3.4).'
+    date: '2026-12-22'
+    source: https://play.throwingwood.com/
+  - file: kubb-stacking.png
+    bundle: controllers-and-stacking
+    title: 'Kubb Stacking, in the Backyard’s lobby'
+    caption: 'The Backyard’s lobby in the Park, with Polite Baobab on Team A against Beginner Bot. Down the right are the game’s options: SIDES, FIRST TURNS, RAISE KUBBS, WIND, THROW FOR FIRST and, last, KUBB STACKING, set to On. Under it: “When thrown kubbs touch in the opposing half, stand them together as a stack where they landed, making them easier to knock down.”'
+    date: '2026-12-22'
+    source: https://play.throwingwood.com/
+  - file: drill-landing-spot.png
+    bundle: controllers-and-stacking
+    title: 'Where the kubb lands'
+    caption: 'The practice pitch set to KUBBS, under the label “Practice · KUBBS · LANDING 3.7 M”. A yellow ring lies by the middle line, a dashed line runs to it from the thrower’s kubb, and a row of white dots comes down into it. The bar at the right marks 3.7 M, the wide button reads THROW, ARC is 47° and SPIN 0.'
+    date: '2026-12-22'
+    source: https://play.throwingwood.com/
 ---
 
 Kubb: Throwing Wood on the web is the [Playdate game](/things/kubb-throwing-wood/) in a web browser. The Playdate game’s own code runs in it, unchanged: the geometry, the physics, the rules, the throwing order, the computer thrower and the [Planet Kubb Notation](/things/planet-kubb-score/). It is compiled as Lua 5.4 in WebAssembly, so the same throw gives the same result in every browser.
@@ -440,17 +461,15 @@ On November 17 it moved to its own domain, [throwingwood.com](https://throwingwo
 
 On November 19 its controls were remade for a hand, and the iPhone game took the same ones. The clock or [a linear meter](#artifact-hint-linear-phone.png), at the left or the right, was the player’s choice in [the menu](#artifact-menu.png). Jamie, that day: “I’m considering a player preference for a circular meter (clock) versus a linear meter ... The logic is the same to me. Just a choice if you want to spin your thumb or crank -- or use a different hand to flick” ([the site’s notes](https://github.com/jthingelstad/kubb.thingelstad.xyz/blob/main/docs/CLIENT.md)). A player who had not managed a throw was [shown one on the meter](#artifact-hint-clock-phone.png), with a coach line for the first few. Arc and tilt became sliders, a kubb is raised by touching it, and [a phone on its side](#artifact-phone-on-its-side.png) gets the wide layout, with the plan’s controls at the far edge.
 
-In the night of November 19 to 20, highlight reels went live: a short video of a match’s best throws, made on the server from the kept replay. A match against the computer could be shared too, with a link and a replay of its own.
+In the night of November 19 to 20, highlight reels went live: a short video of a match’s best throws, made on the server from the kept replay.
 
 Version 0.4.0, on the afternoon of November 20, made throwingwood.com the home of the whole game, not only of the web version. [The front page](#artifact-landing.png) says what kubb is and offers three ways to play. The game’s own page moved to [/web/](#artifact-web-page.png), beside pages for the iPhone app, the Playdate game, the Kubb Engine and kubb clubs and sites to find.
 
-Version 0.5.0 followed on engine 0.9.0, with 0.8.2 and 0.7.4 beside it, so a match begun on an older engine plays on that one. The computer’s level became an option of the match, and ARC, TILT and SPIN [sliders that stop anywhere](#artifact-practice-0.5.0.png). The foot of every page began to show the site’s version and then the engine’s, as 0.5.0 (0.9.0).
+Version 0.5.0 followed on engine 0.9.0, with 0.8.2 and 0.7.4 beside it, so a match begun on an older engine plays on that one. The computer’s level became an option of the match, and ARC, TILT and SPIN [sliders that stop anywhere](#artifact-practice-0.5.0.png).
 
-In version 0.6.0, an hour later, [the page for the Playdate game](#artifact-playdate-page.png) stands on its own, with the game’s reel, the download and the three steps to sideload it. The landing pages gained a newsletter sign-up, News from the pitch. The privacy page and /web/ say it plainly: “Matches are recorded to help make the game better.”
+In version 0.6.0, an hour later, [the page for the Playdate game](#artifact-playdate-page.png) stands on its own, with the game’s reel, the download and the three steps to sideload it. The privacy page and /web/ say it plainly: “Matches are recorded to help make the game better.”
 
 Version 0.7.0, an hour after that, brought scenes. A match can be played in the Day, as every match was before; at [Night](#artifact-night-practice.png), on a real pitch under a full moon, with stardust behind a thrown baton; or in [Neon](#artifact-neon-practice.png), a black world on a grid of light. It was a row on [the Play the computer card](#artifact-scene-row.png), and in a lobby the host picks for everyone. A scene was a look only then, with the same engine and the same throws, and the clock, the sliders and the cards go dark with the pitch. Every scene’s type is held to a contrast of 7:1 or better ([the site’s notes on scenes](https://github.com/jthingelstad/kubb.thingelstad.xyz/blob/main/docs/SCENES.md)).
-
-Version 0.7.1 came that night and put the device’s own settings in one place, on a new page, /settings/, and in the game’s MENU. A name is typed once and kept on the device.
 
 Version 0.8.0 followed half an hour later, with observer mode and a free camera. Jamie asked for it: “I want to allow an observer to view open games that people are playing” ([the site’s notes on watching](https://github.com/jthingelstad/kubb.thingelstad.xyz/blob/main/docs/OBSERVER.md)). Beside JOIN on [the open games list](#artifact-open-games.png) there was now WATCH. An observer is in step at once, even in the middle of a match, and can never throw or become the host. Anyone who watches in the wide view can turn round the pitch, tilt the view, move over it and zoom, with a mouse, fingers or the keys. [A moved view](#artifact-watch-moved.png) has RESET VIEW to go back to [where it began](#artifact-watch-wide.png), and it works in every scene, [Neon](#artifact-watch-neon-moved.png) too.
 
@@ -464,7 +483,7 @@ Version 1.12.0, on November 29, on engine 1.8.1, brought the scenes to [nine](#a
 
 Version 1.19.0, on December 1, added a third way to throw, Direct, beside Clock and Linear ([the pull request](https://github.com/jthingelstad/kubb.thingelstad.xyz/pull/201)). A player touches a target, draws back to see the likely flight, then swipes forward and lifts, with a mouse or a finger. Version 1.20.0, the same day, dropped the engines of the 1.5 and 1.7 games, and since then the site carries one engine, the newest ([the pull request](https://github.com/jthingelstad/kubb.thingelstad.xyz/pull/204)).
 
-Six versions followed on December 2, one for each engine from 1.10.0 to 1.13.0 and two more, and [What’s new](#artifact-whats-new-december-2.png) lists them under that day. Version 1.24.0 offers the iPhone app in a bar at the top of Safari on an iPhone or iPad, and a pitch’s own page opens the app on that pitch. In 1.25.0 the game says “The king is in the way” over the meter while the line to a kubb passes the king ([the pull request](https://github.com/jthingelstad/kubb.thingelstad.xyz/pull/231)). On December 3, when the iPhone app that plays online with it reached the App Store, the site stopped sending players to TestFlight.
+Six versions followed on December 2, one for each engine from 1.10.0 to 1.13.0 and two more, and [What’s new](#artifact-whats-new-december-2.png) lists them under that day. Version 1.24.0 offers the iPhone app in a bar at the top of Safari on an iPhone or iPad, and a pitch’s own page opens the app on that pitch. In 1.25.0 the game says “The king is in the way” over the meter while the line to a kubb passes the king ([the pull request](https://github.com/jthingelstad/kubb.thingelstad.xyz/pull/231)).
 
 On December 4 the three ways to throw became one. Since version 1.26.0 every throw is [a pull, a let-go and a tap](#artifact-throw-page.png): pull back for distance, let go to start the swing, and tap as the knob crosses the solid mark ([the pull request](https://github.com/jthingelstad/kubb.thingelstad.xyz/pull/240)). Clock, Linear and Direct are gone. Two fingers move where the thrower stands, and One key in Settings makes each move a single press. The practice pitch teaches the throw on [four cards](#artifact-how-to-throw-card.png).
 
@@ -472,7 +491,7 @@ The same day the game got an address of its own. From version 1.27.0 it is at [p
 
 A pitch also began to keep every game played on it. Any player can press PLAY AGAIN, and a match can be the best of 3, 5 or 7. Each game has its own replay and its own link, and the browser keeps a list called Your online games ([the pull request](https://github.com/jthingelstad/kubb.thingelstad.xyz/pull/269)). A replay can be watched for 28 days, and the result is kept for a year ([the pull request](https://github.com/jthingelstad/kubb.thingelstad.xyz/pull/270)). The scenes filled in the same day: the Park, Techno and Camping in version 1.36.0 ([the pull request](https://github.com/jthingelstad/kubb.thingelstad.xyz/pull/244)) and the other six in 1.40.0, where [the Court](#artifact-court-neighbours.png) has a court on either side of it ([the pull request](https://github.com/jthingelstad/kubb.thingelstad.xyz/pull/272)).
 
-On December 8 a pitch’s link began to last. A pitch nobody is on is kept 30 days after its last change, where it had been 48 hours. A player who arrives after an hour with nobody on gets a fresh lobby, and a match whose players have all been gone 10 minutes is ended ([the pull request](https://github.com/jthingelstad/kubb.thingelstad.xyz/pull/293)). The same day a finished match’s link began to show who won only once the server had played the kept replay again and reached the same end ([the pull request](https://github.com/jthingelstad/kubb.thingelstad.xyz/pull/298)).
+On December 8 a pitch’s link began to last. A pitch nobody is on is kept 30 days after its last change, where it had been 48 hours ([the pull request](https://github.com/jthingelstad/kubb.thingelstad.xyz/pull/293)). The same day a finished match’s link began to show who won only once the server had played the kept replay again and reached the same end ([the pull request](https://github.com/jthingelstad/kubb.thingelstad.xyz/pull/298)).
 
 That evening accounts came to the web, in version 1.45.0 ([the pull request](https://github.com/jthingelstad/kubb.thingelstad.xyz/pull/310)). An account is optional: a player signs in with an email address for a profile, and a guest plays as before. Version 1.47.0, hours later, turned on the rest ([the pull request](https://github.com/jthingelstad/kubb.thingelstad.xyz/pull/315)): three house pitches, Beginner, Club and Pro, always open with bots in the empty seats, a list called Playing now, badges for a signed-in player, and names built a word at a time. On December 9 Kid mode left the game in version 1.51.0, and version 1.56.0 dropped the Games setting, so every START is one game ([What’s new](https://throwingwood.com/changelog/)). A profile’s picture is [one of 28 pictures](#artifact-profile-picture-picker.png), and each badge has a picture at each level. [All of them](#artifact-art-contact-sheet.png) are drawn by a tool from the engine’s own pieces ([the pull request](https://github.com/jthingelstad/kubb.thingelstad.xyz/pull/341)).
 
@@ -487,3 +506,5 @@ That evening the game changed its look and its throw. Version 3.1.0 runs engine 
 On December 15 throwingwood.com got [a new home page](#artifact-home-together.png), about getting friends into a game: [send a link, take turns throwing, talk a little trash](#artifact-game-night.png) ([the pull request](https://github.com/jthingelstad/kubb.thingelstad.xyz/pull/498)). In version 3.1.29, the same day, toppling the king shakes the pitch and the game says KING! ([the pull request](https://github.com/jthingelstad/kubb.thingelstad.xyz/pull/500)).
 
 Version 3.2.0, on December 17, plays engine 3.2 alone ([the pull request](https://github.com/jthingelstad/kubb.thingelstad.xyz/pull/506)). Engines 3.0, 2.1 and 1.13 left together, so an older save or replay says it was made on an older version, and the iPhone and Apple TV apps need their own 3.2.0 to join a pitch. [The throw](#artifact-timed-throw-3.2.png) says EARLY, ON TIME or LATE at the release, ARC sets how high the baton leaves, and [How to throw](#artifact-how-to-throw-3.2.png) walks through it in four cards. That night the home page began to offer [a preview for Android](#artifact-android-preview-row.png), an APK to download ([the pull request](https://github.com/jthingelstad/kubb.thingelstad.xyz/pull/515)).
+
+Versions kept coming after that, to 3.2.40 on December 21 ([What’s new](https://throwingwood.com/changelog/)). Since 3.2.20, on December 19, the game plays with a controller or a keyboard, and Settings has [a check of the controller’s timing](#artifact-controller-check.png). The same day watchers began to send emotes, a lobby got a FOLLOW button, and a player began to play on one device at a time. Version 3.2.32, on December 20, carries engine 3.3 beside 3.2 and offers [Kubb Stacking](#artifact-kubb-stacking.png) in a lobby, and since 3.2.33 a drill’s yellow spot is [where the kubb first lands](#artifact-drill-landing-spot.png). On December 21 the Holler was taken out, and emotes are how players react on a shared pitch.

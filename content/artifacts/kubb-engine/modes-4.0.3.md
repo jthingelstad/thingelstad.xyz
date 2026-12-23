@@ -1,0 +1,111 @@
+# Game modes
+
+A game mode is another game played with the same pitch, throw and physics: its own rules,
+scenes, computer and ending. Kubb is the absence of a mode, and nothing about Kubb changes
+when a mode is added: no snapshot, hash, document or record of it names one.
+
+Since 4.0.0. The registry and the full list of hooks with their arguments is the header of
+[core/modes.lua](../core/modes.lua); `tests/lua/session/testmode.lua` is a small mode that uses
+every hook, and `test_modes.lua` beside it plays it through the session, a replay and a rebuild.
+`test_mode_shared.lua` plays every listed mode whole between two people on a shared pitch.
+
+## The rules
+
+- A mode is one folder, `modes/<id>/`, one line in `modes/list.lua` and its own tests
+  (`tests/lua/session/test_mode_<id>_*.lua`). Removing it is deleting those.
+- Nothing outside its folder asks which mode is playing. Shared code asks the definition for
+  a hook (`tw.modes.hook(g, name)`); a place that needs to differ gets a hook, not a branch.
+- `modes/` is outside `core/`, so the Playdate never carries it. Physics a mode needs goes in
+  `core/` as a general feature that is off unless asked for.
+- The key is `variant` in code, on the wire and in storage (`mode` already means other
+  things). Players see the word "mode" and the definition's `name`.
+
+## Several games in one mode
+
+A mode of several games lists them in `games`, the first the default, each with its own fields and
+hooks over the mode's (`play`, `seats`, `togo`, `Game`, `options`, `facts` and the rest). The mode's
+name, `rev` and scenes are shared. A match names its game in `game` beside `variant`: in the match's
+options, `g.variant.game`, the view (with `gameName`), a pitch's document and `modeFacts`. It is always
+written, so a list may change its order; a mode of one game never has it. On a pitch the host picks it
+between games (`setOptions { game }`), and the picked game starts with its own options.
+
+## State
+
+`g.variant = { id, rev, ... }` on the rules' game is the mode's whole state. It is in the
+snapshot and so in the hash: numbers, texts, booleans, lists without holes and tables with
+text keys. Every fixed text in it, in a `how` and in an `m.text` is listed in the definition's
+`words`, so the name check can hold a snapshot from someone else. It never holds a player's name.
+
+`g.variant.wait = "A"` or `"B"` says that side owes an action of the mode before anything is
+thrown: `need()` is then `{ kind = "variant", side, cpu, local, variant }`.
+
+### Whose turn it is, from a snapshot
+
+A service that runs no engine reads the side a match waits on from the snapshot's JSON, the first
+of these that holds (`test_mode_shared.lua` keeps it equal to `need().side`):
+
+0. The snapshot has `race` (a game played as a race, below): nobody. Everyone throws at once; the
+   race is over when `race.phase` is `"over"`, with `race.winner` (a lane, absent in a dead heat)
+   and `race.how`.
+1. `save.game.phase` is `"over"`: nobody.
+2. `togo` is there: the one side a person plays with neither `togo[side]` nor `togo.commits[side]`;
+   nobody while both owe. A side in `opts.cpu`, or of computer players only, owes none.
+3. `save.game.phase` is `"raise"` or `"punish"`: `save.game.defender`.
+4. `save.game.variant.wait`, when it is `"A"` or `"B"`.
+5. `save.game.attacker`.
+
+## Races
+
+A game whose `play` is `"race"` has everyone throw at once, each player on a lane of their own:
+the definition's `race = { new, restore }` makes it, and each lane is a match of the mode's own
+(an inner session). The race answers every call a session does; its snapshot is
+`{ v, engine, opts, throws, race, lanes }` with no `save`. Lane actions carry `lane` and `t`
+(ms since GO) and commute, so every order of the log gives one hash; a computer lane's pace
+is drawn from the seed. A restore holds the race's own table to exact keys, types and words,
+its result to its records and its records to its lanes. The design, the actions and the view
+are [docs/notes/races.md](notes/races.md).
+
+A definition's `throwLevels` lists the throw levels it takes, the first the one everyone else is
+held to (absent: all); a race of one level is the same for every player.
+
+## What a client does
+
+- `modes` lists what the engine carries: `{ id, name, rev, preview, play, seats, scenes, games? }`.
+- `new { mode = "match", variant = "<id>", variantOptions?, scene?, ... }` starts one. Kubb's
+  stacking and wind are dropped, and a scene of another mode, or of Kubb, is refused.
+- `need().variant` is the mode's view, with `id`, `rev` and `name`, on every need of the match.
+  A view with places in it names their `frame`, the items'; the wide view and a view from one
+  side turn them with the rest (`frame.turned`: `x`, `y`, and `x0`, `y0`, `x1`, `y1`).
+- `apply { type = "variant", act = "...", ... }` is a logged action like a throw, taken by the
+  side whose throw or choice it is. Refused, `ok` is false with `why` and nothing changed.
+- `frame` and `cpuPlay` may answer the computer's own action (`action.type` is `"variant"`), with
+  no recording. Send and log it as any other.
+- `need()` at the end has `winner` and `how`, `title` and `lines`, and no `file`: Planet Kubb
+  Notation is Kubb's, so `sheet` is empty too.
+- `modeFacts { setup | start, h0?, log }` plays a finished game again and answers `{ ok, variant,
+  rev, scene, winner, how, seats: { A, B } }`, each seat what the mode's `facts` hook says of it,
+  for its chips and badges. With `verify: true` and the final `snap` (and `players`, the ids) it
+  holds every action to the rules, as `badges.verify` does for Kubb, and names the `step` that
+  failed. It needs no session. `badges.facts` refuses a mode's match and this one refuses Kubb's.
+
+## Preview revisions
+
+A mode under `preview` changes often. Its definition has a whole number `rev`; a rule or number
+change raises it, not the engine's minor. A match is pinned to its `rev` (`opts.variantRev`,
+`g.variant.rev`), and a saved or shared game of another is refused in words a player can read,
+never migrated.
+
+`engine.json`'s `modes` lists each mode in the bundle with its `rev` and `preview`.
+
+Its golden hashes are in `tests/golden/modes/<id>.json`, whole computer matches apart from
+Kubb's corpus. `node tests/golden/modes.mjs --write <id>` records them, and refuses to move one
+until `rev` (or the engine's major.minor) has gone up; `tests/node/golden-modes.test.mjs` checks.
+
+## A shared pitch
+
+A pitch is one mode's for life, one a side by default, and invite only. A client announces
+the modes it plays, with their revisions, in `me.features` (`pitch.memberFeatures`), and START
+is refused in words while a player's differs. docs/PITCH.md "A game mode's pitch" has the rules.
+
+`pitch/lobby` loads the modes without a session, so a mode's files import only
+`core/` at the top; what they use of the session they reach through `s` or `tw.web` when called.
