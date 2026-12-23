@@ -1,6 +1,6 @@
 ---
 title: 'Kubb: Throwing Wood'
-summary: 'A game of Kubb for the Playdate, thrown with the crank. Jamie began it in November 2026, and its core became the Kubb Engine, which the web and iPhone games run too. On November 27, 2026, Jamie sent version 1.1.1 to Panic for the Playdate Catalog. Version 1.7.1, with a timed throw on the crank, has been on the game’s page to sideload since December 6.'
+summary: 'A game of Kubb for the Playdate, thrown with the crank. Jamie began it in November 2026, and its core became the Kubb Engine, which the web and iPhone games run too. On November 27, 2026, Jamie sent version 1.1.1 to Panic for the Playdate Catalog. Version 1.7.1, with a timed throw on the crank, was on the game’s page to sideload from December 6, and version 3.2.0, on engine 3.2.0, has been there since December 18.'
 collection: Games
 status: active
 url: null
@@ -81,6 +81,9 @@ bundles:
   - id: version-1-7-1
     title: 'Version 1.7.1, the timed throw'
     caption: The game’s release notes as its repository had them on December 6, 2026, and a capture of the game’s page on throwingwood.com on December 8.
+  - id: version-3-2-0
+    title: 'Version 3.2.0, on engine 3.2'
+    caption: 'Five of the pictures the Playdate games site keeps of version 3.2.0, build 31, at twice the Playdate’s size, published with the download on December 18, 2026, and the game’s entry on What’s new at throwingwood.com as it read on December 22.'
 artifacts:
   - file: rc-title.png
     bundle: release-candidate
@@ -488,6 +491,42 @@ artifacts:
     caption: 'The “Crank to throw” part of the Playdate page on throwingwood.com: “The crank is your arm, and the throw is all timing.” Three numbered steps follow, wind it back, start the swing with the d-pad, A or B, and press again as the arm crosses the solid mark, over a table of the controls before the throw.'
     date: '2026-12-08'
     source: https://throwingwood.com/playdate/#crank
+  - file: 3.2.0-title.png
+    bundle: version-3-2-0
+    title: 'The title, with a new logo'
+    caption: 'The title of 3.2.0. THROWING WOOD is lettered in white between a king in a crown and two kubbs with faces. Under it are VS PLAYDATE, picked out in a white box, PASS + PLAY, PRACTICE and PLAYERS. 3.2.0 (3.2.0) is in the top corner and Ⓐ START at the foot.'
+    date: '2026-12-18'
+    source: https://github.com/jthingelstad/playdate.thingelstad.xyz/blob/be471b3/public/throwing-wood/screens/3.2.0/title.png
+  - file: 3.2.0-wind-up.png
+    bundle: version-3-2-0
+    title: 'Press on the mark'
+    caption: 'Practice, with five base kubbs along the far line and BASE 5 at the top. A dashed line runs from the thrower to a ring at the middle kubb, a meter stands at the right edge with an arrow beside it, and a label reads PRESS ON THE MARK!. A small plan of the pitch is at the lower left.'
+    date: '2026-12-18'
+    source: https://github.com/jthingelstad/playdate.thingelstad.xyz/blob/be471b3/public/throwing-wood/screens/3.2.0/wind-up.png
+  - file: 3.2.0-hit.png
+    bundle: version-3-2-0
+    title: 'TOK!'
+    caption: 'The baton of a practice throw in SLOW MOTION, seen from the side as it comes down short of a base kubb at the far right, under a black burst that reads TOK!.'
+    date: '2026-12-18'
+    source: https://github.com/jthingelstad/playdate.thingelstad.xyz/blob/be471b3/public/throwing-wood/screens/3.2.0/hit.png
+  - file: 3.2.0-result.png
+    bundle: version-3-2-0
+    title: 'How the throw went'
+    caption: 'After a throw in practice. One kubb lies on the grass, three still stand along the line where the baton has come to rest, and the count at the top reads BASE 4. A tag says 1 DOWN, and a strip along the foot grades the throw in four parts: POWER ON, ON TIME, STEADY and STRAIGHT.'
+    date: '2026-12-18'
+    source: https://github.com/jthingelstad/playdate.thingelstad.xyz/blob/be471b3/public/throwing-wood/screens/3.2.0/result.png
+  - file: 3.2.0-hand-off.png
+    bundle: version-3-2-0
+    title: 'Pass the Playdate to Team B'
+    caption: 'The card between turns in pass and play, white on black: PASS THE PLAYDATE TO TEAM B. TEAM A JUST TOOK 2 BASE, and under YOU THROW it counts 2 KUBBS IN, THEN 4 BATONS. A plan of the pitch at the right marks two of Team B’s five base kubbs as gone, and the foot reads Ⓐ READY and TURN 2 · YOUR BASE 3 · THEIRS 5.'
+    date: '2026-12-18'
+    source: https://github.com/jthingelstad/playdate.thingelstad.xyz/blob/be471b3/public/throwing-wood/screens/3.2.0/hand-off.png
+  - file: whats-new-3.2.0.png
+    bundle: version-3-2-0
+    title: 'What’s new in 3.2.0'
+    caption: 'The game’s entry on What’s new at throwingwood.com, as it read on December 22, 2026: Playdate 3.2.0, build 31, engine 3.2.0. Four lines follow. A 1.7.1 match has to be finished before updating, Easy slows the swing and the game says how the power and timing went, pass and play shows who throws next, and the Playdate keeps responding while it looks for room to stand up kubbs that land close together.'
+    date: '2026-12-22'
+    source: https://throwingwood.com/changelog/#playdate-3.2.0
 ---
 
 Kubb: Throwing Wood is a game of [Kubb](/things/planet-kubb/) for the [Playdate](https://play.date/), the small yellow handheld with a crank on its side. The crank is the throwing arm, read as a clock. Pulled back up the left side it sets the power, about 4 meters at 9 o’clock and 8 at 10; swung forward, where it stops sets the arc, 3 o’clock for a base kubb and half past 3 for the king. The d-pad moves a target circle over the far half, A and the d-pad walk the thrower, and B plans the arc and a baton’s tilt or a drilled kubb’s spin. A player who never touches A or B can just point and throw.
@@ -511,6 +550,8 @@ On November 20 its main branch moved twice. Version 0.9.8 carries engine core 0.
 Version 1.0.0, build 17, was tagged on November 22 on the engine’s core 1.0.0 ([the pull request](https://github.com/jthingelstad/playdate-kubb/pull/165)). It has the drive, a low hard baton into a close group of kubbs, Kid matches with three base kubbs and a closer line to throw from, and made-up names for players. Version 1.1.0, build 18, on November 26, on engine 1.4.0, was the first build offered for download since 0.9.7 ([the pull request](https://github.com/jthingelstad/playdate-kubb/pull/169)). Each person throws on EASY, STANDARD or HARD, the throw to go decides who throws first, the view stays at the player’s own end while the Playdate throws, and lying kubbs are raised in any order. On November 27 Jamie sent the game to Panic for the Playdate Catalog as version 1.1.1, build 19, on engine 1.4.1 ([his post](https://www.thingelstad.com/2026/11/27/i-submitted-kubb-throwing-wood.html)), and the same build became the download on [the game’s page](#artifact-playdate-games-page.png). [The release notes at that tag](#artifact-releases-1.1.1.md) keep every version.
 
 Version 1.7.1, build 27, on engine 1.13.3, became the download on December 6, the first since 1.1.1. It carries everything from 1.2.0 to 1.7.0, and [the release notes](#artifact-releases-1.7.1.md) mark each of those “not yet released”. The throw is now a timed one: [wind the crank back, press to start the swing, and press again as the arm crosses the solid mark](#artifact-crank-to-throw.png) ([the pull request](https://github.com/jthingelstad/playdate-kubb/pull/195)). Against the Playdate no card waits for a press, and whose turn it is shows as a cue in the flag. The Playdate’s own throws are seen through the engine’s TV camera, from near, from the side or from the target, with one cut before the strike ([the pull request](https://github.com/jthingelstad/playdate-kubb/pull/196)). Since 1.5.0 the game plays on grass alone. Beside 1.7.0, version 1.7.1 skips drawing a frame of a flight whose picture has not changed, so busy throws settle 3 to 5% sooner ([the pull request](https://github.com/jthingelstad/playdate-kubb/pull/203)).
+
+Version 3.2.0, build 31, on engine 3.2.0, became the download on December 18 ([the pull request](https://github.com/jthingelstad/playdate.thingelstad.xyz/pull/16)). It has [a new logo](#artifact-3.2.0-title.png). Easy slows the swing, [a strip grades each throw](#artifact-3.2.0-result.png) on power and timing, and in pass and play [the card between turns](#artifact-3.2.0-hand-off.png) says who throws next and what they throw. A match begun on 1.7.1 cannot be resumed on it ([What’s new](#artifact-whats-new-3.2.0.png)).
 
 Why the Playdate came first, in Jamie’s words of November 25: “I’ve had a Playdate since it was released and I like the little devices unique crank and thought it would be a great way to throw a baton.” And: “Throwing Wood was actually first built on the Playdate and was the first platform it ran on! Only after that did I pull the Kubb Engine out and create versions for the Web and iPhone.” ([his post](https://www.thingelstad.com/2026/11/25/introducing-kubb-throwing-wood.html)).
 

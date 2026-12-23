@@ -90,6 +90,17 @@ story:
     - What can Thingy answer?
     - How does Thingy find his sources?
     - How can I connect my own AI to the archive?
+artifacts:
+  - file: about-thingy.png
+    title: 'About Thingy'
+    caption: 'The top of the About page on December 22, 2026, in a narrow window. Under the name tag and the headline “About Thingy.” it calls Thingy “Jamie Thingelstad’s sidekick, an AI agent and the librarian for his public archive”, answering in chat or inside a reader’s own AI through MCP. A line under the text sends readers to thingy.thingelstad.xyz, his home, and the top of Thingy’s head, antenna up and eyes closed, rises at the foot.'
+    date: '2026-12-22'
+    source: https://thingy.thingelstad.com/about/
+  - file: home-page.png
+    title: 'Meet Thingy'
+    caption: 'The top of Thingy’s site on December 22, 2026, under the strip of Jamie’s sites. A name tag reads “HELLO, MY NAME IS THINGY” over the headline “Meet Thingy.” Thingy waves from an orange circle beside a speech bubble: “Ask me about coffee, kubb, or two decades of links.” The text counts 354 newsletter issues and ten thousand blog posts since 2004, and two buttons read Start Chatting and Connect your AI.'
+    date: '2026-12-22'
+    source: https://thingy.thingelstad.com/
 ---
 
 Thingy is Jamie’s agent sidekick, and on Ask Thingy he is the librarian of Jamie’s public archive. You ask him a question, like when Jamie first wrote about Ethereum or what he was reading in 2019, and he finds the posts and issues that answer it, quotes them, and links to the originals. He knows only what Jamie has published. Weekly Thing subscribers sign in with their email, and Supporting Members get larger daily budgets.

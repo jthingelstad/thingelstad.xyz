@@ -1,6 +1,6 @@
 ---
 title: 'Kubb: Throwing Wood for Android'
-summary: 'Kubb: Throwing Wood as a native Android app, begun on December 17, 2026, as a port of the iPhone app. It runs Kubb Engine 3.2.0 in Lua with musl’s math built in. Its first preview, an APK to download, went out that night. It is not in Google Play.'
+summary: 'Kubb: Throwing Wood as a native Android app, begun on December 17, 2026, as a port of the iPhone app. It runs Kubb Engine 3.2.0 in Lua with musl’s math built in. Its first preview, an APK to download, went out that night, and Preview 3 followed on December 19. Since that day the same project also builds the game for a desktop, which has not been released. It is not in Google Play.'
 tagline: 'Kubb: Throwing Wood as a native Android app.'
 collection: Games
 status: active
@@ -41,6 +41,7 @@ story:
     - The pitch layer uses OkHttp for HTTPS and the web’s sockets. The lobby’s rules stay in the engine’s Lua, and what a signed-in phone keeps is encrypted with the Android Keystore.
     - The app is Compose around a view for play, with preferences in DataStore. Android 10 is the minimum, and the two native targets are arm64-v8a and x86_64.
     - Preview, a private Test copy and a future Google Play app each have a package name and device data of their own.
+    - Since December 19, 2026, a desktop build shares the screens and the renderer through Compose for Desktop, drawing with Skia, and builds the same Lua and musl library for macOS, Linux and Windows.
   stack:
     - Kotlin
     - Jetpack Compose
@@ -80,6 +81,26 @@ artifacts:
     caption: 'A row of throwingwood.com on December 18, 2026, under “Phones, laptops and TVs play together”. Android has a 3.2 PREVIEW tag: a Backyard game or practice offline, on a 64-bit device running Android 10 or newer, with DOWNLOAD APK (35 MB) at the right and a link to how to install it.'
     date: '2026-12-18'
     source: https://throwingwood.com/
+  - file: preview-3.md
+    title: 'The notes of Preview 3'
+    caption: 'What the third release said, as it is on GitHub. One thing is new: a pitch link that someone sends opens the app, not the browser. It installs over Preview 2 and keeps saved games. It was tested on Android 16 emulators, and play on a real phone still needed testing. It ends with build 3, the package name and two SHA-256 fingerprints to check a download against.'
+    date: '2026-12-19'
+    source: https://github.com/jthingelstad/throwingwood-kotlin/releases/tag/v3.2.0-preview.3
+  - file: desktop-home.png
+    title: 'Home, in a window on a desktop'
+    caption: 'The game’s home as the desktop build draws it, from the app’s repository. The logo stands over two cards: Backyard, “Park · You vs Beginner Bot”, with a yellow PLAY, and Practice, “Throw at the King alone”. A king stands on the pitch below, and a gear is at the top right.'
+    date: '2026-12-20'
+    source: https://github.com/jthingelstad/throwingwood-kotlin/blob/8ad54a457218eb66ec012bcc5aa11ace95d5e372/docs/desktop/home.png
+  - file: desktop-menu.png
+    title: 'The Menu, with a controller'
+    caption: 'The Menu over the practice pitch in the Park. A blue ring marks Settings, the row a controller has reached, between BACK TO THE PITCH and How to throw. THROW is set to Standard, the scene is the Park, and the foot reads “Throwing Wood 3.2.0 · Engine 3.2.0”. Hints at the lower left read D-pad Move, A Select and B Back.'
+    date: '2026-12-19'
+    source: https://github.com/jthingelstad/throwingwood-kotlin/blob/e8b15b55809c764b19c3f270cf83339bc580d47d/docs/desktop/focus.png
+  - file: desktop-punishment-kubbs.png
+    title: 'Two punishment kubbs, with a keyboard'
+    caption: 'A Backyard match against Beginner Bot, from the far side of the pitch. A tag reads 2 PUNISHMENT KUBBS, a dotted arc comes down in a corner of the bot’s half, and CONFIRM PLACEMENT waits at the foot. The hints read Arrows Place, Tab Move, Enter Select and Esc Back.'
+    date: '2026-12-20'
+    source: https://github.com/jthingelstad/throwingwood-kotlin/blob/82ac4cfaf0fe255165fc122023634d15109c8324/docs/desktop/penalty.png
 ---
 
 Kubb: Throwing Wood for Android is the game Jamie began on the Playdate, on an Android phone or tablet. It is a native app written in Kotlin, and as in [the iPhone app](/things/kubb-throwing-wood-iphone/) the game inside it is [the Kubb Engine](/things/kubb-engine/), carried as its release is.
@@ -89,3 +110,7 @@ Its repository was made at seven in the morning on December 17, 2026, with a pla
 [Four layers](#artifact-porting-layers.md) make it up. The engine layer embeds Lua 5.4.5 and musl’s math in a native library, and it carries engine 3.2.0 alone, following the cutoff the web and the Apple apps made the same day. The renderer draws the engine’s poses on an Android Canvas, and a touch’s timestamp sets the swing, so the frame rate never decides a throw. Its tests compare the Apple math probe and play all 32 golden matches, 1,150 actions.
 
 That night [the first preview](#artifact-preview-1.md) went out as a release on GitHub: version 3.2.0, build 1, an APK of 35 MB for a 64-bit device on Android 10 or newer. [It installs beside the others](#artifact-tester-apks.md), since Preview, a private Test copy and a future Google Play app each keep data of their own. The notes say it had been tested on an Android 16 emulator and that play on a real phone still needed testing. An hour later [throwingwood.com offered it](#artifact-home-page-row.png) ([the pull request](https://github.com/jthingelstad/kubb.thingelstad.xyz/pull/515)). It is not in Google Play.
+
+Two more previews followed. [Preview 2](https://github.com/jthingelstad/throwingwood-kotlin/releases/tag/v3.2.0-preview.2), on December 18, shows a match’s chips and badges on its end card at once, lets an Android host play with guests on the web and on an iPhone, and sends a report when the game hits an error. [Preview 3](#artifact-preview-3.md), a day later, opens a pitch link in the app and not the browser.
+
+On the evening of December 19 the project gained a build for a desktop ([the pull request](https://github.com/jthingelstad/throwingwood-kotlin/pull/18)). [The home](#artifact-desktop-home.png), practice and the Backyard play offline in a window on a Mac or on Linux. The phone and the desktop share one renderer and build the engine’s library from the same sources, and both pass the same 32 matches. Windows followed the next morning, with the same hashes as the web ([the pull request](https://github.com/jthingelstad/throwingwood-kotlin/pull/25)). It is played with a mouse, [a keyboard](#artifact-desktop-punishment-kubbs.png) or [a controller](#artifact-desktop-menu.png). None of it has been released.
