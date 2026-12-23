@@ -28,7 +28,7 @@
     "pele": "1.13.0"
   },
   "devDependencies": {
-    "@11ty/eleventy": "^3.1.8",
+    "@11ty/eleventy": "^3.2.0",
     "@playwright/test": "^1.66.0",
     "@types/node": "^26.6.12",
     "knip": "^6.55.0",
