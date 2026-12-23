@@ -2,9 +2,10 @@
   "kind": "commits",
   "repository": "jthingelstad/elixir-mcp",
   "url": "https://github.com/jthingelstad/elixir-mcp",
-  "observedAt": "2026-12-22T17:57:54.808Z",
+  "observedAt": "2026-12-23T17:53:52.837Z",
   "branch": "main",
   "commits": [
+    {"sha":"feb7248975f9","date":"2026-12-23T12:31:58.000Z","subject":"deps: pin the patched domutils, and move hono to 4.13.28","by":"agent","agents":["claude"]},
     {"sha":"f53dc2d6189f","date":"2026-12-22T15:42:17.000Z","subject":"Elixir Clan drafts with Opus 5.6","by":"agent","agents":["claude"],"paths":["packages/clan","packages/clan-engine"]},
     {"sha":"e5c7eb0afe6b","date":"2026-12-19T01:36:30.000Z","subject":"Tidy Settings and Admin headings and links","by":"agent","agents":["claude"]},
     {"sha":"2a24901df5b2","date":"2026-12-19T01:03:51.000Z","subject":"Tidy Find › Your clan and the Stats key","by":"agent","agents":["claude"]},

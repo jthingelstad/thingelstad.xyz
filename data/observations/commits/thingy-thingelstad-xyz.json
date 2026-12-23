@@ -2,9 +2,10 @@
   "kind": "commits",
   "repository": "jthingelstad/thingy.thingelstad.xyz",
   "url": "https://github.com/jthingelstad/thingy.thingelstad.xyz",
-  "observedAt": "2026-11-10T18:40:18.027Z",
+  "observedAt": "2026-12-23T17:53:52.837Z",
   "branch": "main",
   "commits": [
+    {"sha":"0bf07b0fdc8f","date":"2026-12-23T12:30:30.000Z","subject":"Move vite and minimatch to their patched versions","by":"agent","agents":["claude"]},
     {"sha":"08f416a5cb05","date":"2026-11-10T15:32:11.000Z","subject":"Follow the system into a dark mode","pr":36,"by":"me"},
     {"sha":"c5c3d279437f","date":"2026-11-10T15:18:16.000Z","subject":"Stand the introduction's stills in the pool of light","by":"agent","agents":["claude"]},
     {"sha":"93c64e20eac1","date":"2026-11-10T15:16:20.000Z","subject":"Paint the dark ground before the stylesheet arrives","by":"agent","agents":["claude"]},

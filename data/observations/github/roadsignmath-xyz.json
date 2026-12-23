@@ -2,7 +2,7 @@
   "kind": "github",
   "repository": "jthingelstad/roadsignmath.xyz",
   "url": "https://github.com/jthingelstad/roadsignmath.xyz",
-  "observedAt": "2026-12-03T13:20:41.007Z",
+  "observedAt": "2026-12-23T17:53:52.837Z",
   "repositoryCreatedAt": "2026-10-30T17:57:49.000Z",
   "archived": false,
   "description": "Road Sign Math: the website and the server behind it. Driving + Math = Fun.",
@@ -18,24 +18,24 @@
       "path": null,
       "branch": "main",
       "since": "2026-09-01T00:00:00.000Z",
-      "until": "2026-12-03T13:20:41.007Z",
-      "count": 108,
+      "until": "2026-12-23T17:53:52.837Z",
+      "count": 109,
       "complete": true,
       "months": [
         { "month": "2026-10", "count": 31 },
         { "month": "2026-11", "count": 69 },
-        { "month": "2026-12", "count": 8 }
+        { "month": "2026-12", "count": 9 }
       ],
       "latestCommit": {
-        "date": "2026-12-02T19:02:33.000Z",
-        "url": "https://github.com/jthingelstad/roadsignmath.xyz/commit/61460e0fd4f6f8337014781bbc30c9eddbd9e3f9"
+        "date": "2026-12-23T12:30:31.000Z",
+        "url": "https://github.com/jthingelstad/roadsignmath.xyz/commit/2079b253415cd9b06effde646595e0e0122c4c2c"
       }
     },
     {
       "path": "src/quiz",
       "branch": "main",
       "since": "2026-09-01T00:00:00.000Z",
-      "until": "2026-12-03T13:20:41.007Z",
+      "until": "2026-12-23T17:53:52.837Z",
       "count": 28,
       "complete": true,
       "months": [

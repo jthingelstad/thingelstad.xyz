@@ -2,9 +2,12 @@
   "kind": "commits",
   "repository": "jthingelstad/throwingwood-kotlin",
   "url": "https://github.com/jthingelstad/throwingwood-kotlin",
-  "observedAt": "2026-12-22T17:57:54.808Z",
+  "observedAt": "2026-12-23T17:53:52.837Z",
   "branch": "main",
   "commits": [
+    {"sha":"cbe0e5fadacb","date":"2026-12-22T20:35:58.000Z","subject":"Draw the wood as the web does: order, light and shape","by":"agent","agents":["claude"]},
+    {"sha":"bdb35d72deff","date":"2026-12-22T20:23:05.000Z","subject":"A badge picture that does not decode never replaces a good one","by":"agent","agents":["claude"]},
+    {"sha":"450f3c5018a2","date":"2026-12-22T20:23:05.000Z","subject":"Badges draw the site's newer picture, the carried one until then","by":"agent","agents":["claude"]},
     {"sha":"8d84b3596c6a","date":"2026-12-22T17:19:46.000Z","subject":"The golden suite expects 3.3's 35 matches","by":"agent","agents":["claude"]},
     {"sha":"fb5780e94213","date":"2026-12-22T17:19:46.000Z","subject":"The desktop guide counts 3.3's 35 matches","by":"agent","agents":["claude"]},
     {"sha":"4b294bf425ad","date":"2026-12-22T17:19:46.000Z","subject":"Carry engine 3.3.3 in place of 3.3.2","by":"agent","agents":["claude"]},

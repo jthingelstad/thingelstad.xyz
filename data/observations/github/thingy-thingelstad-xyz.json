@@ -2,7 +2,7 @@
   "kind": "github",
   "repository": "jthingelstad/thingy.thingelstad.xyz",
   "url": "https://github.com/jthingelstad/thingy.thingelstad.xyz",
-  "observedAt": "2026-11-29T19:13:25.471Z",
+  "observedAt": "2026-12-23T17:53:52.837Z",
   "repositoryCreatedAt": "2026-11-02T00:04:20.000Z",
   "archived": false,
   "description": "Thingy's home: his persona, 3D model, stills and the kit for using them. Licensed CC BY-NC 4.0.",
@@ -20,14 +20,17 @@
     {
       "path": null,
       "branch": "main",
-      "since": "2026-08-01T00:00:00.000Z",
-      "until": "2026-11-29T19:13:25.471Z",
-      "count": 129,
+      "since": "2026-09-01T00:00:00.000Z",
+      "until": "2026-12-23T17:53:52.837Z",
+      "count": 130,
       "complete": true,
-      "months": [{ "month": "2026-11", "count": 129 }],
+      "months": [
+        { "month": "2026-11", "count": 129 },
+        { "month": "2026-12", "count": 1 }
+      ],
       "latestCommit": {
-        "date": "2026-11-10T15:32:11.000Z",
-        "url": "https://github.com/jthingelstad/thingy.thingelstad.xyz/commit/08f416a5cb053e667fe9d0448eca417f5e31f3b5"
+        "date": "2026-12-23T12:30:30.000Z",
+        "url": "https://github.com/jthingelstad/thingy.thingelstad.xyz/commit/0bf07b0fdc8f19bc7abc7561353fda8a1e17bbf5"
       }
     }
   ]

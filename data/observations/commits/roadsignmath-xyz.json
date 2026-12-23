@@ -2,9 +2,10 @@
   "kind": "commits",
   "repository": "jthingelstad/roadsignmath.xyz",
   "url": "https://github.com/jthingelstad/roadsignmath.xyz",
-  "observedAt": "2026-12-03T13:20:41.007Z",
+  "observedAt": "2026-12-23T17:53:52.837Z",
   "branch": "main",
   "commits": [
+    {"sha":"2079b253415c","date":"2026-12-23T12:30:31.000Z","subject":"Move hono, its Node server and js-yaml to their patched versions","by":"agent","agents":["claude"]},
     {"sha":"61460e0fd4f6","date":"2026-12-02T19:02:33.000Z","subject":"Turnstile: errors that keep coming cannot push the end away","by":"agent","agents":["claude"],"paths":["src/quiz"]},
     {"sha":"c4b25099a1d1","date":"2026-12-02T18:37:32.000Z","subject":"Guide: Turnstile enforce is on again, on the new sign-in form","by":"agent","agents":["claude"]},
     {"sha":"c84bcb74fa1f","date":"2026-12-02T18:32:49.000Z","subject":"Turnstile: the clock runs again after a late error or a late checkbox","by":"agent","agents":["claude"],"paths":["src/quiz"]},

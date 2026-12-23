@@ -2,9 +2,10 @@
   "kind": "commits",
   "repository": "jthingelstad/librarian-thing",
   "url": "https://github.com/jthingelstad/librarian-thing",
-  "observedAt": "2026-12-22T17:57:54.808Z",
+  "observedAt": "2026-12-23T17:53:52.837Z",
   "branch": "main",
   "commits": [
+    {"sha":"9868d81a2e09","date":"2026-12-23T12:34:52.000Z","subject":"Except the Pillow ImageMath advisory from the audit until a release fixes it","by":"agent","agents":["claude"]},
     {"sha":"a47644f41632","date":"2026-12-22T15:20:45.000Z","subject":"Run Thingy's premium chat and the blog labeller on Opus 5.6","by":"agent","agents":["claude"]},
     {"sha":"6f5e99bffcab","date":"2026-12-20T00:23:50.000Z","subject":"Keep the chat's own deadline out of reader cancellations","by":"agent","agents":["claude"]},
     {"sha":"5c0c608005e3","date":"2026-12-20T00:23:50.000Z","subject":"Count a reader who leaves mid-answer as cancelled, not failed","by":"agent","agents":["claude"]},

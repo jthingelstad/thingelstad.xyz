@@ -2,9 +2,10 @@
   "kind": "commits",
   "repository": "jthingelstad/nnxyz",
   "url": "https://github.com/jthingelstad/nnxyz",
-  "observedAt": "2026-12-16T20:16:10.923Z",
+  "observedAt": "2026-12-23T17:53:52.837Z",
   "branch": "main",
   "commits": [
+    {"sha":"206efbd1d5ee","date":"2026-12-23T12:32:35.000Z","subject":"Pin the patched domutils and css-what under svgo","by":"agent","agents":["claude"]},
     {"sha":"b029c133ce78","date":"2026-12-16T12:55:27.000Z","subject":"Move minimatch to 11.0.13 for the cache-key advisory","by":"agent","agents":["claude"]},
     {"sha":"b41aa0b5fe39","date":"2026-12-08T04:30:20.000Z","subject":"Browser check: the timing note is under the player now","by":"agent","agents":["claude"]},
     {"sha":"936162cac639","date":"2026-12-08T04:30:20.000Z","subject":"Map and room headers: one wing list, After Nifty Ink in the hall, no repeated wing","by":"agent","agents":["claude"]},
