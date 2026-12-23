@@ -411,6 +411,12 @@ artifacts:
     caption: 'The top of the notes on the Vision Pro app. A note dated December 21, 2026 says it is frozen: no further work and no builds, with the code left as it is. Under it the notes say the headset app draws the engine’s session in RealityKit, and that a hand’s pull, or three presses of THROW, makes the same throw the iPhone sends.'
     date: '2026-12-21'
     source: https://github.com/jthingelstad/throwingwood-apple/blob/495e5f14/docs/VISIONOS.md
+  - file: app-store-3.2.0.md
+    bundle: app-store-3-2
+    title: 'The App Store’s words for 3.2.0'
+    caption: 'The file in the app’s repository that holds the words the App Store shows, as it stood when 3.2.0 was sent for review on December 18, 2026, with the three notes for App Review cut out. It has the name and subtitle, and for iPhone and iPad and for Apple TV the promotional text, the description, the keywords and What’s New in 3.2.0. The Vision Pro’s words are mostly those of 2.0.0. Each field says whose words it holds, and most say Jamie’s, from December 18.'
+    date: '2026-12-18'
+    source: https://github.com/jthingelstad/throwingwood-apple/blob/1b59967d/docs/store/APP-STORE-TEXT.md
 ---
 
 Kubb: Throwing Wood for iPhone is the game Jamie began on the Playdate, made for a phone. It plays practice, a match against the computer, and matches on a shared pitch with friends, and a phone and a browser can play opposite sides of the same match. At the end of a match the score sheet is there in [Planet Kubb Notation](/things/planet-kubb-score/), with a rematch a button away.
@@ -456,6 +462,8 @@ The next four days were spent on 3.0.0, with the App Store still at 2.0.0. On De
 Version 3.1.0, build 836, on engine 3.1.1, went to testers on December 15, for iPhone and iPad, Apple TV and Apple Vision Pro ([the pull request](https://github.com/jthingelstad/throwingwood-ios/pull/316)). Two days later the app moved to engine 3.2.0 alone as version 3.2.0, hours after the web did ([the pull request](https://github.com/jthingelstad/throwingwood-ios/pull/321)). Every older engine left the app, so it plays online only with a game on 3.2. Build 877 went to testers that night, and the thirty pictures kept for the App Store were taken again from it, among them [the three taps of a throw](#artifact-store-3.2.0-meter.png), [a double in slow motion](#artifact-store-3.2.0-double.png) and [the same throw in Snow](#artifact-store-3.2.0-snow.png) ([the pull request](https://github.com/jthingelstad/throwingwood-ios/pull/326)). The App Store stayed at 2.0.0.
 
 Build 908 followed on December 18 and was sent for App Review at 1:21 that afternoon, Central time, for iPhone and iPad, Apple TV and Apple Vision Pro ([the pull request](https://github.com/jthingelstad/throwingwood-apple/pull/343)). The same day [3.2.0 was in the App Store](#artifact-whats-new-3.2.0.png) for iPhone, iPad and Apple TV, the first version there since 2.0.0 ([Jamie’s post](https://www.thingelstad.com/2026/12/18/i-pushed-throwing-wood-to.html)). It reached Apple Vision Pro on December 21 ([What’s new](https://throwingwood.com/changelog/)).
+
+Jamie’s words that night: “I pushed Throwing Wood 3.2 to App Store and it is already up for distribution!” And: “This it the first version that really pulls in all the concepts I wanted to put into this Kubb game!” ([his post](https://www.thingelstad.com/2026/12/18/i-pushed-throwing-wood-to.html)). [The words the App Store shows for 3.2.0](#artifact-app-store-3.2.0.md) are his too.
 
 On December 20 the project gained [a build for the Mac](#artifact-mac-3.3.0.md), the iPhone and iPad app through Mac Catalyst, played with a keyboard, a pointer or a controller ([the pull request](https://github.com/jthingelstad/throwingwood-apple/pull/354)). That evening version 3.3.0, build 962, on engine 3.3.0 with 3.2 beside it, went to testers on iPhone and iPad, Apple TV and Apple Vision Pro, and the Mac build went to internal testers ([the pull request](https://github.com/jthingelstad/throwingwood-apple/pull/372)). The next morning [work on the Vision Pro app was frozen](#artifact-vision-pro-frozen.md): it is no longer built, and its code stays ([the pull request](https://github.com/jthingelstad/throwingwood-apple/pull/387)).
 
