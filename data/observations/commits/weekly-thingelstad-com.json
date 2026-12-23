@@ -2,9 +2,12 @@
   "kind": "commits",
   "repository": "jthingelstad/weekly.thingelstad.com",
   "url": "https://github.com/jthingelstad/weekly.thingelstad.com",
-  "observedAt": "2026-12-22T17:57:54.808Z",
+  "observedAt": "2026-12-23T17:53:52.837Z",
   "branch": "main",
   "commits": [
+    {"sha":"e6077f69cafd","date":"2026-12-23T12:30:30.000Z","subject":"Pin the patched domutils and minimatch","by":"agent","agents":["claude"]},
+    {"sha":"5ee16efa953a","date":"2026-12-23T11:35:18.000Z","subject":"Refresh librarian graph","by":"me"},
+    {"sha":"578e69dc4303","date":"2026-12-22T19:51:48.000Z","subject":"Refresh librarian graph","by":"me"},
     {"sha":"773995c40ef3","date":"2026-12-22T11:40:35.000Z","subject":"Refresh librarian graph","by":"me"},
     {"sha":"1f08072188c6","date":"2026-12-21T11:28:27.000Z","subject":"Refresh librarian graph","by":"me"},
     {"sha":"8c6382360104","date":"2026-12-20T11:41:01.000Z","subject":"Refresh librarian graph","by":"me"},

@@ -2,9 +2,11 @@
   "kind": "commits",
   "repository": "jthingelstad/throwingwood-apple",
   "url": "https://github.com/jthingelstad/throwingwood-apple",
-  "observedAt": "2026-12-22T17:57:54.808Z",
+  "observedAt": "2026-12-23T17:53:52.837Z",
   "branch": "main",
   "commits": [
+    {"sha":"64110d28d348","date":"2026-12-22T20:50:30.000Z","subject":"A badge picture on screen is asked for again when the app comes to the front","by":"agent","agents":["claude"]},
+    {"sha":"af53e2d6b453","date":"2026-12-22T20:50:30.000Z","subject":"Badge pictures come from the site, the app's own as the fallback","by":"agent","agents":["claude"]},
     {"sha":"f80023e5eaa8","date":"2026-12-22T17:20:11.000Z","subject":"Take engine 3.3.3 in place of 3.3.2","by":"agent","agents":["claude"]},
     {"sha":"67dbb0395c23","date":"2026-12-22T11:42:27.000Z","subject":"The TV's lobby offers a PIN only where it can set one","by":"agent","agents":["claude"]},
     {"sha":"6eeaa4e7ebff","date":"2026-12-22T11:35:25.000Z","subject":"A drop while a throw is computed shows Reconnecting, not the match","by":"agent","agents":["claude"]},

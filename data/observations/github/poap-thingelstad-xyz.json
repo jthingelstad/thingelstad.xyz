@@ -2,7 +2,7 @@
   "kind": "github",
   "repository": "jthingelstad/poap.thingelstad.xyz",
   "url": "https://github.com/jthingelstad/poap.thingelstad.xyz",
-  "observedAt": "2026-12-08T22:23:23.451Z",
+  "observedAt": "2026-12-23T17:53:52.837Z",
   "repositoryCreatedAt": "2026-10-17T12:32:42.000Z",
   "archived": false,
   "description": "A time capsule and tribute to POAP through Jamie Thingelstad's collecting, issuing, and network",
@@ -21,17 +21,17 @@
       "path": null,
       "branch": "main",
       "since": "2026-09-01T00:00:00.000Z",
-      "until": "2026-12-08T22:23:23.451Z",
-      "count": 34,
+      "until": "2026-12-23T17:53:52.837Z",
+      "count": 35,
       "complete": true,
       "months": [
         { "month": "2026-10", "count": 21 },
         { "month": "2026-11", "count": 8 },
-        { "month": "2026-12", "count": 5 }
+        { "month": "2026-12", "count": 6 }
       ],
       "latestCommit": {
-        "date": "2026-12-08T04:19:19.000Z",
-        "url": "https://github.com/jthingelstad/poap.thingelstad.xyz/commit/7a0498e3dadb556fc609defdf82046cce93043fd"
+        "date": "2026-12-23T12:30:30.000Z",
+        "url": "https://github.com/jthingelstad/poap.thingelstad.xyz/commit/c3a4127ee0cbf6e3f23be8ed72cb1adc59f28c05"
       }
     }
   ]

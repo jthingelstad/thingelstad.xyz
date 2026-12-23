@@ -2,9 +2,10 @@
   "kind": "commits",
   "repository": "jthingelstad/poap.thingelstad.xyz",
   "url": "https://github.com/jthingelstad/poap.thingelstad.xyz",
-  "observedAt": "2026-12-08T22:23:23.451Z",
+  "observedAt": "2026-12-23T17:53:52.837Z",
   "branch": "main",
   "commits": [
+    {"sha":"c3a4127ee0cb","date":"2026-12-23T12:30:30.000Z","subject":"Pin the patched domutils and css-what under svgo","by":"agent","agents":["claude"]},
     {"sha":"7a0498e3dadb","date":"2026-12-08T04:19:19.000Z","subject":"Let the artwork separate the drop tiles, and name issued cards on phones","by":"agent","agents":["claude"]},
     {"sha":"14829fb80ccc","date":"2026-12-08T04:19:19.000Z","subject":"Drop the series name from drops listed under their series","by":"agent","agents":["claude"]},
     {"sha":"a6c0e847175a","date":"2026-12-08T04:04:33.000Z","subject":"Say each fact once and drop wording carried over from the build notes","by":"agent","agents":["claude"]},
