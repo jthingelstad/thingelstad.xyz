@@ -1,4 +1,5 @@
 import { writeFileSync, mkdirSync } from 'node:fs';
+import { contentSecurityPolicy } from './content-security-policy.mjs';
 import { viewerRequestCode } from './viewer-request.mjs';
 const ref = (name) => ({ Ref: name });
 const sub = (value) => ({ 'Fn::Sub': value });
@@ -85,6 +86,7 @@ save(
           ResponseHeadersPolicyConfig: {
             Name: sub('${AWS::StackName}-headers'),
             SecurityHeadersConfig: {
+              ContentSecurityPolicy: { ContentSecurityPolicy: contentSecurityPolicy, Override: true },
               ContentTypeOptions: { Override: true },
               FrameOptions: { FrameOption: 'DENY', Override: true },
               ReferrerPolicy: { ReferrerPolicy: 'strict-origin-when-cross-origin', Override: true },

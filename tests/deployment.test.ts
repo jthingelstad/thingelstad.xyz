@@ -11,6 +11,7 @@ import {
   retired,
   unpublished
 } from '../scripts/publish-plan.mjs';
+import { contentSecurityPolicy } from '../infra/content-security-policy.mjs';
 import { retiredThings, viewerRequestCode } from '../infra/viewer-request.mjs';
 import {
   changedUrls,
@@ -266,4 +267,12 @@ test('a thing folded into another redirects to a thing that exists, and no liste
   assert.equal(ask('/things/elixir/').statusCode, undefined);
   assert.equal(ask('/things/constructor/').statusCode, undefined);
   assert.equal(ask('/things/wikiwonders/').statusCode, undefined);
+});
+
+test('the Content-Security-Policy stays strict', () => {
+  assert.match(contentSecurityPolicy, /^default-src 'none';/);
+  assert.match(contentSecurityPolicy, /frame-ancestors 'none'$/);
+  assert.match(contentSecurityPolicy, /base-uri 'none'/);
+  const scripts = contentSecurityPolicy.split('; ').find((part) => part.startsWith('script-src'));
+  assert.doesNotMatch(scripts ?? '', /'unsafe-inline'|'unsafe-eval'|\*|https?:(?!\/\/tinylytics\.app)/);
 });

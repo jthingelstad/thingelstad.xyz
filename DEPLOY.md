@@ -46,6 +46,8 @@ The apex is an alias A/AAAA to the CloudFront hostname. Do not copy CloudFront's
 
 ## Operations
 
+Every response carries a Content-Security-Policy (reviewed change set `cloud-engineer-content-security-policy-20261224`, December 24, 2026, which modified only the response headers policy). It is written in `infra/content-security-policy.mjs`: the site's own files, Tinylytics, WebAssembly for Pagefind, the two inline scripts by hash, the two image hosts, and the six sites the gadgets read. A headless browser loaded 22 pages under it, every gadget page included, with no violation. `npm run site:build` fails when a built page has an inline script or an outside host the policy does not name, so a new gadget source or inline script is an infrastructure change: edit the policy, apply the change set, then merge.
+
 The site has no CloudWatch alarm: `thingelstad-xyz-site-distribution-5xx` was retired through the reviewed change set `cloud-engineer-remove-alarms-20261103` on November 3, 2026, when Jamie cut the account to a handful of alarms, none here. There is no application runtime: the site is files in a bucket.
 
 CloudFront access logs go to the CloudWatch Logs group `/thingelstad-xyz/web-access`, kept 24 months (731 days), through CloudFront standard logging (delivery source and destination `thingelstad-xyz-web-access`, JSON). The shape is the other sites' (`/links/web-access`, `/weekly/web-access`): time, method, path, status, bytes, range, timings, edge result and location, protocol, and user agent, with no client IP and no query string. Added through the reviewed change set `cloud-engineer-access-logs-20261026` on October 26, 2026.
