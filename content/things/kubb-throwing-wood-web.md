@@ -15,7 +15,7 @@ sources:
     url: https://throwingwood.com/
     role: website
   - kind: github
-    repository: jthingelstad/kubb.thingelstad.xyz
+    repository: jthingelstad/throwingwood-web
     role: implementation
   - kind: website
     url: https://throwingwood.com/privacy/

@@ -148,6 +148,10 @@ export async function observeCommits(
   if (repo?.private !== false || repo.visibility !== 'public')
     throw new Error('Only public repositories are observed.');
   const repository = repositoryName(repo.full_name, 'repository');
+  // GitHub answers a renamed repository under its new name. Evidence is filed and joined by name, so a thing that
+  // still lists the old one would keep showing its last file while the new one is written beside it, unread.
+  if (repository.toLowerCase() !== repositoryInput.toLowerCase())
+    throw new Error(`${repositoryInput} is now ${repository}; update the thing that lists it.`);
   const url = String(repo.html_url);
   if (url !== `https://github.com/${repository}`) throw new Error('Invalid GitHub evidence URL.');
   const dir = await mkdtemp(join(tmpdir(), 'xyz-commits-'));

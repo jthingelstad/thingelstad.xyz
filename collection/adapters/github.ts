@@ -123,6 +123,10 @@ export async function observeRepository(
   const repo = record(await reader(`repos/${repositoryInput}`));
   if (repo.private !== false || repo.visibility !== 'public') throw new Error('Only public repositories are observed.');
   const repository = repositoryName(repo.full_name, 'repository');
+  // GitHub answers a renamed repository under its new name. Evidence is filed and joined by name, so a thing that
+  // still lists the old one would keep showing its last file while the new one is written beside it, unread.
+  if (repository.toLowerCase() !== repositoryInput.toLowerCase())
+    throw new Error(`${repositoryInput} is now ${repository}; update the thing that lists it.`);
   if (typeof repo.default_branch !== 'string' || !repo.default_branch) throw new Error('No default branch.');
   const branch = repo.default_branch;
   const languages = record(await reader(`repos/${repository}/languages`));

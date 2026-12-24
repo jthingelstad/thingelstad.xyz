@@ -11,7 +11,7 @@ topics:
   - agents
 sources:
   - kind: github
-    repository: jthingelstad/throwingwood-android
+    repository: jthingelstad/throwingwood-kotlin
     role: implementation
   - kind: website
     url: https://github.com/jthingelstad/throwingwood-android/releases

@@ -10,7 +10,7 @@ topics:
   - agents
 sources:
   - kind: github
-    repository: jthingelstad/throwingwood-ios
+    repository: jthingelstad/throwingwood-apple
     role: implementation
   - kind: website
     url: https://throwingwood.com/privacy/

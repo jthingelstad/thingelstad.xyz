@@ -13,7 +13,7 @@ sources:
     url: https://playdate.thingelstad.xyz/throwing-wood/
     role: distribution
   - kind: github
-    repository: jthingelstad/playdate-kubb
+    repository: jthingelstad/throwingwood-playdate
     role: implementation
   - kind: website
     url: https://www.thingelstad.com/2026/11/27/i-submitted-kubb-throwing-wood.html
