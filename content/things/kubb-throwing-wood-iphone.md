@@ -266,7 +266,7 @@ artifacts:
     title: 'Black & White, in slow motion'
     caption: 'Turn 9 in the Black & White scene, the count at 3 and 7, with SLOW MOTION shown as the baton goes in.'
     date: '2026-11-27'
-    source: https://github.com/jthingelstad/throwingwood-ios/blob/main/docs/store/iphone-17-pro-max-7-drive.png
+    source: https://github.com/jthingelstad/throwingwood-ios/blob/587f6f1ee0355201412ef08bb25c7875cdb602e3/docs/store/iphone-17-pro-max-7-drive.png
   - file: store-tournament.png
     bundle: app-store
     title: The Tournament

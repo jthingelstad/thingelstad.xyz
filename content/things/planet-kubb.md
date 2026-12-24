@@ -14,12 +14,6 @@ sources:
     role: website
     sitemap: https://planetkubb.com/wp-sitemap.xml
     feed: https://planetkubb.com/feed/
-  - kind: github
-    repository: Planet-Kubb/rawdog
-    role: historical
-  - kind: github
-    repository: Planet-Kubb/wiki
-    role: historical
   - kind: website
     url: https://web.archive.org/web/20120616024936/http://planetkubb.com/
     role: archive

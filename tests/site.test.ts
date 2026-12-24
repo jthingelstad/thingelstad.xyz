@@ -350,6 +350,7 @@ test('a website thing shows its own front page and page views, and a thing that 
   const linker = {
     ...registry.things.find((t) => t.id !== club.id)!,
     id: 'linker',
+    artifacts: [],
     sources: [{ kind: 'website' as const, url: site, role: 'reference' as const }]
   };
   const built = buildSiteModel({ ...registry, things: [...registry.things, linker] }, [screenshot, views], now);
