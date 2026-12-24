@@ -4,7 +4,6 @@
     "tests/browser/*.spec.ts",
     "scripts/*.mjs",
     "scripts/*.ts",
-    "site/eleventy.config.ts",
     "site/_data/*.js",
     "site/*.11ty.js",
     "site/js/*.js",
@@ -17,6 +16,5 @@
     "scripts/*.ts",
     "collection/**/*.ts",
     "site/**/*.{ts,js}"
-  ],
-  "ignore": ["site/js/gadgets/planet-kubb-score/**"]
+  ]
 }
