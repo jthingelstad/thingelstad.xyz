@@ -581,6 +581,10 @@ test('artifacts gather on one page, each leading to its place on its thing’s p
   expect(await fitsViewport(page)).toBe(true);
   const shelf = page.locator('[data-shelf]').first();
   const track = shelf.locator('.shelf-track');
+  // Three pictures fit a wide window, so the arrows show only where the shelf has more to scroll to.
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await expect(shelf.locator('.shelf-arrow:not([hidden])')).toHaveCount(0);
+  await page.setViewportSize({ width: 700, height: 900 });
   await expect(track).toHaveAttribute('tabindex', '0');
   const before = await track.evaluate((element) => element.scrollLeft);
   await shelf.getByRole('button', { name: /^Later in/ }).click();

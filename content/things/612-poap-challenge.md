@@ -27,6 +27,12 @@ connections:
     label: led to
     detail: Jamie “enjoyed the 612 POAP Challenge so much” that he set up poapchallenge.com for more of them, registered poaprally.com, and used the same feed setup to track the Airport POAP Rally.
     source: https://www.thingelstad.com/2025/12/26/airport-poap-rally-website.html
+artifacts:
+  - file: front-page.jpg
+    title: The front page
+    caption: 'The challenge’s site on October 20, 2026, before it went offline: the newest claims, from September 5, 2025, are for the Congratulations! token.'
+    date: '2026-10-20'
+    source: https://web.archive.org/web/20260414151915/https://612.poapchallenge.com/
 ---
 
 The 612 POAP Challenge was a citywide scavenger hunt that ran from the end of May through Labor Day 2025. [How to Play](https://web.archive.org/web/20260110101415/https://612.poapchallenge.com/how-to-play/) listed 31 Minneapolis locations in five themed categories, each with a location POAP that could only be claimed in the POAP app within 100 meters of the spot. Two hidden easter-egg locations were left for the curious. Completing a category earned a Category Collector POAP, and collecting all 31 earned the top award.
