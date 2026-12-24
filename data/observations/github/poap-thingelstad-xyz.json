@@ -2,18 +2,18 @@
   "kind": "github",
   "repository": "jthingelstad/poap.thingelstad.xyz",
   "url": "https://github.com/jthingelstad/poap.thingelstad.xyz",
-  "observedAt": "2026-12-23T17:53:52.837Z",
+  "observedAt": "2026-12-24T17:42:31.458Z",
   "repositoryCreatedAt": "2026-10-17T12:32:42.000Z",
   "archived": false,
   "description": "A time capsule and tribute to POAP through Jamie Thingelstad's collecting, issuing, and network",
   "stars": 1,
   "forks": 0,
   "languages": [
-    { "name": "Astro", "bytes": 59535 },
-    { "name": "JavaScript", "bytes": 42096 },
+    { "name": "Astro", "bytes": 59806 },
+    { "name": "JavaScript", "bytes": 47687 },
     { "name": "CSS", "bytes": 15141 },
-    { "name": "TypeScript", "bytes": 12169 },
-    { "name": "Python", "bytes": 7436 }
+    { "name": "TypeScript", "bytes": 12221 },
+    { "name": "Python", "bytes": 9827 }
   ],
   "release": null,
   "activity": [
@@ -21,17 +21,17 @@
       "path": null,
       "branch": "main",
       "since": "2026-09-01T00:00:00.000Z",
-      "until": "2026-12-23T17:53:52.837Z",
-      "count": 35,
+      "until": "2026-12-24T17:42:31.458Z",
+      "count": 47,
       "complete": true,
       "months": [
         { "month": "2026-10", "count": 21 },
         { "month": "2026-11", "count": 8 },
-        { "month": "2026-12", "count": 6 }
+        { "month": "2026-12", "count": 18 }
       ],
       "latestCommit": {
-        "date": "2026-12-23T12:30:30.000Z",
-        "url": "https://github.com/jthingelstad/poap.thingelstad.xyz/commit/c3a4127ee0cbf6e3f23be8ed72cb1adc59f28c05"
+        "date": "2026-12-24T14:19:14.000Z",
+        "url": "https://github.com/jthingelstad/poap.thingelstad.xyz/commit/9b5f01608b95efe4e06be8312cd66d7b2104664d"
       }
     }
   ]

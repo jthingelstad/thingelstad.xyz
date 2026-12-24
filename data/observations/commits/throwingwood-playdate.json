@@ -2,9 +2,10 @@
   "kind": "commits",
   "repository": "jthingelstad/throwingwood-playdate",
   "url": "https://github.com/jthingelstad/throwingwood-playdate",
-  "observedAt": "2026-12-22T17:57:54.808Z",
+  "observedAt": "2026-12-24T17:42:31.458Z",
   "branch": "main",
   "commits": [
+    {"sha":"4711da0dd852","date":"2026-12-24T09:16:21.000Z","subject":"Say where the Simulator self-tests run now, and list every device module","by":"agent","agents":["claude"]},
     {"sha":"900920cccde8","date":"2026-12-22T17:19:51.000Z","subject":"The throw scene's list of fields has besideMax","by":"agent","agents":["claude"]},
     {"sha":"6e1d754050fe","date":"2026-12-22T17:19:51.000Z","subject":"Start the baseline at one end and work across","by":"agent","agents":["claude"]},
     {"sha":"59bcddbfd367","date":"2026-12-22T05:39:34.000Z","subject":"Give the menu screens' top bar words a clear pixel under them","by":"agent","agents":["claude"]},

@@ -1,18 +1,18 @@
 {
   "kind": "web",
   "url": "https://escape.thingelstad.com/",
-  "observedAt": "2026-12-08T22:23:23.451Z",
+  "observedAt": "2026-12-24T17:42:31.458Z",
   "sitemap": {
     "url": "https://escape.thingelstad.com/sitemap.xml",
-    "pages": 137,
-    "newestModified": "2026-12-08T01:18:55.000Z",
+    "pages": 145,
+    "newestModified": "2026-12-24T17:12:41.000Z",
     "months": [
       { "month": "2026-03", "count": 85 },
       { "month": "2026-04", "count": 3 },
       { "month": "2026-05", "count": 4 },
-      { "month": "2026-08", "count": 25 },
-      { "month": "2026-11", "count": 12 },
-      { "month": "2026-12", "count": 8 }
+      { "month": "2026-08", "count": 23 },
+      { "month": "2026-11", "count": 6 },
+      { "month": "2026-12", "count": 24 }
     ],
     "complete": true
   },
@@ -20,14 +20,15 @@
     "url": "https://escape.thingelstad.com/feed.xml",
     "title": "Escaping Things — Recent Rooms",
     "items": 25,
-    "newestPublished": "2026-11-29T12:00:00.000Z",
+    "newestPublished": "2026-12-22T12:00:00.000Z",
     "months": [
-      { "month": "2026-03", "count": 11 },
+      { "month": "2026-03", "count": 9 },
       { "month": "2026-04", "count": 2 },
       { "month": "2026-05", "count": 1 },
       { "month": "2026-07", "count": 2 },
       { "month": "2026-08", "count": 7 },
-      { "month": "2026-11", "count": 2 }
+      { "month": "2026-11", "count": 2 },
+      { "month": "2026-12", "count": 2 }
     ]
   }
 }
