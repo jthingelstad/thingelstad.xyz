@@ -281,7 +281,9 @@ save(
                   },
                   {
                     Effect: 'Allow',
-                    Action: ['s3:GetObject', 's3:PutObject'],
+                    // DeleteObject removes a page the build no longer writes. On this versioned bucket that
+                    // leaves the old version in place for 30 days; the role cannot delete a version.
+                    Action: ['s3:GetObject', 's3:PutObject', 's3:DeleteObject'],
                     Resource: sub('arn:${AWS::Partition}:s3:::${SiteBucket}/*')
                   },
                   {

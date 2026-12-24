@@ -89,6 +89,15 @@ export function publishSteps(keys) {
 // the same size is not sent again: the picture copies alone are hundreds of files, and a deploy that re-sent
 // them all ran past its time limit (2026-11-10). `sizes` is each built file's size, `live` each content-named
 // object's size in the bucket. Everything else is always sent.
+// What the bucket holds that this build no longer writes: the page of a thing that left the registry, its
+// Markdown twin, a page a redesign merged away. Content-named files are never in the list, since a tab that is
+// still open may ask for the stylesheet or search index of the build before this one.
+export function retired(liveKeys, keys) {
+  const built = new Set(keys);
+  return liveKeys.filter((key) => !built.has(key) && !contentNamed(key)).toSorted();
+}
+// A deploy removes at most this many files. More than that is a broken build or a redesign, and a person looks.
+export const retiredLimit = 100;
 export function unpublished(keys, sizes, live) {
   return keys.filter((key) => !(contentNamed(key) && live.has(key) && live.get(key) === sizes.get(key)));
 }
