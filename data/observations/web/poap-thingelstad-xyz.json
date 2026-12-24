@@ -1,11 +1,11 @@
 {
   "kind": "web",
   "url": "https://poap.thingelstad.xyz/",
-  "observedAt": "2026-12-08T22:23:23.451Z",
+  "observedAt": "2026-12-24T17:42:31.458Z",
   "sitemap": {
     "url": "https://poap.thingelstad.xyz/sitemap-index.xml",
     "pages": 1052,
-    "newestModified": "2026-12-08T04:04:33.000Z",
+    "newestModified": "2026-12-24T14:04:36.000Z",
     "months": [{ "month": "2026-12", "count": 1052 }],
     "complete": true
   },

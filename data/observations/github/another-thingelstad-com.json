@@ -2,16 +2,16 @@
   "kind": "github",
   "repository": "jthingelstad/another.thingelstad.com",
   "url": "https://github.com/jthingelstad/another.thingelstad.com",
-  "observedAt": "2026-12-23T17:53:52.837Z",
+  "observedAt": "2026-12-24T17:42:31.458Z",
   "repositoryCreatedAt": "2026-04-09T23:16:18.000Z",
   "archived": false,
   "description": "Website for Another Thing, a podcast by Jamie Thingelstad — an Eleventy static site (a publishing surface of the Studio brain).",
   "stars": 1,
   "forks": 0,
   "languages": [
-    { "name": "JavaScript", "bytes": 133711 },
-    { "name": "CSS", "bytes": 33128 },
-    { "name": "Nunjucks", "bytes": 29824 }
+    { "name": "JavaScript", "bytes": 151969 },
+    { "name": "CSS", "bytes": 33797 },
+    { "name": "Nunjucks", "bytes": 30194 }
   ],
   "release": null,
   "activity": [
@@ -19,18 +19,18 @@
       "path": null,
       "branch": "main",
       "since": "2026-09-01T00:00:00.000Z",
-      "until": "2026-12-23T17:53:52.837Z",
-      "count": 51,
+      "until": "2026-12-24T17:42:31.458Z",
+      "count": 65,
       "complete": true,
       "months": [
         { "month": "2026-09", "count": 5 },
         { "month": "2026-10", "count": 32 },
         { "month": "2026-11", "count": 11 },
-        { "month": "2026-12", "count": 3 }
+        { "month": "2026-12", "count": 17 }
       ],
       "latestCommit": {
-        "date": "2026-12-23T12:30:30.000Z",
-        "url": "https://github.com/jthingelstad/another.thingelstad.com/commit/1a9543918c6cb4e50d40545183c8d0f27480a649"
+        "date": "2026-12-24T14:43:18.000Z",
+        "url": "https://github.com/jthingelstad/another.thingelstad.com/commit/d98b4e790cf2cda94203def7a90d2f6628f4c746"
       }
     }
   ]

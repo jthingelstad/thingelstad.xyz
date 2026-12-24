@@ -2,8 +2,10 @@
   "kind": "publications",
   "url": "https://www.thingelstad.com/",
   "feed": "https://www.thingelstad.com/feed.json",
-  "observedAt": "2026-12-22T17:57:54.808Z",
+  "observedAt": "2026-12-24T17:42:31.458Z",
   "items": [
+    {"url":"https://www.thingelstad.com/2026/12/23/things-good-candle-fundraiser-insights.html","title":"Things 4 Good 2026 Candle Fundraiser Insights","date":"2026-12-24T03:00:20.000Z"},
+    {"url":"https://www.thingelstad.com/2026/12/23/things-good-candle-fundraiser-results.html","title":"Things 4 Good 2026 Candle Fundraiser Results","date":"2026-12-24T02:57:05.000Z"},
     {"url":"https://www.thingelstad.com/2026/12/22/time-to-queue-up-a.html","title":null,"excerpt":"Time to queue up a bunch of prompts for Claude Code to work on! Thanks Anthropic!","date":"2026-12-22T15:01:46.000Z"},
     {"url":"https://www.thingelstad.com/2026/12/18/i-pushed-throwing-wood-to.html","title":null,"excerpt":"I pushed Throwing Wood 3.2 to App Store and it is already up for distribution! Get it in the App…","date":"2026-12-19T04:31:42.000Z"},
     {"url":"https://www.thingelstad.com/2026/12/16/throwing-wood-has-a-new.html","title":null,"excerpt":"Throwing Wood has a new image!","date":"2026-12-17T03:35:30.000Z"},

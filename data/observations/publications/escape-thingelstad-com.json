@@ -2,8 +2,10 @@
   "kind": "publications",
   "url": "https://escape.thingelstad.com/",
   "feed": "https://escape.thingelstad.com/feed.xml",
-  "observedAt": "2026-12-01T00:03:26.140Z",
+  "observedAt": "2026-12-24T17:42:31.458Z",
   "items": [
+    {"url":"https://escape.thingelstad.com/room/2026-12-22/christmas-caper/","title":"We escaped Christmas Caper at Breakout Games","date":"2026-12-22T12:00:00.000Z"},
+    {"url":"https://escape.thingelstad.com/room/2026-12-20/the-unstable-reactor/","title":"We completed The Unstable Reactor at The Lodge of Lazarus Crowe","date":"2026-12-20T12:00:00.000Z"},
     {"url":"https://escape.thingelstad.com/room/2026-11-29/arcane-library/","title":"We escaped Arcane Library at The Lodge of Lazarus Crowe","date":"2026-11-29T12:00:00.000Z"},
     {"url":"https://escape.thingelstad.com/room/2026-11-22/cursed-carnival/","title":"We escaped Cursed Carnival at Lock & Key Escape Rooms","date":"2026-11-22T12:00:00.000Z"},
     {"url":"https://escape.thingelstad.com/room/2026-08-18/zone-51/","title":"We escaped Zone 51 at Live Cinema","date":"2026-08-18T12:00:00.000Z"},

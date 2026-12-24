@@ -2,16 +2,16 @@
   "kind": "github",
   "repository": "jthingelstad/throwingwood-kotlin",
   "url": "https://github.com/jthingelstad/throwingwood-kotlin",
-  "observedAt": "2026-12-23T17:53:52.837Z",
+  "observedAt": "2026-12-24T17:42:31.458Z",
   "repositoryCreatedAt": "2026-12-17T13:06:13.000Z",
   "archived": false,
   "description": "Kubb: Throwing Wood for Android, with the desktop and Steam version to come, from one Kotlin codebase.",
   "stars": 0,
   "forks": 0,
   "languages": [
-    { "name": "Lua", "bytes": 3617212 },
+    { "name": "Lua", "bytes": 3621984 },
+    { "name": "Kotlin", "bytes": 1020846 },
     { "name": "C", "bytes": 1013335 },
-    { "name": "Kotlin", "bytes": 1002315 },
     { "name": "Python", "bytes": 60457 },
     { "name": "CMake", "bytes": 3674 },
     { "name": "Shell", "bytes": 2752 }
@@ -22,13 +22,13 @@
       "path": null,
       "branch": "main",
       "since": "2026-09-01T00:00:00.000Z",
-      "until": "2026-12-23T17:53:52.837Z",
-      "count": 147,
+      "until": "2026-12-24T17:42:31.458Z",
+      "count": 154,
       "complete": true,
-      "months": [{ "month": "2026-12", "count": 147 }],
+      "months": [{ "month": "2026-12", "count": 154 }],
       "latestCommit": {
-        "date": "2026-12-22T20:35:58.000Z",
-        "url": "https://github.com/jthingelstad/throwingwood-kotlin/commit/cbe0e5fadacb107cefa4adcd8830c2fc1441e08d"
+        "date": "2026-12-24T00:16:38.000Z",
+        "url": "https://github.com/jthingelstad/throwingwood-kotlin/commit/66044bda0b2332cf0758686acf081c71b09d9ae1"
       }
     }
   ]

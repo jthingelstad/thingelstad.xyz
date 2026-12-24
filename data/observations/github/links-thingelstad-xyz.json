@@ -2,19 +2,19 @@
   "kind": "github",
   "repository": "jthingelstad/links.thingelstad.xyz",
   "url": "https://github.com/jthingelstad/links.thingelstad.xyz",
-  "observedAt": "2026-12-23T17:53:52.837Z",
+  "observedAt": "2026-12-24T17:42:31.458Z",
   "repositoryCreatedAt": "2026-10-23T20:39:28.000Z",
   "archived": false,
   "description": "Linking Things: every link Jamie has saved since 2005, searchable and connected.",
   "stars": 1,
   "forks": 0,
   "languages": [
-    { "name": "Python", "bytes": 631730 },
-    { "name": "TypeScript", "bytes": 303308 },
-    { "name": "JavaScript", "bytes": 281488 },
+    { "name": "Python", "bytes": 647704 },
+    { "name": "TypeScript", "bytes": 303961 },
+    { "name": "JavaScript", "bytes": 283344 },
     { "name": "Astro", "bytes": 139061 },
     { "name": "CSS", "bytes": 71689 },
-    { "name": "Shell", "bytes": 10027 },
+    { "name": "Shell", "bytes": 12241 },
     { "name": "Smarty", "bytes": 445 }
   ],
   "release": null,
@@ -23,17 +23,17 @@
       "path": null,
       "branch": "main",
       "since": "2026-09-01T00:00:00.000Z",
-      "until": "2026-12-23T17:53:52.837Z",
-      "count": 218,
+      "until": "2026-12-24T17:42:31.458Z",
+      "count": 229,
       "complete": true,
       "months": [
         { "month": "2026-10", "count": 146 },
         { "month": "2026-11", "count": 43 },
-        { "month": "2026-12", "count": 29 }
+        { "month": "2026-12", "count": 40 }
       ],
       "latestCommit": {
-        "date": "2026-12-23T12:35:39.000Z",
-        "url": "https://github.com/jthingelstad/links.thingelstad.xyz/commit/cb85406ca72e39bc2d4600fc845744b0d3d4e317"
+        "date": "2026-12-24T14:26:14.000Z",
+        "url": "https://github.com/jthingelstad/links.thingelstad.xyz/commit/cd05734f15c7bfa32b862a35e42d3d08ff3175c7"
       }
     }
   ]

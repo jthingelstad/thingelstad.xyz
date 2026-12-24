@@ -2,7 +2,7 @@
   "kind": "github",
   "repository": "jthingelstad/nnxyz",
   "url": "https://github.com/jthingelstad/nnxyz",
-  "observedAt": "2026-12-23T17:53:52.837Z",
+  "observedAt": "2026-12-24T17:42:31.458Z",
   "repositoryCreatedAt": "2026-10-13T17:26:51.000Z",
   "archived": false,
   "description": "An art-first SVG gallery of nnxyz and scrimshaw, with archived brush-stroke replay and AI curation",
@@ -10,10 +10,10 @@
   "forks": 0,
   "languages": [
     { "name": "HTML", "bytes": 6373403 },
-    { "name": "Python", "bytes": 879709 },
-    { "name": "JavaScript", "bytes": 265779 },
-    { "name": "Astro", "bytes": 122601 },
-    { "name": "TypeScript", "bytes": 103739 },
+    { "name": "Python", "bytes": 882466 },
+    { "name": "JavaScript", "bytes": 267627 },
+    { "name": "Astro", "bytes": 122784 },
+    { "name": "TypeScript", "bytes": 103682 },
     { "name": "CSS", "bytes": 60584 },
     { "name": "Smarty", "bytes": 350 },
     { "name": "Shell", "bytes": 191 }
@@ -24,17 +24,17 @@
       "path": null,
       "branch": "main",
       "since": "2026-09-01T00:00:00.000Z",
-      "until": "2026-12-23T17:53:52.837Z",
-      "count": 136,
+      "until": "2026-12-24T17:42:31.458Z",
+      "count": 144,
       "complete": true,
       "months": [
         { "month": "2026-10", "count": 110 },
         { "month": "2026-11", "count": 16 },
-        { "month": "2026-12", "count": 10 }
+        { "month": "2026-12", "count": 18 }
       ],
       "latestCommit": {
-        "date": "2026-12-23T12:32:35.000Z",
-        "url": "https://github.com/jthingelstad/nnxyz/commit/206efbd1d5eecffc417a7d7fce62da73614f3447"
+        "date": "2026-12-24T14:04:31.000Z",
+        "url": "https://github.com/jthingelstad/nnxyz/commit/60baf880381803ed980fdb551c23f3cba90bb69f"
       }
     }
   ]

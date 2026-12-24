@@ -2,16 +2,16 @@
   "kind": "github",
   "repository": "jthingelstad/thingy.thingelstad.xyz",
   "url": "https://github.com/jthingelstad/thingy.thingelstad.xyz",
-  "observedAt": "2026-12-23T17:53:52.837Z",
+  "observedAt": "2026-12-24T17:42:31.458Z",
   "repositoryCreatedAt": "2026-11-02T00:04:20.000Z",
   "archived": false,
   "description": "Thingy's home: his persona, 3D model, stills and the kit for using them. Licensed CC BY-NC 4.0.",
   "stars": 1,
   "forks": 0,
   "languages": [
-    { "name": "TypeScript", "bytes": 230557 },
-    { "name": "Python", "bytes": 189828 },
-    { "name": "JavaScript", "bytes": 60907 },
+    { "name": "TypeScript", "bytes": 236770 },
+    { "name": "Python", "bytes": 189808 },
+    { "name": "JavaScript", "bytes": 62002 },
     { "name": "HTML", "bytes": 54900 },
     { "name": "CSS", "bytes": 41779 }
   ],
@@ -21,16 +21,16 @@
       "path": null,
       "branch": "main",
       "since": "2026-09-01T00:00:00.000Z",
-      "until": "2026-12-23T17:53:52.837Z",
-      "count": 130,
+      "until": "2026-12-24T17:42:31.458Z",
+      "count": 135,
       "complete": true,
       "months": [
         { "month": "2026-11", "count": 129 },
-        { "month": "2026-12", "count": 1 }
+        { "month": "2026-12", "count": 6 }
       ],
       "latestCommit": {
-        "date": "2026-12-23T12:30:30.000Z",
-        "url": "https://github.com/jthingelstad/thingy.thingelstad.xyz/commit/0bf07b0fdc8f19bc7abc7561353fda8a1e17bbf5"
+        "date": "2026-12-24T11:38:28.000Z",
+        "url": "https://github.com/jthingelstad/thingy.thingelstad.xyz/commit/451d128bfab1766e88439b6e85b179e6643b096c"
       }
     }
   ]

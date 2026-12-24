@@ -2,14 +2,14 @@
   "kind": "github",
   "repository": "jthingelstad/wt-builder",
   "url": "https://github.com/jthingelstad/wt-builder",
-  "observedAt": "2026-12-22T17:57:54.808Z",
+  "observedAt": "2026-12-24T17:42:31.458Z",
   "repositoryCreatedAt": "2026-07-27T04:23:50.000Z",
   "archived": false,
   "description": "Item-first authoring and publishing application for The Weekly Thing",
   "stars": 2,
   "forks": 0,
   "languages": [
-    { "name": "TypeScript", "bytes": 2421385 },
+    { "name": "TypeScript", "bytes": 2495081 },
     { "name": "CSS", "bytes": 99622 },
     { "name": "Python", "bytes": 52549 },
     { "name": "JavaScript", "bytes": 2504 },
@@ -22,18 +22,18 @@
       "path": null,
       "branch": "main",
       "since": "2026-09-01T00:00:00.000Z",
-      "until": "2026-12-22T17:57:54.808Z",
+      "until": "2026-12-24T17:42:31.458Z",
       "count": 300,
       "complete": false,
       "months": [
-        { "month": "2026-09", "count": 146 },
+        { "month": "2026-09", "count": 122 },
         { "month": "2026-10", "count": 106 },
         { "month": "2026-11", "count": 16 },
-        { "month": "2026-12", "count": 32 }
+        { "month": "2026-12", "count": 56 }
       ],
       "latestCommit": {
-        "date": "2026-12-22T15:20:57.000Z",
-        "url": "https://github.com/jthingelstad/wt-builder/commit/b70d056199ff53c4f0e0cccf7a79b8720b8ed885"
+        "date": "2026-12-24T15:06:35.000Z",
+        "url": "https://github.com/jthingelstad/wt-builder/commit/c2739efd43d4c6dc6200c2a61a70e06c903b328b"
       }
     }
   ]
