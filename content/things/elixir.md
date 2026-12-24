@@ -24,8 +24,8 @@ sources:
     feed: https://elixir.poapkings.com/feed.xml
 connections:
   - to: elixir-mcp-discord
-    label: provides recorded facts to
-    detail: The configurable Discord agent gets its game facts through Elixir MCP tools.
+    label: provided recorded facts to
+    detail: The configurable Discord agent got its game facts through Elixir MCP tools until it was retired in November 2026.
     source: https://github.com/jthingelstad/elixir-mcp-discord
   - to: elixir-clan
     label: includes
