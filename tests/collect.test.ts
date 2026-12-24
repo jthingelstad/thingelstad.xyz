@@ -74,6 +74,11 @@ test('GitHub observations project an allowlist of public fields', async () => {
     ),
     /public repositories/
   );
+  await assert.rejects(
+    observeRepository('owner/old-name', [], fakeReader, now),
+    /owner\/old-name is now owner\/example/,
+    'a renamed repository is refused, not filed under a name no thing lists'
+  );
 });
 
 const rss = `<?xml version="1.0"?><rss version="2.0"><channel><title>Weekly &amp; Thing</title>
