@@ -245,7 +245,7 @@ eleventyComputed:
           {% if (scope.path or none) == (source.path or none) %}
           <li>
             {% if scope.latestCommit %}Latest commit <a href="{{ scope.latestCommit.url }}">{{ scope.latestCommit.date | day }}</a>; {% endif %}
-            {{ scope.count }}{% if not scope.complete %}+{% endif %} commits on {{ scope.branch }} between {{ scope.since | day }} and {{ scope.until | day }}
+            {{ scope.count }}{% if not scope.complete %}+{% endif %} {{ 'commit' if scope.count == 1 and scope.complete else 'commits' }} on {{ scope.branch }} between {{ scope.since | day }} and {{ scope.until | day }}
           </li>
           {% endif %}
           {% endfor %}
@@ -262,7 +262,7 @@ eleventyComputed:
           <li>First archived <a href="https://web.archive.org/web/{{ source.captures.firstCapture | replace("-", "") }}/{{ source.captures.url }}">{{ source.captures.firstCapture | day }}</a> by the Internet Archive</li>
           {% endif %}
           {% if o and o.feed %}
-          <li><a href="{{ o.feed.url }}">Feed</a>{% if o.feed.title %} “{{ o.feed.title }}”{% endif %}: {{ o.feed.items }} items{% if o.feed.newestPublished %}, newest {{ o.feed.newestPublished | day }}{% endif %}</li>
+          <li><a href="{{ o.feed.url }}">Feed</a>{% if o.feed.title %} “{{ o.feed.title }}”{% endif %}: {{ o.feed.items }} {{ 'item' if o.feed.items == 1 else 'items' }}{% if o.feed.newestPublished %}, newest {{ o.feed.newestPublished | day }}{% endif %}</li>
           {% endif %}
           {% if o and o.sitemap %}
           <li><a href="{{ o.sitemap.url }}">Sitemap</a>: {{ o.sitemap.pages | number }} pages{% if o.sitemap.newestModified %}, newest change {{ o.sitemap.newestModified | day }}{% endif %}</li>
