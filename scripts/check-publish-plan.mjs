@@ -3,6 +3,7 @@
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { Parser } from 'htmlparser2';
 import { contentSecurityPolicy } from '../infra/content-security-policy.mjs';
 import { contentTypeFor, publishOrder } from './publish-plan.mjs';
 
@@ -33,24 +34,34 @@ const governs = {
   'data-gallery': 'connect-src',
   'data-site': 'connect-src'
 };
+const dataSources = ['data-embed', 'data-feed', 'data-gallery', 'data-site'];
 const refused = new Set();
+const allow = (directive, value, key) => {
+  const origin = /^https?:\/\/[^/]+/.exec(value ?? '')?.[0];
+  if (origin && !directives.get(directive).includes(origin)) refused.add(`${origin} is not in ${directive} (${key})`);
+};
 for (const key of keys.filter((key) => key.endsWith('.html'))) {
-  const html = readFileSync(`${root}${key}`, 'utf8');
-  for (const [, attrs, body] of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi)) {
-    if (/\bsrc\s*=/i.test(attrs) || /type\s*=\s*["']?application\/(ld\+)?json["'\s>]?/i.test(attrs)) continue;
-    const hash = `'sha256-${createHash('sha256').update(body).digest('base64')}'`;
-    if (!directives.get('script-src').includes(hash)) refused.add(`${key}: inline script ${hash} is not in script-src`);
-  }
-  if (/<[a-z][^>]*\son[a-z]+\s*=/i.test(html)) refused.add(`${key}: an inline event handler`);
-  for (const [, tag, origin] of html.matchAll(
-    /<(script|img|iframe|audio|video|source)\b[^>]*?\ssrc="(https?:\/\/[^"/]+)/gi
-  )) {
-    const directive = governs[tag.toLowerCase()];
-    if (!directives.get(directive).includes(origin)) refused.add(`${origin} is not in ${directive} (${key})`);
-  }
-  for (const [, name, origin] of html.matchAll(/\s(data-(?:embed|feed|gallery|site))="(https?:\/\/[^"/]+)/g)) {
-    if (!directives.get(governs[name]).includes(origin)) refused.add(`${origin} is not in ${governs[name]} (${key})`);
-  }
+  let inline = null;
+  const parser = new Parser({
+    onopentag(tag, attrs) {
+      if (Object.keys(attrs).some((name) => name.startsWith('on'))) refused.add(`${key}: an inline event handler`);
+      if (governs[tag]) allow(governs[tag], attrs.src, key);
+      for (const name of dataSources) allow(governs[name], attrs[name], key);
+      const data = ['application/json', 'application/ld+json'].includes((attrs.type ?? '').trim().toLowerCase());
+      if (tag === 'script' && attrs.src === undefined && !data) inline = '';
+    },
+    ontext(text) {
+      if (inline !== null) inline += text;
+    },
+    onclosetag(tag) {
+      if (tag !== 'script' || inline === null) return;
+      const hash = `'sha256-${createHash('sha256').update(inline).digest('base64')}'`;
+      if (!directives.get('script-src').includes(hash))
+        refused.add(`${key}: inline script ${hash} is not in script-src`);
+      inline = null;
+    }
+  });
+  parser.end(readFileSync(`${root}${key}`, 'utf8'));
 }
 if (refused.size) {
   throw new Error(
