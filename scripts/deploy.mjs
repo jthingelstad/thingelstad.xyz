@@ -3,7 +3,15 @@ import { createHash } from 'node:crypto';
 import { readFileSync, statSync } from 'node:fs';
 import { isDeepStrictEqual, promisify } from 'node:util';
 import { setTimeout as delay } from 'node:timers/promises';
-import { cacheControlFor, contentTypeFor, publishOrder, publishSteps, unpublished } from './publish-plan.mjs';
+import {
+  cacheControlFor,
+  contentTypeFor,
+  publishOrder,
+  publishSteps,
+  retired,
+  retiredLimit,
+  unpublished
+} from './publish-plan.mjs';
 import { builtPageHashes, changedUrls, pingIndexNow } from './indexnow.mjs';
 
 // AWS CLI runs only on the authenticated GitHub runner. Local agent deployments use AWS MCP.
@@ -35,7 +43,8 @@ if (!isDeepStrictEqual(typeof liveTemplate === 'string' ? JSON.parse(liveTemplat
   );
 }
 // Publish the built site: content-addressed assets first, then files, then pages, the front page last.
-// Nothing is deleted. Previous assets stay for open tabs and for rollback by restoring an object version.
+// Previous assets stay for open tabs. Once the new pages are verified, the pages this build no longer writes are
+// removed; the bucket keeps a removed file's versions for 30 days, so restoring one is still a rollback.
 const siteRoot = '_site';
 const keys = publishOrder(siteRoot);
 if (
@@ -157,5 +166,34 @@ const missing = await fetch(new URL('/things/not-a-thing/', deployment.published
 });
 if (missing.status !== 404) throw new Error(`Expected 404 for a missing page, got ${missing.status}.`);
 console.log(`Verified ${process.env.GITHUB_SHA} at ${deployment.publishedUrl}`);
+// Remove what this build no longer writes, so a thing that left the registry stops answering at its old address.
+// The listing is read after the upload; the next deploy's invalidation is not waited for, so one more is made.
+const gone = retired(
+  aws('s3api', 'list-objects-v2', '--bucket', deployment.siteBucket, '--query', 'Contents[].Key') ?? [],
+  keys
+);
+if (gone.length > retiredLimit) {
+  throw new Error(
+    `This build no longer writes ${gone.length} published files (${gone.slice(0, 5).join(', ')}, ...). ` +
+      `More than ${retiredLimit} is not removed without a look.`
+  );
+}
+if (gone.length) {
+  // Quiet: the answer is empty unless a file could not be removed, and that is reported with exit 0.
+  const answer = run(
+    's3api',
+    'delete-objects',
+    '--bucket',
+    deployment.siteBucket,
+    '--delete',
+    JSON.stringify({ Objects: gone.map((Key) => ({ Key })), Quiet: true }),
+    '--output',
+    'json'
+  );
+  const refused = answer ? (JSON.parse(answer).Errors ?? []) : [];
+  if (refused.length) throw new Error(`Could not remove ${refused.map((error) => error.Key).join(', ')}.`);
+  aws('cloudfront', 'create-invalidation', '--distribution-id', deployment.distributionId, '--paths', '/*');
+  console.log(`Removed ${gone.length} files this build no longer writes: ${gone.join(', ')}`);
+}
 // Tell IndexNow which pages changed. It never fails the deploy (scripts/indexnow.mjs).
 if (changedPages) console.log(await pingIndexNow(changedPages, deployment.publishedUrl));

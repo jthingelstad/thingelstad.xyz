@@ -3,8 +3,15 @@ import assert from 'node:assert/strict';
 import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
-import { cacheControlFor, contentTypeFor, publishOrder, publishSteps, unpublished } from '../scripts/publish-plan.mjs';
-import { viewerRequestCode } from '../infra/viewer-request.mjs';
+import {
+  cacheControlFor,
+  contentTypeFor,
+  publishOrder,
+  publishSteps,
+  retired,
+  unpublished
+} from '../scripts/publish-plan.mjs';
+import { retiredThings, viewerRequestCode } from '../infra/viewer-request.mjs';
 import {
   changedUrls,
   indexNowEndpoint,
@@ -218,4 +225,45 @@ test('an IndexNow ping never fails the deploy, and sends nothing when nothing ch
   }) as unknown as typeof fetch;
   assert.match(await pingIndexNow([site], site, { fetch: offline }), /failed \(network down\)/);
   assert.match(await pingIndexNow([site], site, { fetch: offline, dryRun: true }), /dry run/);
+});
+
+test('a deploy removes the pages a build no longer writes, and never a content-named file', () => {
+  const built = ['index.html', 'things/elixir/index.html', 'things/elixir.md', 'assets/site.1a2b.css'];
+  const live = [
+    ...built,
+    'things/wikiwonders/index.html',
+    'things/wikiwonders.md',
+    'topics/agents/index.html',
+    'assets/site.0f9e.css',
+    'pagefind/fragment/en_1a2b3c.pf_fragment',
+    'pagefind/pagefind.js'
+  ];
+  assert.deepEqual(retired(live, built), [
+    'pagefind/pagefind.js',
+    'things/wikiwonders.md',
+    'things/wikiwonders/index.html',
+    'topics/agents/index.html'
+  ]);
+  assert.deepEqual(retired(built, built), []);
+  assert.deepEqual(retired([], built), []);
+});
+
+test('a thing folded into another redirects to a thing that exists, and no listed thing is redirected', async () => {
+  const { loadRegistry } = await import('../collection/load');
+  const ids = new Set((await loadRegistry()).things.map((thing) => thing.id));
+  const handler = new Function(`${viewerRequestCode}\nreturn handler;`)() as (event: unknown) => {
+    statusCode?: number;
+    headers?: { location?: { value: string } };
+  };
+  const ask = (uri: string) =>
+    handler({ request: { uri, querystring: {}, headers: { host: { value: 'thingelstad.xyz' } } } });
+  for (const [from, to] of Object.entries(retiredThings)) {
+    assert.ok(!ids.has(from), `${from} is a thing again: take it out of retiredThings`);
+    assert.ok(ids.has(to), `${from} redirects to ${to}, which is not a thing`);
+    assert.equal(ask(`/things/${from}/`).headers?.location?.value, `/things/${to}/`);
+    assert.equal(ask(`/things/${from}`).headers?.location?.value, `/things/${to}/`);
+  }
+  assert.equal(ask('/things/elixir/').statusCode, undefined);
+  assert.equal(ask('/things/constructor/').statusCode, undefined);
+  assert.equal(ask('/things/wikiwonders/').statusCode, undefined);
 });
