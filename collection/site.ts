@@ -317,8 +317,9 @@ type SiteLive = { thing: SiteThing; href: string; name: string; tagline: string 
 // shelf shows the range of what was kept, and leave out a file with no image to show. Five a shelf kept the page
 // inside its 3 MB of pictures with eight shelves and the smaller sets under them (six did with seven shelves,
 // 2026-11-19; by 2026-12-01 a phone had 29 KB left); each shelf links to the whole set. Four since 2026-12-08, when
-// three more smaller sets left a phone 2 KB: every new set adds a picture under the shelves.
-const picksShown = 4;
+// three more smaller sets left a phone 2 KB: every new set adds a picture under the shelves. Three since 2026-12-24
+// (Jamie approved it when one more set took a phone to 3.03 MB).
+const picksShown = 3;
 // The front page's Artifacts shelf shows one picture from each of the largest sets, never from every set: each
 // thing that gains its first artifact would otherwise add a picture to a page with 1.5 MB of pictures to spend
 // (2026-12-08: 29 sets left a phone 11 KB, and three new sets asked for 87 KB). The rest are on /artifacts/.
