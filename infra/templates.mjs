@@ -18,7 +18,20 @@ const bucket = () => ({
     BucketEncryption: {
       ServerSideEncryptionConfiguration: [{ ServerSideEncryptionByDefault: { SSEAlgorithm: 'AES256' } }]
     },
-    VersioningConfiguration: { Status: 'Enabled' }
+    VersioningConfiguration: { Status: 'Enabled' },
+    // Versions are the undo for a bad deploy, not an archive: an old version, and the marker a delete leaves,
+    // go after 30 days (Jamie, 2026-12-24). The Playdate and Thingy site buckets keep the same rule.
+    LifecycleConfiguration: {
+      Rules: [
+        { Id: 'AbortIncompleteUploads', Status: 'Enabled', AbortIncompleteMultipartUpload: { DaysAfterInitiation: 7 } },
+        {
+          Id: 'ExpireOldVersions',
+          Status: 'Enabled',
+          NoncurrentVersionExpiration: { NoncurrentDays: 30 },
+          ExpiredObjectDeleteMarker: true
+        }
+      ]
+    }
   }
 });
 const output = (value) => ({ Value: value, Description: 'Deployment resource' });
