@@ -5,6 +5,8 @@
 // in slash form. Redirects keep the query string as the viewer sent it. The pages the 2026 redesign merged answer
 // with one redirect to where they went, and a browser carries the #fragment across: /years/ reads a fragment that
 // names a year, a week or an event and goes on to that year's page.
+// A redirect on this host always starts with exactly one slash: "//example.com/x" would otherwise be sent to
+// "//example.com/x/", which a browser reads as another site.
 export const viewerRequestCode = `var apex = 'https://thingelstad.xyz';
 
 function search(querystring) {
@@ -42,7 +44,7 @@ function handler(event) {
   var current = renamed(target);
   if (host === 'www.thingelstad.xyz') return moved(apex + joined(current || target, query));
   if (current) return moved(joined(current, query));
-  if (bare) return moved(target + query);
+  if (bare) return moved(target.replace(/^[\\/\\\\]+/, '/') + query);
   if (uri.endsWith('/')) request.uri = uri + 'index.html';
   return request;
 }

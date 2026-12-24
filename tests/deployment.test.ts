@@ -118,6 +118,13 @@ test('the viewer-request function serves directory indexes, adds the slash, and 
   const bare = handler(request('thingelstad.xyz', '/things/elixir', { a: { value: '1' } }));
   assert.equal(bare.statusCode, 301);
   assert.equal(location(bare), '/things/elixir/?a=1');
+  // A path that opens with two slashes must never become a redirect to another site.
+  assert.equal(location(handler(request('thingelstad.xyz', '//example.com/x'))), '/example.com/x/');
+  assert.equal(location(handler(request('thingelstad.xyz', '/\\example.com/x'))), '/example.com/x/');
+  assert.equal(
+    location(handler(request('www.thingelstad.xyz', '//example.com/x'))),
+    'https://thingelstad.xyz//example.com/x/'
+  );
   assert.equal(location(handler(request('www.thingelstad.xyz', '/'))), 'https://thingelstad.xyz/');
   assert.equal(
     location(handler(request('www.thingelstad.xyz', '/things/elixir'))),
