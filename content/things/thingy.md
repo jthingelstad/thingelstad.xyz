@@ -51,7 +51,7 @@ connections:
   - to: things-ive-built
     label: indexes
     detail: Librarian snapshots the registry’s things.json into the Weekly Thing corpus, so Thingy and MCP clients can answer questions about Jamie’s projects (sources thing-<id> and thing-index).
-    source: https://github.com/jthingelstad/librarian-thing/tree/main/data/things
+    source: https://github.com/jthingelstad/librarian-thing/blob/main/pipeline/things/import_things.py
   - to: wt-builder
     label: receives issues from
     detail: After each issue publishes, WT Builder nudges the Librarian, which pulls the issue from the Weekly Thing site so Thingy can retrieve and cite it.
