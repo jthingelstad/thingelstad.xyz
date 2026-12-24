@@ -10,3 +10,4 @@ research/
 coverage/
 _site/
 .cache/
+.claude/

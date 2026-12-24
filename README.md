@@ -66,7 +66,7 @@ The daily collector writes observations only; it never adds ledger events (that 
 
 Source: [jthingelstad/thingelstad.xyz](https://github.com/jthingelstad/thingelstad.xyz). GitHub Actions runs Quality, Browser, and CodeQL checks on pull requests and pushes. A passing push to `main` publishes the exact checked commit to AWS using OIDC, with no stored AWS keys. Weekly Dependabot pull requests keep npm packages and pinned GitHub Actions current.
 
-CI blocks high-severity runtime dependency vulnerabilities. The full development audit currently reports unpatched `braces` advisory [GHSA-vfj7-8cjw-p6xm](https://github.com/advisories/GHSA-vfj7-8cjw-p6xm) through Stylelint's glob tooling; lint uses only the fixed repository CSS path, and this tooling is not part of the published site. Keep the full `npm audit` visible when reviewing dependency updates.
+CI blocks high-severity runtime dependency vulnerabilities. The full development audit currently reports the moderate `semver` advisory [GHSA-rfgr-cjwv-66j6](https://github.com/advisories/GHSA-rfgr-cjwv-66j6) through `peggy` 5.1.0, the parser generator `npm run kubb:sync` uses for the Planet Kubb Score gadget; it runs only on the notation's own grammar and is not part of the published site. Keep the full `npm audit` visible when reviewing dependency updates.
 
 The local `research/` directory stays gitignored and is excluded from this public repository. No open-source license has been selected. See [DEPLOY.md](DEPLOY.md) for delivery, infrastructure updates, and rollback.
 
