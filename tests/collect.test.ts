@@ -735,3 +735,15 @@ test('the publication log keeps every item its feed has carried', async () => {
   assert.equal(moved.items.length, 1, 'a different feed starts a new log');
   assert.equal(observationPath(second), 'data/observations/publications/example-com.json');
 });
+
+test('every stored GitHub and commit observation belongs to a repository some thing lists', async () => {
+  // The collector writes only the sources things name, so a file left behind by a removed or renamed
+  // source is never refreshed again. Remove it in the change that drops the source.
+  const { loadRegistry } = await import('../collection/load');
+  const { loadObservations } = await import('../collection/observations');
+  const listed = new Set(targets(await loadRegistry()).repositories.map((r) => r.repository.toLowerCase()));
+  const stale = (await loadObservations())
+    .filter((o) => (o.kind === 'github' || o.kind === 'commits') && !listed.has(o.repository.toLowerCase()))
+    .map((o) => `${o.kind} ${'repository' in o ? o.repository : ''}`);
+  assert.deepEqual(stale, []);
+});
