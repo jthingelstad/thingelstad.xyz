@@ -2,7 +2,7 @@
   "kind": "github",
   "repository": "jthingelstad/poapkings.com",
   "url": "https://github.com/jthingelstad/poapkings.com",
-  "observedAt": "2026-12-24T17:42:31.458Z",
+  "observedAt": "2026-12-25T17:43:26.009Z",
   "repositoryCreatedAt": "2026-02-05T04:14:14.000Z",
   "archived": false,
   "description": "Proof of Arena Push — the official website for the POAP KINGS Clash Royale clan (#J2RGCRVG). Eleventy static site on GitHub Pages.",
@@ -10,7 +10,7 @@
   "forks": 0,
   "languages": [
     { "name": "JavaScript", "bytes": 186010 },
-    { "name": "Nunjucks", "bytes": 85813 },
+    { "name": "Nunjucks", "bytes": 85794 },
     { "name": "CSS", "bytes": 81168 },
     { "name": "Shell", "bytes": 2409 },
     { "name": "Smarty", "bytes": 244 }
@@ -21,18 +21,18 @@
       "path": null,
       "branch": "main",
       "since": "2026-09-01T00:00:00.000Z",
-      "until": "2026-12-24T17:42:31.458Z",
-      "count": 126,
+      "until": "2026-12-25T17:43:26.009Z",
+      "count": 128,
       "complete": true,
       "months": [
         { "month": "2026-09", "count": 35 },
         { "month": "2026-10", "count": 11 },
         { "month": "2026-11", "count": 38 },
-        { "month": "2026-12", "count": 42 }
+        { "month": "2026-12", "count": 44 }
       ],
       "latestCommit": {
-        "date": "2026-12-24T14:23:48.000Z",
-        "url": "https://github.com/jthingelstad/poapkings.com/commit/c7391844371951929c321c0529c0ee1b2f5d7c64"
+        "date": "2026-12-25T00:29:04.000Z",
+        "url": "https://github.com/jthingelstad/poapkings.com/commit/6a21e3aae6b9bbed31dd3df47e92048b94e8138f"
       }
     }
   ]

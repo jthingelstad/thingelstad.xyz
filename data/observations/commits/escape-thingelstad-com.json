@@ -2,9 +2,10 @@
   "kind": "commits",
   "repository": "jthingelstad/escape.thingelstad.com",
   "url": "https://github.com/jthingelstad/escape.thingelstad.com",
-  "observedAt": "2026-12-24T17:42:31.458Z",
+  "observedAt": "2026-12-25T17:43:26.009Z",
   "branch": "main",
   "commits": [
+    {"sha":"3a6b3e05b839","date":"2026-12-25T00:31:54.000Z","subject":"Update room data.","by":"agent"},
     {"sha":"3f9a54909644","date":"2026-12-24T17:12:41.000Z","subject":"Say a coming trip's rooms are planned, and count them as they are played","by":"agent","agents":["claude"]},
     {"sha":"ab6a7461ca92","date":"2026-12-24T14:45:35.000Z","subject":"Keep the exported review count, and drop addresses of rooms that left","by":"agent","agents":["claude"]},
     {"sha":"8696001cc7c0","date":"2026-12-24T14:45:35.000Z","subject":"Do not let an empty Grist cell or a corrected name reach the site wrongly","by":"agent","agents":["claude"]},

@@ -2,9 +2,12 @@
   "kind": "commits",
   "repository": "jthingelstad/throwingwood-playdate",
   "url": "https://github.com/jthingelstad/throwingwood-playdate",
-  "observedAt": "2026-12-24T17:42:31.458Z",
+  "observedAt": "2026-12-25T17:43:26.009Z",
   "branch": "main",
   "commits": [
+    {"sha":"dff153bc7a8a","date":"2026-12-25T00:39:59.000Z","subject":"The linter keeps a repeat block's locals through its until condition","by":"agent","agents":["claude"]},
+    {"sha":"8e9639026cf0","date":"2026-12-25T00:39:59.000Z","subject":"The linter follows Lua's blocks when a name is reused","by":"agent","agents":["claude"]},
+    {"sha":"4470228f5dec","date":"2026-12-25T00:39:59.000Z","subject":"A linter and type checker for the game's Lua","by":"agent","agents":["claude"]},
     {"sha":"4711da0dd852","date":"2026-12-24T09:16:21.000Z","subject":"Say where the Simulator self-tests run now, and list every device module","by":"agent","agents":["claude"]},
     {"sha":"900920cccde8","date":"2026-12-22T17:19:51.000Z","subject":"The throw scene's list of fields has besideMax","by":"agent","agents":["claude"]},
     {"sha":"6e1d754050fe","date":"2026-12-22T17:19:51.000Z","subject":"Start the baseline at one end and work across","by":"agent","agents":["claude"]},

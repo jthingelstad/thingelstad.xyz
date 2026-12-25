@@ -2,9 +2,10 @@
   "kind": "commits",
   "repository": "jthingelstad/weekly.thingelstad.com",
   "url": "https://github.com/jthingelstad/weekly.thingelstad.com",
-  "observedAt": "2026-12-24T17:42:31.458Z",
+  "observedAt": "2026-12-25T17:43:26.009Z",
   "branch": "main",
   "commits": [
+    {"sha":"64264d8a6d53","date":"2026-12-24T19:19:32.000Z","subject":"Refresh librarian graph","by":"me"},
     {"sha":"fdc6bee2fe2e","date":"2026-12-24T17:12:45.000Z","subject":"Say when issues return during the winter break","by":"agent","agents":["claude"]},
     {"sha":"128e89f6341e","date":"2026-12-24T15:32:28.000Z","subject":"Refresh librarian graph","by":"me"},
     {"sha":"70a1a376167f","date":"2026-12-24T14:45:31.000Z","subject":"Keep a branch run started by hand out of the deploy queue","by":"agent","agents":["claude"]},

@@ -2,14 +2,14 @@
   "kind": "github",
   "repository": "jthingelstad/yvn-release-notes",
   "url": "https://github.com/jthingelstad/yvn-release-notes",
-  "observedAt": "2026-12-24T17:42:31.458Z",
+  "observedAt": "2026-12-25T17:43:26.009Z",
   "repositoryCreatedAt": "2026-10-07T10:00:44.000Z",
   "archived": false,
   "description": "Release Notes: a daily version-number email from Your Version Number; replies become the day's notes",
   "stars": 2,
   "forks": 0,
   "languages": [
-    { "name": "TypeScript", "bytes": 4044385 },
+    { "name": "TypeScript", "bytes": 4072172 },
     { "name": "JavaScript", "bytes": 152144 },
     { "name": "CSS", "bytes": 66550 },
     { "name": "Shell", "bytes": 25966 },
@@ -22,17 +22,17 @@
       "path": null,
       "branch": "main",
       "since": "2026-09-01T00:00:00.000Z",
-      "until": "2026-12-24T17:42:31.458Z",
+      "until": "2026-12-25T17:43:26.009Z",
       "count": 294,
       "complete": false,
       "months": [
-        { "month": "2026-10", "count": 155 },
+        { "month": "2026-10", "count": 151 },
         { "month": "2026-11", "count": 105 },
-        { "month": "2026-12", "count": 34 }
+        { "month": "2026-12", "count": 38 }
       ],
       "latestCommit": {
-        "date": "2026-12-24T17:10:45.000Z",
-        "url": "https://github.com/jthingelstad/yvn-release-notes/commit/5232ef9938a7c23b89ae92efae688119ebc8d74e"
+        "date": "2026-12-25T00:49:15.000Z",
+        "url": "https://github.com/jthingelstad/yvn-release-notes/commit/366835e374c79509d445ba6f76f0567bc9e40695"
       }
     }
   ]

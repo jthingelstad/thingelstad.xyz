@@ -2,8 +2,11 @@
   "kind": "publications",
   "url": "https://www.thingelstad.com/",
   "feed": "https://www.thingelstad.com/feed.json",
-  "observedAt": "2026-12-24T17:42:31.458Z",
+  "observedAt": "2026-12-25T17:43:26.009Z",
   "items": [
+    {"url":"https://www.thingelstad.com/2026/12/25/christmas-morning-with-an-astronaut.html","title":null,"excerpt":"Christmas morning with an astronaut LEGO.","date":"2026-12-25T15:12:00.000Z"},
+    {"url":"https://www.thingelstad.com/2026/12/24/completed-my-ferrari-f-lego.html","title":null,"excerpt":"Completed my Ferrari F1 LEGO!","date":"2026-12-25T05:14:28.000Z"},
+    {"url":"https://www.thingelstad.com/2026/12/24/merry-christmas.html","title":null,"excerpt":"Merry Christmas!","date":"2026-12-24T20:28:07.000Z"},
     {"url":"https://www.thingelstad.com/2026/12/23/things-good-candle-fundraiser-insights.html","title":"Things 4 Good 2026 Candle Fundraiser Insights","date":"2026-12-24T03:00:20.000Z"},
     {"url":"https://www.thingelstad.com/2026/12/23/things-good-candle-fundraiser-results.html","title":"Things 4 Good 2026 Candle Fundraiser Results","date":"2026-12-24T02:57:05.000Z"},
     {"url":"https://www.thingelstad.com/2026/12/22/time-to-queue-up-a.html","title":null,"excerpt":"Time to queue up a bunch of prompts for Claude Code to work on! Thanks Anthropic!","date":"2026-12-22T15:01:46.000Z"},
