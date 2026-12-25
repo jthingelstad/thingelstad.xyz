@@ -2,34 +2,34 @@
   "kind": "github",
   "repository": "jthingelstad/mb",
   "url": "https://github.com/jthingelstad/mb",
-  "observedAt": "2026-12-24T17:42:31.458Z",
+  "observedAt": "2026-12-25T17:43:26.009Z",
   "repositoryCreatedAt": "2026-03-01T20:48:59.000Z",
   "archived": false,
   "description": "Micro.blog CLI and local MCP server built for agents: structured output, composable commands, reviewable writes. brew install jthingelstad/tap/mb",
   "stars": 6,
   "forks": 1,
-  "languages": [{ "name": "Python", "bytes": 684791 }],
+  "languages": [{ "name": "Python", "bytes": 691784 }],
   "release": {
-    "name": "v2.4.1",
-    "date": "2026-12-24T17:15:48.000Z",
-    "url": "https://github.com/jthingelstad/mb/releases/tag/v2.4.1"
+    "name": "v2.5.0",
+    "date": "2026-12-24T18:35:08.000Z",
+    "url": "https://github.com/jthingelstad/mb/releases/tag/v2.5.0"
   },
   "activity": [
     {
       "path": null,
       "branch": "main",
       "since": "2026-09-01T00:00:00.000Z",
-      "until": "2026-12-24T17:42:31.458Z",
-      "count": 61,
+      "until": "2026-12-25T17:43:26.009Z",
+      "count": 62,
       "complete": true,
       "months": [
         { "month": "2026-10", "count": 37 },
         { "month": "2026-11", "count": 2 },
-        { "month": "2026-12", "count": 22 }
+        { "month": "2026-12", "count": 23 }
       ],
       "latestCommit": {
-        "date": "2026-12-24T17:36:27.000Z",
-        "url": "https://github.com/jthingelstad/mb/commit/f36b26a86e2c7dee5de40b576fbe70eee2800be8"
+        "date": "2026-12-24T18:35:00.000Z",
+        "url": "https://github.com/jthingelstad/mb/commit/76ab9f778b99ab968b9e346b30df343f1ac1fcf9"
       }
     }
   ]

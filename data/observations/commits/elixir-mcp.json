@@ -2,9 +2,10 @@
   "kind": "commits",
   "repository": "jthingelstad/elixir-mcp",
   "url": "https://github.com/jthingelstad/elixir-mcp",
-  "observedAt": "2026-12-24T17:42:31.458Z",
+  "observedAt": "2026-12-25T17:43:26.009Z",
   "branch": "main",
   "commits": [
+    {"sha":"bbc8d87895fe","date":"2026-12-25T00:31:45.000Z","subject":"The MCP door may run four environments, not two","by":"agent","agents":["claude"]},
     {"sha":"b2db0912535f","date":"2026-12-24T17:25:47.000Z","subject":"Pin the unread replay's receipt read at 27 days","by":"agent","agents":["claude"]},
     {"sha":"b9503a770ba6","date":"2026-12-24T17:25:47.000Z","subject":"Count recorded players whose battle log nobody has read in six hours","by":"agent","agents":["claude"]},
     {"sha":"848f80fda112","date":"2026-12-24T17:17:10.000Z","subject":"Blocks hide two clanmates from each other on the clan map","by":"agent","agents":["claude"],"paths":["packages/clan"]},

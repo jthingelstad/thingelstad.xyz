@@ -2,9 +2,11 @@
   "kind": "commits",
   "repository": "jthingelstad/librarian-thing",
   "url": "https://github.com/jthingelstad/librarian-thing",
-  "observedAt": "2026-12-24T17:42:31.458Z",
+  "observedAt": "2026-12-25T17:43:26.009Z",
   "branch": "main",
   "commits": [
+    {"sha":"26bc6ad54dfe","date":"2026-12-24T19:25:47.000Z","subject":"A corpus that cannot be packed loads as JSON and stops no deploy","by":"agent","agents":["claude"]},
+    {"sha":"360ae5e62e5c","date":"2026-12-24T19:25:47.000Z","subject":"Librarian: read the search vectors as binary on a cold start","by":"agent","agents":["claude"]},
     {"sha":"42adb1e2eab0","date":"2026-12-24T14:56:12.000Z","subject":"Thingy keeps five promises about chats and questions","by":"agent","agents":["claude"]},
     {"sha":"0efad9e224cf","date":"2026-12-24T14:52:23.000Z","subject":"A link whose label spans lines keeps its address","by":"agent","agents":["claude"]},
     {"sha":"03037067badf","date":"2026-12-24T14:52:23.000Z","subject":"An address keeps the brackets it opens","by":"agent","agents":["claude"]},

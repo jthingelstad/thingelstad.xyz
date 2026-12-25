@@ -2,14 +2,14 @@
   "kind": "github",
   "repository": "jthingelstad/roadsignmath-ios",
   "url": "https://github.com/jthingelstad/roadsignmath-ios",
-  "observedAt": "2026-12-24T17:42:31.458Z",
+  "observedAt": "2026-12-25T17:43:26.009Z",
   "repositoryCreatedAt": "2026-10-30T17:57:58.000Z",
   "archived": false,
   "description": "Road Sign Math for iPhone. Driving + Math = Fun.",
   "stars": 1,
   "forks": 0,
   "languages": [
-    { "name": "Swift", "bytes": 1020971 },
+    { "name": "Swift", "bytes": 1024540 },
     { "name": "Shell", "bytes": 6907 }
   ],
   "release": null,
@@ -18,7 +18,7 @@
       "path": null,
       "branch": "main",
       "since": "2026-09-01T00:00:00.000Z",
-      "until": "2026-12-24T17:42:31.458Z",
+      "until": "2026-12-25T17:43:26.009Z",
       "count": 70,
       "complete": true,
       "months": [

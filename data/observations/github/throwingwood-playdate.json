@@ -2,17 +2,17 @@
   "kind": "github",
   "repository": "jthingelstad/throwingwood-playdate",
   "url": "https://github.com/jthingelstad/throwingwood-playdate",
-  "observedAt": "2026-12-24T17:42:31.458Z",
+  "observedAt": "2026-12-25T17:43:26.009Z",
   "repositoryCreatedAt": "2026-11-13T14:42:56.000Z",
   "archived": false,
   "description": "Kubb: Throwing Wood for Playdate. Wind up and throw with the crank in solo matches, pass-and-play, and practice drills.",
   "stars": 1,
   "forks": 0,
   "languages": [
-    { "name": "Lua", "bytes": 2040411 },
-    { "name": "JavaScript", "bytes": 59031 },
+    { "name": "Lua", "bytes": 2043948 },
+    { "name": "JavaScript", "bytes": 81609 },
     { "name": "Python", "bytes": 40450 },
-    { "name": "Makefile", "bytes": 7487 },
+    { "name": "Makefile", "bytes": 8141 },
     { "name": "Shell", "bytes": 1742 }
   ],
   "release": null,
@@ -21,16 +21,16 @@
       "path": null,
       "branch": "main",
       "since": "2026-09-01T00:00:00.000Z",
-      "until": "2026-12-24T17:42:31.458Z",
+      "until": "2026-12-25T17:43:26.009Z",
       "count": 300,
       "complete": false,
       "months": [
-        { "month": "2026-11", "count": 234 },
-        { "month": "2026-12", "count": 66 }
+        { "month": "2026-11", "count": 231 },
+        { "month": "2026-12", "count": 69 }
       ],
       "latestCommit": {
-        "date": "2026-12-24T09:16:21.000Z",
-        "url": "https://github.com/jthingelstad/throwingwood-playdate/commit/4711da0dd852c08992379c3a45f41fc796d20fef"
+        "date": "2026-12-25T00:39:59.000Z",
+        "url": "https://github.com/jthingelstad/throwingwood-playdate/commit/dff153bc7a8a60dffe503c97348d065a68e92a09"
       }
     }
   ]

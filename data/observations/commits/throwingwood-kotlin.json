@@ -2,9 +2,11 @@
   "kind": "commits",
   "repository": "jthingelstad/throwingwood-kotlin",
   "url": "https://github.com/jthingelstad/throwingwood-kotlin",
-  "observedAt": "2026-12-24T17:42:31.458Z",
+  "observedAt": "2026-12-25T17:43:26.009Z",
   "branch": "main",
   "commits": [
+    {"sha":"1bdf845a52b5","date":"2026-12-25T15:01:44.000Z","subject":"The desktop game carries org.json 20260719","by":"agent","agents":["claude"]},
+    {"sha":"dc85295b4bc7","date":"2026-12-25T14:32:36.000Z","subject":"Lint and compiler warnings fail the build, and actions are pinned","by":"agent","agents":["claude"]},
     {"sha":"66044bda0b23","date":"2026-12-24T00:16:38.000Z","subject":"Show no amount for a gift of only an emote","by":"agent","agents":["claude"]},
     {"sha":"c85d1afedb06","date":"2026-12-24T00:11:15.000Z","subject":"Keep the gift test's catalog when the app's own request ends","by":"agent","agents":["claude"]},
     {"sha":"3e0a8060a3df","date":"2026-12-24T00:11:15.000Z","subject":"Say what is on screen when the gift card is not","by":"agent","agents":["claude"]},

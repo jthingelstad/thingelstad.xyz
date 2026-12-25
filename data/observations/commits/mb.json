@@ -2,9 +2,10 @@
   "kind": "commits",
   "repository": "jthingelstad/mb",
   "url": "https://github.com/jthingelstad/mb",
-  "observedAt": "2026-12-24T17:42:31.458Z",
+  "observedAt": "2026-12-25T17:43:26.009Z",
   "branch": "main",
   "commits": [
+    {"sha":"76ab9f778b99","date":"2026-12-24T18:35:00.000Z","subject":"Release mb 2.5.0","by":"agent","agents":["claude"]},
     {"sha":"f36b26a86e2c","date":"2026-12-24T17:36:27.000Z","subject":"Add an optional --source-hash guard to post edit and page edit","by":"agent","agents":["claude"]},
     {"sha":"eba3116cfe72","date":"2026-12-24T17:15:20.000Z","subject":"Release mb 2.4.1","by":"agent","agents":["claude"]},
     {"sha":"e344d5acbeec","date":"2026-12-24T14:42:10.000Z","subject":"Find new mentions by feed order, and take text and handles as given","by":"agent","agents":["claude"]},

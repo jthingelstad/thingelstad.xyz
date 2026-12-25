@@ -2,9 +2,11 @@
   "kind": "commits",
   "repository": "jthingelstad/homebrew-tap",
   "url": "https://github.com/jthingelstad/homebrew-tap",
-  "observedAt": "2026-12-24T17:42:31.458Z",
+  "observedAt": "2026-12-25T17:43:26.009Z",
   "branch": "main",
   "commits": [
+    {"sha":"9144f62ddd43","date":"2026-12-24T18:55:11.000Z","subject":"mb: add 2.5.0 bottle.","by":"me"},
+    {"sha":"6642e3890b90","date":"2026-12-24T18:54:42.000Z","subject":"mb 2.5.0","by":"agent","agents":["claude"]},
     {"sha":"ecff8faf7716","date":"2026-12-24T17:37:41.000Z","subject":"mb: add 2.4.1 bottle.","by":"me"},
     {"sha":"8177df42a069","date":"2026-12-24T17:37:03.000Z","subject":"mb 2.4.1","by":"agent","agents":["claude"]},
     {"sha":"e05741cffd49","date":"2026-12-24T13:22:38.000Z","subject":"mb: add 2.4.0 bottle.","by":"me"},
