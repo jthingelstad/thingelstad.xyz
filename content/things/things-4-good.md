@@ -80,7 +80,7 @@ artifacts:
     date: '2026-12-18'
     source: https://things4good.xyz/candles/
   - file: results-2026.png
-    title: 'We raised $10,020.'
+    title: 'The 2026 results: $10,020 raised'
     caption: 'The top of the 2026 page on December 25, 2026, under the label “2026 Results”. Four boxes hold $10,020 raised, up 2.5%, 345 candles, 110 orders and 4 organizations. Under them, “Where the candles were sold.” begins, with one bar in orange, blue and green over the start of a table. The menu reads Candles, Order, Impact, Numbers, Maker Night and FAQ, with the next sale’s dates, Nov 6–7, 2027.'
     date: '2026-12-25'
     source: https://things4good.xyz/2026/

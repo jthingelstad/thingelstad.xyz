@@ -36,7 +36,7 @@ artifacts:
     date: '2026-12-08'
     source: https://escape.thingelstad.com/stats/
   - file: how-we-did.png
-    title: 'How we did, when a room ran over'
+    title: 'How the team did, on a room that ran over'
     caption: 'A part of the page for Crazy Train, room 67, on December 25, 2026, under the heading “How We Did”. Three boxes: “3m 25s over”, the time result, with “Our average: 4m 10s left”; “8%”, time against the team’s other rooms, “More time left than in 8% of our other rooms”; and “Win”, with “We win 85% of our rooms”. The start of Related Rooms shows under them.'
     date: '2026-12-25'
     source: https://escape.thingelstad.com/room/2025-04-05/crazy-train/
