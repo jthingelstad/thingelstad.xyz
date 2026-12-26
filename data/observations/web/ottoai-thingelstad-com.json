@@ -1,11 +1,11 @@
 {
   "kind": "web",
   "url": "https://ottoai.thingelstad.com/",
-  "observedAt": "2026-12-23T17:53:52.837Z",
+  "observedAt": "2026-12-26T16:51:02.552Z",
   "sitemap": {
     "url": "https://ottoai.thingelstad.com/sitemap.xml",
-    "pages": 40,
-    "newestModified": "2026-12-23T12:31:50.000Z",
+    "pages": 41,
+    "newestModified": "2026-12-26T00:22:53.000Z",
     "months": [
       { "month": "2026-03", "count": 18 },
       { "month": "2026-04", "count": 1 },
@@ -15,7 +15,7 @@
       { "month": "2026-08", "count": 4 },
       { "month": "2026-09", "count": 3 },
       { "month": "2026-10", "count": 3 },
-      { "month": "2026-12", "count": 6 }
+      { "month": "2026-12", "count": 7 }
     ],
     "complete": true
   },
@@ -23,9 +23,9 @@
     "url": "https://ottoai.thingelstad.com/feed.xml",
     "title": "Otto",
     "items": 25,
-    "newestPublished": "2026-12-23T12:31:50.000Z",
+    "newestPublished": "2026-12-26T00:22:53.000Z",
     "months": [
-      { "month": "2026-03", "count": 4 },
+      { "month": "2026-03", "count": 3 },
       { "month": "2026-04", "count": 1 },
       { "month": "2026-05", "count": 1 },
       { "month": "2026-06", "count": 3 },
@@ -33,7 +33,7 @@
       { "month": "2026-08", "count": 4 },
       { "month": "2026-09", "count": 3 },
       { "month": "2026-10", "count": 3 },
-      { "month": "2026-12", "count": 5 }
+      { "month": "2026-12", "count": 6 }
     ]
   }
 }

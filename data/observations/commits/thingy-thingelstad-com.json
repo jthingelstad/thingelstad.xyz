@@ -2,9 +2,10 @@
   "kind": "commits",
   "repository": "jthingelstad/thingy.thingelstad.com",
   "url": "https://github.com/jthingelstad/thingy.thingelstad.com",
-  "observedAt": "2026-12-24T17:42:31.458Z",
+  "observedAt": "2026-12-26T16:51:02.552Z",
   "branch": "main",
   "commits": [
+    {"sha":"215fb2ba3f4d","date":"2026-12-26T12:29:24.000Z","subject":"Read the Librarian's contract from a checkout in the drift check","by":"agent","agents":["claude"]},
     {"sha":"a969c8934392","date":"2026-12-24T14:45:40.000Z","subject":"Say so when a rename or a delete fails","by":"agent","agents":["claude"]},
     {"sha":"f399540fe0d5","date":"2026-12-24T14:33:46.000Z","subject":"Keep one chat's or reader's words out of the next","by":"agent","agents":["claude"]},
     {"sha":"e9fdcc1b361b","date":"2026-12-24T14:31:48.000Z","subject":"Wait past the Librarian's slow notice before calling an answer quiet","by":"agent","agents":["claude"]},
