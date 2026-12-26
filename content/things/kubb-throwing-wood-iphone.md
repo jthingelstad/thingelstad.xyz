@@ -113,7 +113,7 @@ bundles:
     caption: 'The app’s entry on What’s new at throwingwood.com as it read on December 22, 2026, and two parts of the notes in the app’s repository as they stood on December 21, cut out of longer files.'
   - id: app-store-3-3
     title: '3.3 in the App Store'
-    caption: 'The app’s entry on What’s new at throwingwood.com as it read on December 25, 2026, the day after Apple released version 3.3.0.'
+    caption: 'Version 3.3.0 as Apple released it on December 24, 2026: the app’s entry on What’s new at throwingwood.com, and the What’s New text the App Store shows.'
 artifacts:
   - file: aim-clock.png
     bundle: review-pictures
@@ -426,6 +426,12 @@ artifacts:
     caption: 'Three entries on What’s new for December 24. Web 3.3.0 says Throwing Wood 3.3 is in the App Store for iPhone, iPad and Apple TV, and that 3.2 still plays online. iPhone 3.3.0 reads “On the App Store, build 1031, engine 3.3.4.” Four lines follow: Sign in with Apple, Kubb Stacking in the options for the Backyard or a pitch of your own, bots that send emotes with a throw that still counts when the connection drops, and “The Apple TV gets 3.3 too.” Friends on 3.2 can still join, but Kubb Stacking needs everyone on 3.3. Under them is Web 3.2.83.'
     date: '2026-12-25'
     source: https://throwingwood.com/changelog/#iphone-3.3.0
+  - file: app-store-3.3.0.md
+    bundle: app-store-3-3
+    title: 'The App Store’s What’s New for 3.3.0'
+    caption: 'Two fields cut from the file in the app’s repository that holds the words the App Store shows, as it stood at the tag for 3.3.0: What’s New in 3.3.0 for iPhone and iPad, 913 characters, and for Apple TV, 423. Each is marked approved by Jamie on December 23, 2026, as an agent drafted it at his request. The sections keep the file’s own headings, which still say 3.2.0, the version whose other words 3.3.0 kept.'
+    date: '2026-12-23'
+    source: https://github.com/jthingelstad/throwingwood-apple/blob/94665a79/docs/store/APP-STORE-TEXT.md
 ---
 
 Kubb: Throwing Wood for iPhone is the game Jamie began on the Playdate, made for a phone. It plays practice, a match against the computer, and matches on a shared pitch with friends, and a phone and a browser can play opposite sides of the same match. At the end of a match the score sheet is there in [Planet Kubb Notation](/things/planet-kubb-score/), with a rematch a button away.
@@ -476,7 +482,7 @@ Jamie’s words that night: “I pushed Throwing Wood 3.2 to App Store and it is
 
 On December 20 the project gained [a build for the Mac](#artifact-mac-3.3.0.md), the iPhone and iPad app through Mac Catalyst, played with a keyboard, a pointer or a controller ([the pull request](https://github.com/jthingelstad/throwingwood-apple/pull/354)). That evening version 3.3.0, build 962, on engine 3.3.0 with 3.2 beside it, went to testers on iPhone and iPad, Apple TV and Apple Vision Pro, and the Mac build went to internal testers ([the pull request](https://github.com/jthingelstad/throwingwood-apple/pull/372)). The next morning [work on the Vision Pro app was frozen](#artifact-vision-pro-frozen.md): it is no longer built, and its code stays ([the pull request](https://github.com/jthingelstad/throwingwood-apple/pull/387)).
 
-Apple released version 3.3.0, build 1031, on engine 3.3.4, on December 24 at about 5:20 in the morning, Central time, for iPhone, iPad and Apple TV ([the pull request](https://github.com/jthingelstad/throwingwood-web/pull/935)). The Vision Pro app stays at 3.2.0. [Version 3.3](#artifact-whats-new-3.3.0.png) has Sign in with Apple, to make a player in a tap or to link Apple to one that exists, and Kubb Stacking in the options for the Backyard or a pitch of a player’s own. Bots send emotes, and a throw made as the connection drops still counts when the player is back. A friend on 3.2 can still join, but Kubb Stacking needs everyone on 3.3. The two days before had gone to it: VoiceOver can throw in practice ([the pull request](https://github.com/jthingelstad/throwingwood-apple/pull/402)), and the app’s badge pictures come from the site ([the pull request](https://github.com/jthingelstad/throwingwood-apple/pull/413)).
+Apple released version 3.3.0, build 1031, on engine 3.3.4, on December 24 at about 5:20 in the morning, Central time, for iPhone, iPad and Apple TV ([the pull request](https://github.com/jthingelstad/throwingwood-web/pull/935)). The Vision Pro app stays at 3.2.0. [Version 3.3](#artifact-whats-new-3.3.0.png) has Sign in with Apple, to make a player in a tap or to link Apple to one that exists, and Kubb Stacking in the options for the Backyard or a pitch of a player’s own. Bots send emotes, and a throw made as the connection drops still counts when the player is back. A friend on 3.2 can still join, but Kubb Stacking needs everyone on 3.3. [The App Store’s What’s New](#artifact-app-store-3.3.0.md) was drafted by an agent at Jamie’s request, and he approved it on December 23. The two days before had gone to it: VoiceOver can throw in practice ([the pull request](https://github.com/jthingelstad/throwingwood-apple/pull/402)), and the app’s badge pictures come from the site ([the pull request](https://github.com/jthingelstad/throwingwood-apple/pull/413)).
 
 The same morning the app’s main branch became version 4.0, built until then on a branch of its own, for a beta in TestFlight ([the pull request](https://github.com/jthingelstad/throwingwood-apple/pull/468)). It follows [the web’s 4.0](/things/kubb-throwing-wood-web/#artifacts-version-4-0): the hand, the three game modes and the same languages, on engine 4.1. It has no target for the Vision Pro ([the pull request](https://github.com/jthingelstad/throwingwood-apple/pull/419)). The Mac build was readied for the App Store on that branch as well, with nothing sent to Apple ([the pull request](https://github.com/jthingelstad/throwingwood-apple/pull/439)).
 
