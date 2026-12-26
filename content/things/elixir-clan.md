@@ -34,7 +34,7 @@ sources:
 connections:
   - to: poap-kings
     label: runs the clans of
-    detail: POAP KINGS and its sister clans run on Elixir Clan for standing, the Elder band, and leader actions.
+    detail: POAP KINGS runs on Elixir Clan for standing, the Elder band, and leader actions.
     source: https://poapkings.com/elixir/
 ---
 
