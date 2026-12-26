@@ -1,3 +1,68 @@
+- id: kubb-throwing-wood-web-4-0-0
+  date: 2026-12-24
+  kind: milestone
+  title: 'Throwing Wood on the web 4.0.0: three more games, and a hand'
+  summary: 'The game on the web gains three games beside Kubb: Baseball Kubb, Speed Kubb and Power Kubb, which is a beta. Each has a place of its own and opens once a player has finished a game of Kubb. The throw is still three taps, now drawn as a hand that swings the baton, with a short lesson. Every game pays chips and has its own badges, and the game speaks seven languages. It carries engine 4.1.3.'
+  source: https://github.com/jthingelstad/throwingwood-web/pull/943
+  things:
+    - kubb-throwing-wood-web
+    - kubb-engine
+- id: kubb-throwing-wood-iphone-3-3-0
+  date: 2026-12-24
+  kind: milestone
+  title: 'Throwing Wood 3.3 in the App Store'
+  summary: 'Apple releases version 3.3.0, build 1031, on engine 3.3.4, for iPhone, iPad and Apple TV. It has Sign in with Apple and Kubb Stacking, bots send emotes, and a throw made as the connection drops still counts. The Vision Pro app stays at 3.2.0. The same morning the app’s main branch becomes version 4.0, for a beta in TestFlight.'
+  source: https://github.com/jthingelstad/throwingwood-web/pull/935
+  things:
+    - kubb-throwing-wood-iphone
+- id: mb-2-5-0
+  date: 2026-12-24
+  kind: milestone
+  title: 'mb 2.4.0, 2.4.1 and 2.5.0'
+  summary: 'Three releases in one day, out of a review of the whole tool. Version 2.4.0 edits posts kept under a blog’s former hostname and keeps a post’s categories through a content edit. Version 2.4.1 is fixes to the write commands. Version 2.5.0 adds --source-hash, so an edit can refuse to overwrite a change it has not seen.'
+  source: https://github.com/jthingelstad/mb/releases/tag/v2.5.0
+  things:
+    - mb
+- id: poap-kings-one-clan-on-elixir
+  date: 2026-12-24
+  kind: development
+  title: 'POAP KINGS: one clan, with its standings on Elixir'
+  summary: 'The clan’s site is brought in line with the clan as it is now. The pages for its sister clans, which were shut down, are gone, and so is the Discord agent. Season standings and honors move to the clan’s page on Elixir, the Elder rules read as the clan’s own do, and the sign-up form for the roster comes off the Setup page.'
+  source: https://github.com/jthingelstad/poapkings.com/pull/132
+  things:
+    - poap-kings
+- id: kubb-engine-4-1-0
+  date: 2026-12-23
+  kind: milestone
+  title: 'Kubb Engine 4.1.0: one hand for people and computers'
+  summary: 'The computer now times POWER and RELEASE on the same hand a person throws with, in ordinary Kubb. With the version held at 4.0, the change moved 32 of 35 golden games and four winners, so it is a new minor version, and a 4.1 match is shared only with 4.1. Three patches earlier the same day gave a client the hand’s three timed presses.'
+  source: https://github.com/jthingelstad/kubb-engine/pull/220
+  things:
+    - kubb-engine
+- id: things-4-good-2026-final
+  date: 2026-12-23
+  kind: milestone
+  title: 'Things 4 Good 2026: $10,020, and a page for every year'
+  summary: 'The 2026 count closes at $10,020 from 110 orders and 345 candles, the first year past $10,000, and six years come to $42,532 for 26 organizations. Online orders raised more than the sale at the house for the first time. The site is rebuilt around figures read from the family’s Grist document, with a page for each year and a chart of where the candles were sold.'
+  source: https://www.thingelstad.com/2026/12/23/things-good-candle-fundraiser-results.html
+  things:
+    - things-4-good
+- id: escaping-things-grist
+  date: 2026-12-23
+  kind: development
+  title: 'Escaping Things moves from Airtable to Grist'
+  summary: 'The team’s records, 435 of them with 106 photos, now live in a Grist document, compared with Airtable value by value. The site was built from both on the same day and all 1,499 files were identical. It is published by a job on a Mac of Jamie’s in place of a GitHub workflow, and Airtable stays untouched for a month.'
+  source: https://github.com/jthingelstad/escape.thingelstad.com/pull/41
+  things:
+    - escaping-things
+- id: kubb-engine-kubb-99
+  date: 2026-12-22
+  kind: development
+  title: 'Kubb Engine 4.0.8: Kubb 99, a race of up to eight'
+  summary: 'Speed Kubb gets a second game beside King Race, under the working title Kubb 99. Two to eight lanes race at once, and the kubbs a lane knocks down land on its rivals. Every order of the lanes’ actions gives one hash. The same day a game of Baseball Kubb can be six to nine innings, and the 3.x line gets 3.3.3 and 3.3.4.'
+  source: https://github.com/jthingelstad/kubb-engine/pull/199
+  things:
+    - kubb-engine
 - id: kubb-engine-4-0-0
   date: 2026-12-21
   kind: milestone
