@@ -2,9 +2,11 @@
   "kind": "commits",
   "repository": "jthingelstad/throwingwood-kotlin",
   "url": "https://github.com/jthingelstad/throwingwood-kotlin",
-  "observedAt": "2026-12-26T16:51:02.552Z",
+  "observedAt": "2026-12-27T17:22:29.770Z",
   "branch": "main",
   "commits": [
+    {"sha":"48bd1c301f2e","date":"2026-12-26T20:06:08.000Z","subject":"CI: unknown files still get the Macs, and an unchanged nightly skips","by":"agent","agents":["claude"]},
+    {"sha":"5a13c1490335","date":"2026-12-26T20:06:08.000Z","subject":"CI: run the Mac jobs after the merge, not on every pull request","by":"agent","agents":["claude"]},
     {"sha":"6bdfef178d3b","date":"2026-12-26T16:02:15.000Z","subject":"The apps carry engine 4.1 alone","by":"agent","agents":["claude"]},
     {"sha":"3046e7a2fbf4","date":"2026-12-26T15:37:59.000Z","subject":"Pin Baseball's test file to the web commit on engine 4.1.7","by":"agent","agents":["claude"]},
     {"sha":"7db550d79327","date":"2026-12-26T15:37:59.000Z","subject":"Engine 4.1.7: teammates take turns throwing the kubbs in","by":"agent","agents":["claude"]},
