@@ -2,18 +2,21 @@
   "kind": "github",
   "repository": "jthingelstad/kubb-engine",
   "url": "https://github.com/jthingelstad/kubb-engine",
-  "observedAt": "2026-12-26T16:51:02.552Z",
+  "observedAt": "2026-12-28T21:29:08.210Z",
   "repositoryCreatedAt": "2026-11-17T19:00:51.000Z",
   "archived": false,
   "description": "The Kubb Engine: Lua rules, throw physics, bots and Planet Kubb Notation behind Kubb: Throwing Wood on every platform, and Pitchside.",
   "stars": 1,
   "forks": 0,
   "languages": [
-    { "name": "Lua", "bytes": 4512790 },
-    { "name": "JavaScript", "bytes": 522082 },
+    { "name": "Lua", "bytes": 4592342 },
+    { "name": "JavaScript", "bytes": 587464 },
+    { "name": "C", "bytes": 454569 },
     { "name": "Python", "bytes": 57293 },
-    { "name": "Makefile", "bytes": 13546 },
+    { "name": "Makefile", "bytes": 15736 },
     { "name": "HTML", "bytes": 9142 },
+    { "name": "Shell", "bytes": 4171 },
+    { "name": "TypeScript", "bytes": 706 },
     { "name": "Smarty", "bytes": 219 }
   ],
   "release": null,
@@ -22,16 +25,13 @@
       "path": null,
       "branch": "main",
       "since": "2026-09-01T00:00:00.000Z",
-      "until": "2026-12-26T16:51:02.552Z",
+      "until": "2026-12-28T21:29:08.210Z",
       "count": 300,
       "complete": false,
-      "months": [
-        { "month": "2026-11", "count": 14 },
-        { "month": "2026-12", "count": 286 }
-      ],
+      "months": [{ "month": "2026-12", "count": 300 }],
       "latestCommit": {
-        "date": "2026-12-26T15:09:04.000Z",
-        "url": "https://github.com/jthingelstad/kubb-engine/commit/9bc7501ee8136cf2e6fd263e73683889917aaf90"
+        "date": "2026-12-28T06:29:14.000Z",
+        "url": "https://github.com/jthingelstad/kubb-engine/commit/f9528b7b5abfa41adf8d28b790432656cd1514ab"
       }
     }
   ]

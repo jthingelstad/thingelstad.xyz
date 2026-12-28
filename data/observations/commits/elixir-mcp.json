@@ -2,9 +2,11 @@
   "kind": "commits",
   "repository": "jthingelstad/elixir-mcp",
   "url": "https://github.com/jthingelstad/elixir-mcp",
-  "observedAt": "2026-12-27T17:22:29.770Z",
+  "observedAt": "2026-12-28T21:29:08.210Z",
   "branch": "main",
   "commits": [
+    {"sha":"b82eb26a3b32","date":"2026-12-28T00:58:46.000Z","subject":"Submits lock shared rows in one order","by":"agent","agents":["claude"]},
+    {"sha":"af396be92330","date":"2026-12-28T00:40:55.000Z","subject":"Badge art no longer deadlocks profile submits","by":"agent","agents":["claude"]},
     {"sha":"e8f150890bdf","date":"2026-12-27T00:20:19.000Z","subject":"Remove the Timeline guards that can no longer fire","by":"agent","agents":["claude"]},
     {"sha":"f64acdc8e51b","date":"2026-12-27T00:20:19.000Z","subject":"Name the day in the year card's \"before the mail day\" test","by":"agent","agents":["claude"]},
     {"sha":"bbc8d87895fe","date":"2026-12-25T00:31:45.000Z","subject":"The MCP door may run four environments, not two","by":"agent","agents":["claude"]},
