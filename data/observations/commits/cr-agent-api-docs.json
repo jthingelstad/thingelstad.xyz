@@ -2,9 +2,11 @@
   "kind": "commits",
   "repository": "jthingelstad/cr-agent-api-docs",
   "url": "https://github.com/jthingelstad/cr-agent-api-docs",
-  "observedAt": "2026-12-24T17:42:31.458Z",
+  "observedAt": "2026-12-28T21:29:08.210Z",
   "branch": "main",
   "commits": [
+    {"sha":"95d37ea5ab7a","date":"2026-12-28T01:00:15.000Z","subject":"Guard the corrected winner rule, trophyChange and periodLogs facts","by":"agent","agents":["claude"]},
+    {"sha":"3215ee05d2cb","date":"2026-12-28T00:51:00.000Z","subject":"One winner rule on every page, and a check that endpoints.json names real pages","by":"agent","agents":["claude"]},
     {"sha":"2168ce868b9f","date":"2026-12-24T14:15:56.000Z","subject":"War log clanScore is the going-in figure; battleTime has milliseconds","by":"agent","agents":["claude"]},
     {"sha":"57db1b24589c","date":"2026-12-24T11:18:15.000Z","subject":"Examples: invented tags and names in place of real players and clans","by":"agent","agents":["claude"]},
     {"sha":"4cef84a8d03e","date":"2026-12-24T11:06:33.000Z","subject":"Link validator: strip tags from a heading until none is left","by":"agent","agents":["claude"]},

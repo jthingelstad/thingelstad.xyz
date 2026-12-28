@@ -2,9 +2,10 @@
   "kind": "commits",
   "repository": "jthingelstad/elixir-mcp-collector",
   "url": "https://github.com/jthingelstad/elixir-mcp-collector",
-  "observedAt": "2026-12-24T17:42:31.458Z",
+  "observedAt": "2026-12-28T21:29:08.210Z",
   "branch": "main",
   "commits": [
+    {"sha":"f9c9b87e238b","date":"2026-12-28T00:58:39.000Z","subject":"Windows: start the collector again after an update","by":"agent","agents":["claude"]},
     {"sha":"d8ccd4bd0d47","date":"2026-12-24T15:17:37.000Z","subject":"Give the release download its own time limit","by":"agent","agents":["claude"]},
     {"sha":"637d9c715051","date":"2026-12-24T14:18:42.000Z","subject":"A refused lease or submit is reported as refused","by":"agent","agents":["claude"]},
     {"sha":"68b43fa7e42d","date":"2026-12-24T11:27:43.000Z","subject":"Build and test with Go 1.27","by":"agent","agents":["claude"]},

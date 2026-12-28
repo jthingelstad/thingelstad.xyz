@@ -2,9 +2,10 @@
   "kind": "commits",
   "repository": "jthingelstad/poapkings.com",
   "url": "https://github.com/jthingelstad/poapkings.com",
-  "observedAt": "2026-12-27T17:22:29.770Z",
+  "observedAt": "2026-12-28T21:29:08.210Z",
   "branch": "main",
   "commits": [
+    {"sha":"33afa7478b5c","date":"2026-12-28T00:15:55.000Z","subject":"Refresh Clash Royale data","by":"agent"},
     {"sha":"45c6ce3d48fc","date":"2026-12-27T00:15:37.000Z","subject":"Refresh Clash Royale data","by":"agent"},
     {"sha":"87ef72072d47","date":"2026-12-26T00:15:45.000Z","subject":"Refresh Clash Royale data","by":"agent"},
     {"sha":"6a21e3aae6b9","date":"2026-12-25T00:29:04.000Z","subject":"Drop Sunday Scrimmages from the members page","by":"agent","agents":["claude"]},

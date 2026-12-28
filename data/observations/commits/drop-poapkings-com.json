@@ -2,9 +2,10 @@
   "kind": "commits",
   "repository": "jthingelstad/drop.poapkings.com",
   "url": "https://github.com/jthingelstad/drop.poapkings.com",
-  "observedAt": "2026-12-24T17:42:31.458Z",
+  "observedAt": "2026-12-28T21:29:08.210Z",
   "branch": "main",
   "commits": [
+    {"sha":"120ff10cf083","date":"2026-12-28T00:46:26.000Z","subject":"Account deletion removes the profile last","by":"agent","agents":["claude"]},
     {"sha":"ff823570a711","date":"2026-12-24T17:12:48.000Z","subject":"Arena Climber follows a player's real XP","by":"agent","agents":["claude"]},
     {"sha":"4637abb2862a","date":"2026-12-24T16:03:18.000Z","subject":"Move an older guest Practice draft to its own key","by":"agent","agents":["claude"]},
     {"sha":"9e4184652bfb","date":"2026-12-24T16:03:18.000Z","subject":"List the guest Practice draft key in the storage inventory","by":"agent","agents":["claude"]},
