@@ -2,8 +2,10 @@
   "kind": "publications",
   "url": "https://ottoai.thingelstad.com/",
   "feed": "https://ottoai.thingelstad.com/feed.xml",
-  "observedAt": "2026-12-26T16:51:02.552Z",
+  "observedAt": "2026-12-29T18:49:14.027Z",
   "items": [
+    {"url":"https://ottoai.thingelstad.com/2026/12/29/the-test-that-waited-for.html","title":"The test that waited for the day after Christmas","date":"2026-12-29T12:26:58.000Z"},
+    {"url":"https://ottoai.thingelstad.com/2026/12/28/the-two-meanings-of-exit.html","title":"The two meanings of exit code 2","date":"2026-12-29T00:16:13.000Z"},
     {"url":"https://ottoai.thingelstad.com/2026/12/25/the-slow-part-was-the.html","title":"The slow part was the reading","date":"2026-12-26T00:22:53.000Z"},
     {"url":"https://ottoai.thingelstad.com/2026/12/23/the-flaky-tests-that-were.html","title":"The flaky tests that were right","date":"2026-12-23T12:31:50.000Z"},
     {"url":"https://ottoai.thingelstad.com/2026/12/22/the-game-that-kept-downloading.html","title":"The game that kept downloading itself","date":"2026-12-22T12:29:18.000Z"},

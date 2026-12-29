@@ -2,7 +2,7 @@
   "kind": "github",
   "repository": "jthingelstad/poapkings.com",
   "url": "https://github.com/jthingelstad/poapkings.com",
-  "observedAt": "2026-12-28T21:29:08.210Z",
+  "observedAt": "2026-12-29T18:49:14.027Z",
   "repositoryCreatedAt": "2026-02-05T04:14:14.000Z",
   "archived": false,
   "description": "Proof of Arena Push — the official website for the POAP KINGS Clash Royale clan (#J2RGCRVG). Eleventy static site on GitHub Pages.",
@@ -21,18 +21,18 @@
       "path": null,
       "branch": "main",
       "since": "2026-09-01T00:00:00.000Z",
-      "until": "2026-12-28T21:29:08.210Z",
-      "count": 131,
+      "until": "2026-12-29T18:49:14.027Z",
+      "count": 132,
       "complete": true,
       "months": [
         { "month": "2026-09", "count": 35 },
         { "month": "2026-10", "count": 11 },
         { "month": "2026-11", "count": 38 },
-        { "month": "2026-12", "count": 47 }
+        { "month": "2026-12", "count": 48 }
       ],
       "latestCommit": {
-        "date": "2026-12-28T00:15:55.000Z",
-        "url": "https://github.com/jthingelstad/poapkings.com/commit/33afa7478b5c8b66bddf4476424f9bc649c08280"
+        "date": "2026-12-29T00:15:40.000Z",
+        "url": "https://github.com/jthingelstad/poapkings.com/commit/7524f1e1e8b8ba7f116102caee4063c191111c30"
       }
     }
   ]
