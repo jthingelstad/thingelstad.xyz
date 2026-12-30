@@ -10,7 +10,10 @@ Jamie)".
 
 The daily collector already keeps the evidence current: activity, GitHub
 numbers, screenshots, page views. This job keeps the **record** current: what
-happened, in Thingy's words, with the **artifacts** the work left behind.
+happened, in Thingy's words, with the **artifacts** the work left behind. What
+happened is a **post** (since 2026-12-30): one file in `content/posts/<year>/`,
+with its own page at `/posts/<id>/`, that holds the moment's words and its
+artifacts together. The feed carries every post whole.
 
 **Artifacts come first.** Jamie, 2026-12-01: "artifacts are one of the things I
 really want to make sure are captured so please make sure that is emphasized."
@@ -39,7 +42,7 @@ date in the body of the newest merged pull request whose branch starts with
 `gh pr list --state merged --search "head:record/" --json number,headRefName,body,mergedAt --limit 20`,
 then take the newest whose `headRefName` starts with `record/` and whose body
 has a `Recorded through <YYYY-MM-DD>` line. If there is none, the window starts on the date of the newest commit that
-changed `content/things/` or `content/history/` by hand (skip `Collect
+changed `content/things/` or `content/posts/` by hand (skip `Collect
 observations` commits). The window ends now.
 
 ## Step 1: find the building
@@ -77,7 +80,7 @@ Also look at:
   only a public source.
 - **What Jamie published** in the window: the thingelstad.com MCP
   (`latest_content`, `search_archive` with voice `jamie`). A post or Weekly
-  Thing item about a thing is the best source for a history event. It is the
+  Thing item about a thing is the best source for a post here. It is the
   only kind of source for a quote.
 - **Repositories with work in the window that no record names**: those under
   `~/Projects` (by `origin/HEAD`), and Jamie's GitHub repositories pushed in the
@@ -88,12 +91,15 @@ Also look at:
 
 Most commits are not news. Keep what a reader of the thing's page would want to
 know: a version that changed what the thing does, a release, a launch, a
-milestone, a move, an ending.
+milestone, a move, an ending. Each of those moments is one post. Sort the
+window's building into moments before you go on: a release that touched two
+things is one post on both, and a patch the same day joins the release it
+patches.
 
 ## Step 2: the artifacts
 
-For every thing with building in the window, look for what the work left behind
-and add the best of it. Do this before you write a word of the record.
+For every moment in the window, look for what the work left behind and add the
+best of it to that moment's post. Do this before you write a word of the record.
 
 **Where they come from.**
 
@@ -118,9 +124,9 @@ and add the best of it. Do this before you write a word of the record.
 
 **What makes a good one.** It shows what the thing is or was at that moment. A
 reader learns something from it that the text does not say. Take the screen
-that changed, not every screen. Group pieces from one moment into a `bundle`,
-such as a release or a redesign with its before and after. Usually two to six
-pieces is the right number for a thing in a week.
+that changed, not every screen. Two to six pieces is the right number for a
+post, and eight is the most it may hold. The post is the group, so make no
+`bundle` for new work.
 
 **The rules, from `AGENTS.md`. The repository is public, so every committed file
 is published.**
@@ -136,15 +142,18 @@ is published.**
   - licensed stock art and third-party logos.
 - **Unclear origin.** Artwork or a drawing whose origin is unclear goes on the
   pull request for Jamie (Step 4), never straight in.
-- **The listing.** List each artifact under the thing's `artifacts` with:
-  - `file`, a stable name that is never renamed;
+- **The listing.** The file goes in `content/artifacts/<thing-id>/`, under the
+  thing it shows. List it under the post's `artifacts` with:
+  - `file`, as `<thing-id>/<file>`, a stable name that is never renamed;
   - `title`;
   - `caption`: what is visible, exactly, in Thingy's voice;
   - `date`: when it was made, by its source;
   - `source`: the public URL it came from;
   - a `preview` for a file a browser cannot show.
 
-  The folder holds exactly the listed files.
+  Each file is listed exactly once: in one post, or on its thing when no moment
+  fits it (a logo, a format description). The folder holds exactly the listed
+  files. Each gets a page of its own at `/artifacts/<thing-id>/<file>/`.
 
 - **Size.** Keep files reasonable. The build makes smaller copies of images, but
   the browser tests hold each page to an image budget. A PNG over about 1.5 MB
@@ -156,19 +165,41 @@ is published.**
 few or no artifacts. Prefer an active one, then one Jamie mentioned lately.
 Look for artifacts in its public history: old pull requests, `docs/`, the
 Wayback captures the collector found, and posts Jamie wrote about it. Add what
-holds up. Over a year that fills in the older pages.
+holds up, to the post of its moment where there is one and to the thing where
+there is none. Over a year that fills in the older pages.
+
+**And moves one older bundle into its post.** Bundles were how artifacts stood
+together before posts could hold them. Pick one bundle on one thing whose
+artifacts belong to a moment that has a post. Move its entries from the thing's
+`artifacts` to the post's, with `file` now `<thing-id>/<file>`, take the bundle
+off the thing, and add `<thing-id>/<bundle-id>` to the post's `bundles`, which
+keeps `#artifacts-<bundle-id>` landing on it. The files do not move. A bundle
+that tells of no one moment stays where it is. When the last bundle of a thing
+goes, its remaining artifacts name no `bundle`.
 
 ## Step 3: write the record
 
 For each thing with building in the window:
 
-- **History events** in `content/history/<year>.yaml`, one per meaningful step
-  (`kind` is one of `launch`, `milestone`, `retirement`, `archive` or
-  `development`, the list in `collection/schema.ts`; a release or a move is a
-  `milestone`). Each has a source
-  link, a date at its source's precision, and every thing it involves. **Never
-  date an event later than yesterday.** The browser test refuses a sitemap
-  `lastmod` in the future (see #179).
+- **A post for each moment**, `content/posts/<year>/<id>.md`, with the year of
+  its `date`. The id is its address for good, so never rename one. Front matter:
+  - `date`, at its source's precision. **Never later than yesterday.** The
+    browser test refuses a sitemap `lastmod` in the future (see #179);
+  - `kind`, one of `launch`, `milestone`, `retirement`, `archive` or
+    `development`, the list in `collection/schema.ts`; a release or a move is a
+    `milestone`;
+  - `title` and `summary`. With a body, the summary is the one or two sentences
+    that open the page, at most 200 characters;
+  - `source`, one public link;
+  - `things`, every thing it touched, the main one first;
+  - `artifacts`, from Step 2.
+- **The post's body**, after the front matter, when there is more to say than
+  the summary does: what changed, how it works, what it replaced. Up to about
+  2,500 characters, in Markdown with `##` headings when it has parts. A picture
+  stands where the text speaks of it, as `![](<file>)` alone on a line, and two
+  such lines together stand side by side. What the body does not place follows
+  it. Many posts stay a title and a summary, and that is right for a small
+  moment: never pad one.
 - **The record itself** (`content/things/<id>.md`): the summary when what the
   thing does changed, versions and releases where the record keeps them,
   `story.engineering` lines for a real technique, new `connections` with
@@ -177,11 +208,11 @@ For each thing with building in the window:
 - **The story is not a changelog** (Jamie, 2026-12-30: "These pages are
   getting huge aren't they?", after three Throwing Wood stories reached
   20,000 characters in six weeks, a paragraph a release). A release is a
-  history event and its artifacts, and by default the story does not change.
+  post, and by default the thing's record does not change at all.
   The story tells the idea and its turns: a new job for the thing, a new
   platform, a change of approach, an ending. When the building is a turn,
   rewrite the passage it belongs in, and say it in a sentence or two with a
-  link to the artifact or bundle (`#artifacts-<bundle-id>`) that shows it.
+  link to the post that tells it (`/posts/<id>/`).
   Do not add a paragraph at the end for each run. The same holds for the
   summary, which says what the thing is and does today and is no list of
   "Since version" clauses, and for `story.engineering`, which has a line for
@@ -227,11 +258,11 @@ another one.
    The exception is a test that uses a real thing as its example of having
    nothing, such as no artifacts. It never keeps that thing from being recorded:
    make the test use a copy of a record instead, and say so in the pull request.
-2. Commit with `git add <paths>`, in a few commits worth reading (artifacts and
-   records, then history). Push. Open the pull request with a title like
+2. Commit with `git add <paths>`, in a few commits worth reading (posts with
+   their artifacts, then records, then the older work). Push. Open the pull request with a title like
    `Record the building through <Month D>`. The body must contain:
    - the line `Recorded through <YYYY-MM-DD>` (the next run reads it);
-   - a table of things: events added, artifacts added, what was held;
+   - a table of things: posts added, artifacts added, what was held;
    - the sources.
 3. When the checks pass: `gh pr merge <n> --rebase --delete-branch`. Confirm the
    state is `MERGED`. The push to `main` deploys.
@@ -242,7 +273,7 @@ another one.
    on `main` with no changes (`git -C ~/Projects/thingelstad.com/thingelstad.xyz pull --ff-only`).
    Otherwise leave it and say so.
 
-A window with nothing worth recording still runs the older-thing artifacts step.
+A window with nothing worth recording still runs the older work of Step 2.
 If even that finds nothing, open no pull request and say so.
 
 ## Step 6: the record doc
@@ -262,11 +293,12 @@ Never create a second doc, rename it, or change anyone's edits or comments.
    that starts "The record job keeps", so the newest run is first.
 4. The section:
    - a heading, `## <Weekday> <Month D>`, and one sentence that gives the run's
-     result in numbers (things recorded, events, artifacts, items held), linking
+     result in numbers (things recorded, posts, artifacts, items held), linking
      the merged pull request;
    - a table with one row per thing and the columns Thing (linked to its page),
-     What was recorded, Artifacts added and Held for Jamie. Link each artifact to
-     its anchor on the live site (`https://thingelstad.xyz/things/<id>/#artifact-<file>`);
+     What was recorded, Artifacts added and Held for Jamie. Link each post to its
+     page (`https://thingelstad.xyz/posts/<id>/`) and each artifact to its own
+     (`https://thingelstad.xyz/artifacts/<thing-id>/<file>/`);
    - **Waiting for Jamie**: each held item in one line with your recommendation,
      and the held pull request;
    - **Could not read**: only if something failed.
