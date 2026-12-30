@@ -174,6 +174,21 @@ For each thing with building in the window:
   `story.engineering` lines for a real technique, new `connections` with
   sources, and new `sources`. Change only what the evidence supports. Keep
   every anchor and artifact `file` name.
+- **The story is not a changelog** (Jamie, 2026-12-30: "These pages are
+  getting huge aren't they?", after three Throwing Wood stories reached
+  20,000 characters in six weeks, a paragraph a release). A release is a
+  history event and its artifacts, and by default the story does not change.
+  The story tells the idea and its turns: a new job for the thing, a new
+  platform, a change of approach, an ending. When the building is a turn,
+  rewrite the passage it belongs in, and say it in a sentence or two with a
+  link to the artifact or bundle (`#artifacts-<bundle-id>`) that shows it.
+  Do not add a paragraph at the end for each run. The same holds for the
+  summary, which says what the thing is and does today and is no list of
+  "Since version" clauses, and for `story.engineering`, which has a line for
+  a technique and replaces it when the technique changes. A story over about
+  8,000 characters is a sign to tighten before adding: fold older releases
+  into the turn they belong to. Never drop or reword a quotation of Jamie's
+  while doing so.
 
 Write in Thingy's register (`docs/THINGY.md`): specific, with a kept detail;
 third person; no superlatives, no marketing. Jamie's views appear only as
