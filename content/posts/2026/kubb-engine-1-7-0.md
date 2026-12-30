@@ -7,4 +7,10 @@ source: https://github.com/jthingelstad/kubb-engine/pull/85
 things:
   - kubb-engine
   - kubb-throwing-wood-web
+artifacts:
+  - file: kubb-engine/security-1.7.0.md
+    title: Security and trust
+    caption: 'What the engine believes, what it checks and what it cannot check in an online match: who it trusts, an action from another player, a state it is offered, a snapshot or replay from outside, the blind throw to go, the caps, and what the engine cannot do.'
+    date: '2026-11-28'
+    source: https://github.com/jthingelstad/kubb-engine/blob/v1.7.0/docs/SECURITY.md
 ---
