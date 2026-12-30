@@ -2,9 +2,12 @@
   "kind": "commits",
   "repository": "jthingelstad/yvn-release-notes",
   "url": "https://github.com/jthingelstad/yvn-release-notes",
-  "observedAt": "2026-12-25T17:43:26.009Z",
+  "observedAt": "2026-12-30T18:26:14.885Z",
   "branch": "main",
   "commits": [
+    {"sha":"4f50af3e9e70","date":"2026-12-30T15:15:56.000Z","subject":"Changelog 0.0.62: every icon for everyone, and iPhone Duo fixes","by":"agent","agents":["claude"]},
+    {"sha":"b958396e7185","date":"2026-12-30T01:38:35.000Z","subject":"Changelog: signing up from an app","by":"agent","agents":["claude"]},
+    {"sha":"961a277c13e5","date":"2026-12-30T01:38:35.000Z","subject":"Let someone new sign up from the app","by":"agent","agents":["claude"]},
     {"sha":"366835e374c7","date":"2026-12-25T00:49:15.000Z","subject":"A forwarded email that opens like a header keeps those lines","by":"agent","agents":["claude"]},
     {"sha":"5a21a136f977","date":"2026-12-25T00:49:15.000Z","subject":"A forwarded link is never opened, whatever an edit calls it","by":"agent","agents":["claude"]},
     {"sha":"f234e50e1984","date":"2026-12-25T00:49:15.000Z","subject":"A forwarded email's words are the note, under whose they are","by":"agent","agents":["claude"]},

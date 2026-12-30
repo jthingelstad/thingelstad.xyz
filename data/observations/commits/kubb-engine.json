@@ -2,9 +2,10 @@
   "kind": "commits",
   "repository": "jthingelstad/kubb-engine",
   "url": "https://github.com/jthingelstad/kubb-engine",
-  "observedAt": "2026-12-28T21:29:08.210Z",
+  "observedAt": "2026-12-30T18:26:14.885Z",
   "branch": "main",
   "commits": [
+    {"sha":"af071127a3c3","date":"2026-12-30T00:14:36.000Z","subject":"4.3.5: the C recovers crowded throws as the Lua does, and a refused save leaves the match as it was","by":"agent","agents":["claude"]},
     {"sha":"f9528b7b5abf","date":"2026-12-28T06:29:14.000Z","subject":"Say how the Playdate carries a mode","by":"agent","agents":["claude"]},
     {"sha":"82b9bc356038","date":"2026-12-28T03:01:37.000Z","subject":"4.3.4: reuse flight solves, collision geometry and JSON storage, streamline saves","by":"agent"},
     {"sha":"4c597d3cc59c","date":"2026-12-28T01:53:07.000Z","subject":"4.3.3: settle lanes directly, free imported sources and recover crowded playbacks","by":"agent"},

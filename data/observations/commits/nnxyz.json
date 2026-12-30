@@ -2,9 +2,10 @@
   "kind": "commits",
   "repository": "jthingelstad/nnxyz",
   "url": "https://github.com/jthingelstad/nnxyz",
-  "observedAt": "2026-12-24T17:42:31.458Z",
+  "observedAt": "2026-12-30T18:26:14.885Z",
   "branch": "main",
   "commits": [
+    {"sha":"9caff6a875ab","date":"2026-12-30T12:32:34.000Z","subject":"Name the search script Vite 8.4.6 builds in the content policy","by":"agent","agents":["claude"]},
     {"sha":"60baf8803818","date":"2026-12-24T14:04:31.000Z","subject":"Count only nnxyz's own inks in the catalogue","by":"agent","agents":["claude"]},
     {"sha":"8743b8e8b7ab","date":"2026-12-24T11:39:15.000Z","subject":"Read inline scripts with an HTML parser","by":"agent","agents":["claude"]},
     {"sha":"ef912c80ca22","date":"2026-12-24T11:39:15.000Z","subject":"Send a Content-Security-Policy","by":"agent","agents":["claude"]},
