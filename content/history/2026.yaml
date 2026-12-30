@@ -1,3 +1,67 @@
+- id: kubb-throwing-wood-4-0-0
+  date: 2026-12-28
+  kind: milestone
+  title: 'Kubb: Throwing Wood 4.0.0 on the Playdate: Baseball Kubb, and physics in C'
+  summary: 'Version 4.0.0, build 32, on engine 4.3.4, becomes the download on the Playdate games site. It plays Baseball Kubb against the Playdate for six to nine innings and can turn on Kubb Stacking. The engine’s physics in C is compiled for the Playdate, so a throw that took ten seconds to come to rest takes two or three. A dot shows where a drilled kubb will land, and a match begun on 3.2.0 cannot be resumed.'
+  source: https://github.com/jthingelstad/playdate.thingelstad.xyz/pull/20
+  things:
+    - kubb-throwing-wood
+- id: kubb-throwing-wood-iphone-metal
+  date: 2026-12-27
+  kind: development
+  title: 'Metal draws the pitch in the Apple apps'
+  summary: 'The pitch on iPhone, iPad, Mac and Apple TV is drawn by Metal, through one painter that the old Core Graphics renderer also takes, and a test compares the two pixel by pixel. The same day the app took the engine’s physics in C. Measured on an iPhone 16 Pro the next day, a whole game against a bot used 8.4 percent of the battery an hour with Metal and 16.5 with the old renderer.'
+  source: https://github.com/jthingelstad/throwingwood-apple/pull/558
+  things:
+    - kubb-throwing-wood-iphone
+- id: kubb-throwing-wood-web-pitch-server-plays
+  date: 2026-12-27
+  kind: milestone
+  title: 'The pitch server plays the match'
+  summary: 'Until now the browser of whoever threw decided each throw. From version 4.0.28 a shared match on engine 4.2 or later runs on the pitch server, which plays the computers, keeps the clock and decides the result, so no player’s phone does everyone’s work. The same day a signed-in player got a Backyard, a pitch with their name on it, and from 4.0.30 a pitch plays every mode, with up to twelve players in Kubb 99 and King Race.'
+  source: https://github.com/jthingelstad/throwingwood-web/pull/1012
+  things:
+    - kubb-throwing-wood-web
+- id: kubb-engine-4-3-0
+  date: 2026-12-27
+  kind: milestone
+  title: 'Kubb Engine 4.3.0: a match on a server, and twelve on a pitch'
+  summary: 'Version 4.2.0 lets one session on a server play a whole match, with every computer, every landing and the clock, and lands a kubb sent in Kubb 99 when it is due, not after the player’s next baton. Version 4.3.0, two hours later, lets a pitch play any mode, with teams of up to six a side in Baseball Kubb and Power Kubb and up to twelve lanes in Kubb 99 and King Race, and both sides throw to go after one count of 3, 2, 1.'
+  source: https://github.com/jthingelstad/kubb-engine/pull/240
+  things:
+    - kubb-engine
+- id: kubb-engine-physics-in-c
+  date: 2026-12-27
+  kind: milestone
+  title: 'Kubb Engine 4.1.8: the physics in C'
+  summary: 'The world’s step, nearly all of what a throw costs, is now also in C, written out from the Lua by a tool, so the Lua stays the one source. A client that builds the C gets the same throws, to the last bit, in about a tenth of the time, and no golden hash moves. As WebAssembly the engine’s own module takes the place of wasmoon, and the physics of a whole game runs 12 to 23 times faster.'
+  source: https://github.com/jthingelstad/kubb-engine/pull/236
+  things:
+    - kubb-engine
+- id: kubb-throwing-wood-iphone-4-0-testers
+  date: 2026-12-26
+  kind: development
+  title: 'Version 4.0 goes to outside testers'
+  summary: 'Build 1038 of version 4.0.0 is sent for Beta App Review early in the morning, for iPhone and iPad, Apple TV and the Mac. It is the first 4.0 for outside testers, with the three game modes and the hand. Build 1041 follows at noon.'
+  source: https://github.com/jthingelstad/throwingwood-apple/blob/5686dbca/docs/DISTRIBUTION.md
+  things:
+    - kubb-throwing-wood-iphone
+- id: kubb-throwing-wood-android-preview-4
+  date: 2026-12-26
+  kind: development
+  title: 'Preview 4 for Android, the first of version 4.0'
+  summary: 'The fourth preview is version 4.0.0, build 5, an APK of 39.9 MB that installs over Preview 3. It has Baseball Kubb, Power Kubb and Speed Kubb beside Kubb, Kubb 99 for one to eight people on a pitch, the hand that swings the baton, and seven languages.'
+  source: https://github.com/jthingelstad/throwingwood-kotlin/releases/tag/v4.0.0-preview.4
+  things:
+    - kubb-throwing-wood-android
+- id: kubb-throwing-wood-web-kubb-99-on-a-pitch
+  date: 2026-12-25
+  kind: development
+  title: 'Guests play every mode, and Kubb 99 takes a pitch'
+  summary: 'A day after 4.0.0, a guest with no account can play every mode with friends, and Kubb 99 is played on a shared pitch by one to eight people, with computers in the other lanes. The same day the game and its backend moved to TypeScript.'
+  source: https://github.com/jthingelstad/throwingwood-web/pull/973
+  things:
+    - kubb-throwing-wood-web
 - id: kubb-throwing-wood-web-4-0-0
   date: 2026-12-24
   kind: milestone
