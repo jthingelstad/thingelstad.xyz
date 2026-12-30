@@ -1,6 +1,6 @@
 // The sitemap's <lastmod> for every page: when the page's content last really changed, never when it was built.
 // A thing's page changes when its record or artifacts change (the newest commit touching content/things/<id>.md
-// or content/artifacts/<id>/), when a post about it is dated, and when its newest evidence is (the
+// or content/artifacts/<id>/), when a post about it is dated or edited, and when its newest evidence is (the
 // latest commit, publication or page change the page shows). A page that lists things (the front page, /things/,
 // search, /years/, /artifacts/) changed when the newest of them did, or when its own file did (featured.yaml,
 // topics.yaml). A year's page changed with its posts, its things and its newest activity.
@@ -67,6 +67,8 @@ export function sitemapEntries(model: SiteModel, fileDate: FileDate): SitemapEnt
   const interviewFileDates = new Map(
     model.interviews.map((item) => [item.id, fileDate(`content/interviews/${item.id}.md`)])
   );
+  const postFile = ({ id, date }: { id: string; date: string }) =>
+    fileDate(`content/posts/${date.slice(0, 4)}/${id}.md`);
   const thingDates = new Map(
     model.things.map((thing) => [
       thing.id,
@@ -74,7 +76,7 @@ export function sitemapEntries(model: SiteModel, fileDate: FileDate): SitemapEnt
         fileDate(`content/things/${thing.id}.md`),
         fileDate(`content/artifacts/${thing.id}`),
         thing.latest?.date,
-        ...thing.posts.map((post) => post.date),
+        ...thing.posts.flatMap((post) => [post.date, postFile(post)]),
         ...thing.stories.map((story) => storyFileDates.get(story.id)),
         ...thing.interviews.map((item) => interviewFileDates.get(item.id))
       ])
@@ -110,8 +112,6 @@ export function sitemapEntries(model: SiteModel, fileDate: FileDate): SitemapEnt
       ...item.cast.map((thing) => fileDate(`content/things/${thing.id}.md`))
     ])
   }));
-  const postFile = ({ id, date }: { id: string; date: string }) =>
-    fileDate(`content/posts/${date.slice(0, 4)}/${id}.md`);
   const pages: [string, string | null][] = [
     ['/', latest([allThings, allStories, fileDate('content/featured.yaml')])],
     ['/things/', latest([allThings, fileDate('content/topics.yaml')])],
@@ -122,12 +122,13 @@ export function sitemapEntries(model: SiteModel, fileDate: FileDate): SitemapEnt
       ? [
           [
             '/artifacts/',
-            latest(
-              model.artifactSets.flatMap(({ thing }) => [
+            latest([
+              fileDate('content/posts'),
+              ...model.artifactSets.flatMap(({ thing }) => [
                 fileDate(`content/artifacts/${thing.id}`),
                 fileDate(`content/things/${thing.id}.md`)
               ])
-            )
+            ])
           ] as [string, string | null]
         ]
       : []),

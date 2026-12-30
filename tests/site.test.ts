@@ -1230,6 +1230,19 @@ test('every sitemap page carries the date its content last changed, never the bu
   assert.equal(lastmod('/stories/weekly-thing-tools/'), '2099-01-01T00:00:00Z');
   assert.equal(lastmod('/stories/'), '2099-01-01T00:00:00Z');
   assert.equal(lastmod('/'), '2099-01-01T00:00:00Z', 'the front page shows the story cards');
+  // A post's file holds its artifacts' titles and captions, so an edit to it dates every page that shows them.
+  const post = model.posts.find((item) => item.id === 'kubb-throwing-wood-web-4-0-0')!;
+  const edited = `content/posts/2026/${post.id}.md`;
+  const after = sitemapEntries(model, (path) => (edited.startsWith(path) ? '2098-01-01T00:00:00Z' : fileDate(path)));
+  for (const page of [
+    post.page,
+    '/artifacts/kubb-throwing-wood-web/the-hand.png/',
+    '/things/kubb-throwing-wood-web/',
+    '/things/kubb-throwing-wood-web/all-artifacts/',
+    '/things/kubb-engine/',
+    '/artifacts/'
+  ])
+    assert.equal(after.find((entry) => entry.loc === `${siteUrl}${page}`)?.lastmod, '2098-01-01T00:00:00Z', page);
   // An interview is dated by its own file and its cast's record files, never by the cast's stories, events or
   // evidence: none of that is on its page. Weekly Thing is in the cast, and its story file is newer.
   const interview = model.interviews.find((item) => item.cast.some((thing) => thing.id === 'weekly-thing'))!;
