@@ -12,7 +12,7 @@ permalink: /
 </section>
 {% from "macros.njk" import shelf, artifactFigure, thingyHead %}
 {% set latest = site.interviews[0] %}
-{% set latestYear = site.lately[0].event.date.slice(0, 4) if site.lately.length %}
+{% set latestYear = site.lately[0].date.slice(0, 4) if site.lately.length %}
 <nav class="jumps" aria-label="On this page">
   {% if site.featured.length %}<a href="#featured">Featured</a>{% endif %}
   {% if site.words.length %}<a href="#words">In his words</a>{% endif %}
@@ -62,15 +62,15 @@ permalink: /
 {% endif %}
 {% if site.artifactSets.length %}
 {% call shelf("artifacts", "Artifacts", site.artifactTotal + " things kept along the way, from " + (site.artifactSets | length) + " of the projects.", 260, "/artifacts/", "All artifacts") %}
-  {% for set in site.artifactShelf %}{{ artifactFigure(set.thing, set.picks[0], 260) }}{% endfor %}
+  {% for set in site.artifactShelf %}{{ artifactFigure(set.picks[0], 260) }}{% endfor %}
 {% endcall %}
 {% endif %}
 {% if site.lately.length %}
 {% call shelf("lately", "Lately", null, 280, "/years/" + latestYear + "/", "All of " + latestYear) %}
   {% for item in site.lately %}
-  <a class="lately-card" href="{{ item.event | eventPage }}">
-    <time class="meta" datetime="{{ item.event.date }}">{{ item.event.date | date }}</time>
-    <h3>{{ item.event.title }}</h3>
+  <a class="lately-card" href="{{ item.page }}">
+    <time class="meta" datetime="{{ item.date }}">{{ item.date | date }}</time>
+    <h3>{{ item.title }}</h3>
     {% if item.things.length %}<span class="tag">{{ item.things[0].title }}</span>{% endif %}
   </a>
   {% endfor %}

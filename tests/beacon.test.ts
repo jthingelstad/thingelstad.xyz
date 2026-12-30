@@ -134,7 +134,7 @@ test('later observations count on from the last finalized epoch, once each, with
 });
 
 test('the collector observes things with validators, and skips them when told to', async () => {
-  const registry: Registry = { things: [node], topics: [], history: [], featured: [], stories: [], interviews: [] };
+  const registry: Registry = { things: [node], topics: [], posts: [], featured: [], stories: [], interviews: [] };
   const options = {
     registry,
     git: null,

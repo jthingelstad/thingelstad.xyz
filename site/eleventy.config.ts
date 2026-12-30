@@ -2,8 +2,7 @@
 // collection/site.ts. Run with tsx (`npm run site:build`) so the TypeScript modules load.
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
-import markdownIt from 'markdown-it';
-import { formatDate, reach, screenshotAsset, type SiteModel } from '../collection/site';
+import { formatDate, longDate, reach, screenshotAsset, type SiteModel } from '../collection/site';
 import { sparkline } from '../collection/charts';
 import type { MonthCount, ScreenshotObservation } from '../collection/schema';
 import { activitySummary, localDay, whoBar, yearColumns } from '../collection/activity';
@@ -16,9 +15,9 @@ import { writeImages } from '../collection/image-files';
 import { loadRegistry } from '../collection/load';
 import { loadObservations } from '../collection/observations';
 import { buildSiteModel } from '../collection/site';
-import { eventPage, weekPage } from '../collection/years';
-
-const markdown = markdownIt({ html: false, linkify: true, typographer: true });
+import { weekPage } from '../collection/years';
+import { markdown, renderDocument } from '../collection/markdown';
+import { sourceLabel, type SiteArtifact } from '../collection/posts';
 
 // Eleventy ships JSDoc types, not declarations; this is the slice of its config API the site uses.
 type EleventyConfig = {
@@ -127,7 +126,23 @@ export default function (eleventyConfig: EleventyConfig) {
   eleventyConfig.addFilter('sparkline', (months: MonthCount[], label: string, variant?: string) =>
     sparkline(months, label, variant)
   );
-  eleventyConfig.addFilter('eventPage', eventPage);
+  // A date in full, on a post's own page and an artifact's; and without its year, in a list headed by one.
+  eleventyConfig.addFilter('longDate', (value: string) => longDate(value));
+  eleventyConfig.addFilter('dayMonth', (value: string) =>
+    value.length === 4 ? value : formatDate(value).replace(/, \d{4}$/, '')
+  );
+  eleventyConfig.addFilter('sourceLabel', sourceLabel);
+  // What an artifact page can show of a file that is text: its Markdown rendered, or its characters as they are.
+  eleventyConfig.addFilter('fileText', (artifact: SiteArtifact) => {
+    if (/\.(md|markdown)$/.test(artifact.file))
+      return { html: renderDocument(readFileSync(artifact.path, 'utf8'), artifact.source) };
+    if (
+      /\.(txt|csv|json|ya?ml|toml|css|js|ts|lua|py|swift|sh|kubb|pkn)$/.test(artifact.file) &&
+      artifact.bytes <= 200_000
+    )
+      return { text: readFileSync(artifact.path, 'utf8') };
+    return null;
+  });
   eleventyConfig.addFilter('weekPage', weekPage);
   eleventyConfig.addFilter('thing', (site: SiteModel, id: string) => site.things.find((t) => t.id === id));
   eleventyConfig.addFilter('displayUrl', (value: string) => value.replace(/^https:\/\//, '').replace(/\/$/, ''));

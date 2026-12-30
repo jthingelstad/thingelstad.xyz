@@ -1,0 +1,10 @@
+---
+date: 2026-11-28
+kind: milestone
+title: 'Kubb Engine 1.7.0: a weighed tournament set'
+summary: 'The pieces take the weight and the bevelled edges of a tournament set, so a square hit into kubbs standing close passes the blow down the line. A throw can be worked out a few milliseconds a frame, hash for hash the same, and the computer’s batons almost never helicopter. The web game moves to it the next day as version 1.10.0.'
+source: https://github.com/jthingelstad/kubb-engine/pull/85
+things:
+  - kubb-engine
+  - kubb-throwing-wood-web
+---

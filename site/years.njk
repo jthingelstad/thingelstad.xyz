@@ -8,7 +8,7 @@ description: Jamie Thingelstad’s projects year by year, with what started, wha
 {#- Timeline, History and Activity became this page and the year pages (collection/years.ts). Each row prints its
     numbers, so the rows are the chart's table view. The old pages redirect here keeping their #fragment
     (infra/viewer-request.mjs), and the script below takes a fragment that isn't on this page to the year it names:
-    #2026 from History, #things-2026 and #w-2026-10-26 from Activity, an event's id by way of feed.json. #}
+    #2026 from History, #things-2026 and #w-2026-10-26 from Activity, a post's id by way of feed.json. #}
 <section class="intro has-character">
   <a class="thingy-companion" href="/things/thingy-model/" aria-label="Meet Thingy’s character"><img src="https://thingy.thingelstad.xyz/character/latest/poses/workshop-drill-work.webp" width="170" height="170" alt="Thingy, the Workshop Builder, at work with a drill" /></a>
   <h1>Years</h1>
@@ -31,7 +31,7 @@ description: Jamie Thingelstad’s projects year by year, with what started, wha
 {% if site.timeline.undated | length %}
 <section class="undated">
   <h2>Not yet dated</h2>
-  <p class="muted">No sourced start date or event for these yet.</p>
+  <p class="muted">No sourced start date or post for these yet.</p>
   <p>{% for thing in site.timeline.undated %}<a class="tag" href="{{ thing.page }}">{{ thing.title }}</a> {% endfor %}</p>
 </section>
 {% endif %}
@@ -41,7 +41,7 @@ description: Jamie Thingelstad’s projects year by year, with what started, wha
   {% endfor %}
 {% endcall %}
 {% endif %}
-<p class="muted">Follow along: <a href="/feed.xml">RSS</a> or <a href="/feed.json">JSON Feed</a> for the events, <a href="/activity.xml">RSS</a> for what lands each day.</p>
+<p class="muted">Follow along: <a href="/feed.xml">RSS</a> or <a href="/feed.json">JSON Feed</a> for the posts, <a href="/activity.xml">RSS</a> for what lands each day.</p>
 <script>
   (function () {
     var hash = location.hash.slice(1);

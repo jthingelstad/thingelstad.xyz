@@ -1,0 +1,54 @@
+---
+layout: layout.njk
+pagination:
+  data: site.artifacts
+  size: 1
+  alias: kept
+permalink: '{{ kept.artifact.page }}'
+eleventyComputed:
+  title: '{{ kept.artifact.title }}'
+  description: '{{ kept.artifact.caption or (kept.artifact.title + ", an artifact of " + kept.owner.title + ".") }}'
+---
+{% from "macros.njk" import picture %}
+{#- One artifact: the picture large, or the document to read, with where it came from beside its caption. The file
+    itself stays at its own address, /things/<id>/artifacts/<file>. #}
+{% set artifact = kept.artifact %}{% set owner_thing = kept.owner %}
+{% set file = artifact | fileText %}
+{% set isPicture = artifact.image and artifact.image.src == artifact.src %}
+<article class="artifact-page">
+  <header>
+    <p class="crumbs"><a href="/artifacts/">Artifacts</a> · <a href="{{ owner_thing.artifactsPage or (owner_thing.page + "#artifacts") }}">{{ owner_thing.title }}</a></p>
+    <h1>{{ artifact.title }}</h1>
+  </header>
+  {% if artifact.image and not (file and not isPicture) %}
+  <a class="artifact-full{% if artifact.image.height > artifact.image.width %} is-tall{% endif %}" href="{{ artifact.image.src }}" style="--shape: {{ artifact.image.width / artifact.image.height }}; --wide: {{ artifact.image.width }}px">{{ picture(artifact.image, artifact.title, "(max-width: 1184px) calc(100vw - 32px), 1120px", false) }}</a>
+  {% endif %}
+  <div class="artifact-about">
+    <div>
+      {% if artifact.caption %}<p>{{ artifact.caption }}</p>{% endif %}
+      <p class="artifact-actions">{% if isPicture %}<a class="pill" href="{{ artifact.src }}">Open full size</a> {% endif %}<a class="pill" href="{{ artifact.src }}" download>Download</a></p>
+    </div>
+    <dl>
+      {% if artifact.post %}<dt>Post</dt><dd><a href="{{ artifact.post.page }}">{{ artifact.post.title }}</a></dd>{% endif %}
+      <dt>Thing</dt><dd><a href="{{ owner_thing.page }}">{{ owner_thing.title }}</a></dd>
+      {% if artifact.date %}<dt>Made</dt><dd><time datetime="{{ artifact.date }}">{{ artifact.date | longDate }}</time></dd>{% endif %}
+      {% if artifact.source %}<dt>Source</dt><dd><a href="{{ artifact.source | ref("source") }}">{{ artifact.source | sourceLabel }}</a></dd>{% endif %}
+      <dt>File</dt><dd>{{ artifact.file }}, {% if isPicture %}{{ artifact.image.width | number }} × {{ artifact.image.height | number }}{% else %}{{ artifact.kind }}{% endif %}, {{ artifact.size }}</dd>
+    </dl>
+  </div>
+  {% if file %}
+  <section class="artifact-document" aria-label="{{ artifact.file }}">
+    {% if file.html %}{{ file.html | safe }}{% else %}<pre tabindex="0">{{ file.text }}</pre>{% endif %}
+  </section>
+  {% endif %}
+  {% if kept.siblings | length > 1 %}
+  <nav class="artifact-siblings" aria-labelledby="siblings">
+    <h2 id="siblings">{{ "From the same post" if artifact.post else "Kept with it" }}</h2>
+    <ul>
+      {% for other in kept.siblings %}<li><a href="{{ other.page }}"{% if other.page == artifact.page %} aria-current="page"{% endif %}>
+        {%- if other.image %}{{ picture(other.image, "", "(max-width: 760px) 45vw, 210px") }}{% else %}<span class="file-tile">{{ other.kind }}</span>{% endif %}<span>{{ other.title }}</span></a></li>
+      {% endfor %}
+    </ul>
+  </nav>
+  {% endif %}
+</article>

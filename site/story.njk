@@ -32,16 +32,16 @@ eleventyComputed:
   <section class="story story-body" id="story">
     {{ story.body | md | safe }}
   </section>
-  {% if story.events | length %}
+  {% if story.posts | length %}
   <section class="events" id="history" aria-labelledby="what-happened">
     <h2 id="what-happened">What happened when</h2>
     <ol class="event-list">
-      {% for event in story.events %}
+      {% for post in story.posts %}
       <li>
-        <time datetime="{{ event.date }}">{{ event.date | date }}</time>
-        <span class="kind kind-{{ event.kind }}">{{ event.kind }}</span>
-        <a href="{{ event | eventPage }}"><strong>{{ event.title }}</strong></a>
-        <p>{{ event.summary }} <a href="{{ event.source | ref("source") }}">Source</a></p>
+        <time datetime="{{ post.date }}">{{ post.date | date }}</time>
+        <span class="kind kind-{{ post.kind }}">{{ post.kind }}</span>
+        <a href="{{ post.page }}"><strong>{{ post.title }}</strong></a>
+        <p>{{ post.summary }} <a href="{{ post.source | ref("source") }}">Source</a></p>
       </li>
       {% endfor %}
     </ol>

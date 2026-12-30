@@ -1,50 +1,66 @@
-// The model as feeds: the quiet history ledger (RSS and JSON Feed) and the daily activity feed.
+// The model as feeds: the posts (RSS and JSON Feed) and the daily activity feed.
 import { activitySummary, type ActivityDay } from './activity';
 import { escapeHtml } from './html';
+import { markdown } from './markdown';
+import type { SiteArtifact } from './posts';
 import { formatDate, toInstant, type SiteModel } from './site';
-import { eventPage, weekPage } from './years';
+import { weekPage } from './years';
 
 function rfc822(instant: string) {
   return new Date(instant).toUTCString();
 }
 
-// The ledger as a feed: what changed in what Jamie has built, newest first.
+// The posts as a feed, newest first, each one whole: its summary, its body with its pictures, the things it is about
+// and its source (Jamie, 2026-12-30: "full posts in the feed"). An item's id is the post's id, which never changes.
 type FeedItem = {
   id: string;
   url: string;
   title: string;
   summary: string;
   html: string;
-  date: string; // as written
+  image: string | null;
   instant: string;
-  things: { id: string; title: string; page: string }[];
+  things: { title: string }[];
   source: string;
 };
-function feedItems(model: SiteModel): FeedItem[] {
-  const byId = new Map(model.things.map((thing) => [thing.id, thing]));
-  return model.history.map((event) => {
-    const things = event.things.flatMap((id) => {
-      const thing = byId.get(id);
-      return thing ? [{ id, title: thing.title, page: `${model.url}${thing.page}` }] : [];
-    });
-    const links = things.map((t) => `<a href="${t.page}">${escapeHtml(t.title)}</a>`).join(', ');
+function feedItems(model: SiteModel, posts = model.posts): FeedItem[] {
+  const picture = (artifact: SiteArtifact) =>
+    artifact.image ? `${model.url}${artifact.image.picture?.src ?? artifact.image.src}` : null;
+  const figure = (artifact: SiteArtifact) => {
+    const page = `${model.url}${artifact.page}`;
+    const shown = picture(artifact);
+    const image = shown ? `<a href="${page}"><img src="${shown}" alt="${escapeHtml(artifact.title)}"/></a>` : '';
+    const caption = artifact.caption ? ` ${escapeHtml(artifact.caption)}` : '';
+    return `<figure>${image}<figcaption><a href="${page}">${escapeHtml(artifact.title)}</a>${caption}</figcaption></figure>`;
+  };
+  return posts.map((post) => {
+    const links = post.things.map((t) => `<a href="${model.url}${t.page}">${escapeHtml(t.title)}</a>`).join(', ');
+    const body = post.blocks
+      .map((block) =>
+        block.kind === 'text'
+          ? // A link inside the site is absolute in a reader.
+            markdown.render(block.text).trim().replaceAll('href="/', `href="${model.url}/`)
+          : block.artifacts.map(figure).join('')
+      )
+      .join('');
+    const pictured = post.artifacts.find((artifact) => artifact.image);
     return {
-      id: event.id,
-      url: `${model.url}${eventPage(event)}`,
-      title: event.title,
-      summary: event.summary,
-      html: `<p>${escapeHtml(event.summary)}</p><p>${formatDate(event.date)} · ${event.kind} · ${links}</p><p><a href="${escapeHtml(event.source)}">Source</a></p>`,
-      date: event.date,
-      instant: toInstant(event.date),
-      things,
-      source: event.source
+      id: post.id,
+      url: `${model.url}${post.page}`,
+      title: post.title,
+      summary: post.summary,
+      html: `<p>${escapeHtml(post.summary)}</p>${body}<p>${formatDate(post.date)} · ${post.kind} · ${links}</p><p>Source: <a href="${escapeHtml(post.source)}">${escapeHtml(post.sourceLabel)}</a></p>`,
+      image: pictured ? picture(pictured) : null,
+      instant: toInstant(post.date),
+      things: post.things,
+      source: post.source
     };
   });
 }
 export function jsonFeed(model: SiteModel) {
   return {
     version: 'https://jsonfeed.org/version/1.1',
-    title: `${model.title} History`,
+    title: `${model.title} Posts`,
     home_page_url: `${model.url}/`,
     feed_url: `${model.url}/feed.json`,
     description: 'What changed in the things Jamie Thingelstad has built, newest first, each with its source.',
@@ -56,15 +72,16 @@ export function jsonFeed(model: SiteModel) {
       title: item.title,
       content_html: item.html,
       summary: item.summary,
+      ...(item.image ? { image: item.image } : {}),
       date_published: item.instant,
       tags: item.things.map((thing) => thing.title)
     }))
   };
 }
-// RSS carries the newest events, enough for a reader to catch up; feed.json and the year pages carry them all.
+// RSS carries the newest posts, enough for a reader to catch up; feed.json and the year pages carry them all.
 export const rssItems = 30;
 export function rssFeed(model: SiteModel) {
-  const items = feedItems(model).slice(0, rssItems);
+  const items = feedItems(model, model.posts.slice(0, rssItems));
   const newest = items[0]?.instant ?? model.generated;
   const entries = items
     .map(
@@ -81,7 +98,7 @@ ${item.things.map((thing) => `      <category>${escapeHtml(thing.title)}</catego
   return `<?xml version="1.0" encoding="utf-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>${escapeHtml(model.title)} History</title>
+    <title>${escapeHtml(model.title)} Posts</title>
     <link>${model.url}/</link>
     <atom:link href="${model.url}/feed.xml" rel="self" type="application/rss+xml"/>
     <description>What changed in the things Jamie Thingelstad has built, newest first, each with its source.</description>
@@ -94,7 +111,7 @@ ${entries}
 }
 
 // The activity feed: one item a day, for the newest complete days with something in them. It is kept apart
-// from the history feed, which stays quiet: this one is evidence, collected every day.
+// from the posts' feed, which stays quiet: this one is evidence, collected every day.
 const activityFeedPath = '/activity.xml';
 function activityItem(model: SiteModel, day: ActivityDay) {
   const names = day.things.map((t) => t.title);

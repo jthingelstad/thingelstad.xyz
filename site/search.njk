@@ -62,6 +62,11 @@ description: Search the projects Jamie has built, and narrow it by status, the y
     <ol class="thing-list" data-search-results>
       {% for thing in site.things %}{% include "thing-row.njk" %}{% endfor %}
     </ol>
+    {#- The posts the words match, under the things, filled by the script. #}
+    <section class="search-posts" data-search-posts hidden>
+      <h2>Posts</h2>
+      <ul class="post-lines"></ul>
+    </section>
   </div>
 </div>
 <script type="module" src="{{ assets.search }}"></script>

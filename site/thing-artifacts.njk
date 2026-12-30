@@ -10,20 +10,30 @@ eleventyComputed:
   description: 'All {{ thing.artifacts | length }} artifacts kept from {{ thing.title }}.'
 ---
 {% from "macros.njk" import permalink, artifactCard %}
-{#- A large set's artifacts all at once, for looking through them. Each piece opens full size or downloads, as on the
-    thing's page, whose shelves hold the same pieces and keep their addresses. Search indexes the thing's page only. #}
+{#- Everything kept from a thing at once, for looking through: its posts' pieces under each post, newest first, then the
+    thing's own, by bundle. Each leads to its own page. Search indexes the thing's page only. #}
 <article class="thing-artifacts">
   <header class="thing-header">
     <p class="crumbs"><a href="/things/">Things</a> · <a href="{{ thing.page }}">{{ thing.title }}</a></p>
     <h1>Artifacts</h1>
     <p class="lede">{{ thing.artifacts | length }} files from {{ thing.title }}, kept as they were.</p>
-    {% if thing.bundles | length %}
-    <nav class="jumps" aria-label="Bundles">
+    {% if (thing.bundles | length) + (thing.artifactPosts | length) > 1 %}
+    <nav class="jumps" aria-label="Sets">
+      {% for post in thing.artifactPosts %}<a href="#{{ post.id }}">{{ post.title }}</a>{% endfor %}
       {% for bundle in thing.bundles %}<a href="#{{ bundle.id }}">{{ bundle.title }} <span class="count">{{ bundle.artifacts | length }}</span></a>{% endfor %}
     </nav>
     {% endif %}
   </header>
-  {% if thing.bundles | length %}
+  {% for post in thing.artifactPosts %}
+  <section class="artifact-bundle" id="{{ post.id }}" aria-labelledby="{{ post.id }}-title">
+    {% for bundle in post.bundles %}{% if bundle.thing == thing.id %}<span class="anchor" id="{{ bundle.id }}"></span>{% endif %}{% endfor %}
+    <h2 id="{{ post.id }}-title"><a href="{{ post.page }}">{{ post.title }}</a> {{ permalink(post.id, post.title) }}</h2>
+    <p class="artifact-bundle-caption meta">{{ post.date | longDate }}</p>
+    <ul class="artifact-list">
+      {% for artifact in post.artifacts %}{% if artifact.thing == thing.id %}{{ artifactCard(artifact, "h3") }}{% endif %}{% endfor %}
+    </ul>
+  </section>
+  {% endfor %}
   {% for bundle in thing.bundles %}
   <section class="artifact-bundle" id="{{ bundle.id }}" aria-labelledby="{{ bundle.id }}-title">
     <h2 id="{{ bundle.id }}-title">{{ bundle.title }} {{ permalink(bundle.id, bundle.title) }}</h2>
@@ -33,9 +43,9 @@ eleventyComputed:
     </ul>
   </section>
   {% endfor %}
-  {% else %}
+  {% if not thing.bundles | length and thing.ownArtifacts | length %}
   <ul class="artifact-list">
-    {% for artifact in thing.artifacts %}{{ artifactCard(artifact, "h2") }}{% endfor %}
+    {% for artifact in thing.ownArtifacts %}{{ artifactCard(artifact, "h2") }}{% endfor %}
   </ul>
   {% endif %}
   <p class="muted thing-artifacts-back"><a href="{{ thing.page }}">Back to {{ thing.title }}</a></p>

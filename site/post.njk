@@ -1,0 +1,70 @@
+---
+layout: layout.njk
+pagination:
+  data: site.posts
+  size: 1
+  alias: post
+permalink: '{{ post.page }}'
+eleventyComputed:
+  title: '{{ post.title }}'
+  description: '{{ post.summary }}'
+  markdownTwin: '{{ post.markdown }}'
+---
+{% from "macros.njk" import postFigure %}
+{#- A post: one moment, as an h-entry with the day it happened (dt-published). Its summary is the line under its title
+    when it has a body, and its text when it has none; e-content holds whichever it is, with the pictures in place. #}
+{% set year = post.date.slice(0, 4) %}
+{% set plain = not (post.body | trim) %}
+<article class="post h-entry" id="{{ post.id }}" data-pagefind-body data-pagefind-filter="page:post">
+  <span hidden data-pagefind-meta="image:"></span>
+  <data class="u-url" value="{{ site.url }}{{ page.url }}"></data>
+  <a class="p-author h-card" href="{{ owner.url }}" hidden data-pagefind-ignore>{{ owner.name }}</a>
+  <header class="post-header">
+    <p class="crumbs" data-pagefind-ignore><a href="/years/">Years</a> · <a href="/years/{{ year }}/#{{ post.id }}">{{ year }}</a></p>
+    <h1 class="p-name">{{ post.title }}</h1>
+    {% if not plain %}<p class="lede p-summary">{{ post.summary }}</p>{% endif %}
+    <p class="post-meta"><time class="dt-published" datetime="{{ post.date }}" data-pagefind-meta="date">{{ post.date | longDate }}</time> · {{ post.kind }}</p>
+    <p class="post-tags" data-pagefind-ignore>{% for thing in post.things %}<a class="tag" href="{{ thing.page }}">{{ thing.title }}</a> {% endfor %}</p>
+  </header>
+  <div class="post-grid">
+    <div class="post-main">
+      <div class="post-body e-content">
+        {% if plain %}<p class="p-summary">{{ post.summary }}</p>{% endif %}
+        {% for block in post.blocks %}
+        {% if block.kind == 'text' %}{{ block.text | md | safe }}
+        {% else %}<div class="post-figures{% if block.artifacts | length > 1 %} is-set{% endif %}">
+          {% for artifact in block.artifacts %}{{ postFigure(artifact, block.artifacts | length > 1) }}{% endfor %}
+        </div>
+        {% endif %}
+        {% endfor %}
+      </div>
+      <p class="post-source" data-pagefind-ignore>Source: <a href="{{ post.source | ref("source") }}">{{ post.sourceLabel }}</a></p>
+      {% set near = post.neighbors %}
+      {% if near.before or near.after %}
+      <nav class="post-near" aria-labelledby="more-from" data-pagefind-ignore>
+        <h2 id="more-from">More from <a href="{{ near.thing.page }}#posts">{{ near.thing.title }}</a></h2>
+        <div class="post-near-cards">
+          {% if near.before %}<a href="{{ near.before.page }}" rel="prev"><span class="meta">Before · {{ (near.before.date | longDate).split(',')[0] if near.before.date.slice(0, 4) == year else near.before.date | date }}</span><b>{{ near.before.title }}</b></a>{% endif %}
+          {% if near.after %}<a href="{{ near.after.page }}" rel="next"><span class="meta">After · {{ (near.after.date | longDate).split(',')[0] if near.after.date.slice(0, 4) == year else near.after.date | date }}</span><b>{{ near.after.title }}</b></a>{% endif %}
+        </div>
+      </nav>
+      {% endif %}
+    </div>
+    <aside class="post-aside" aria-label="About this post" data-pagefind-ignore>
+      <p class="label">{{ 'Thing' if (post.things | length) == 1 else 'Things' }}</p>
+      <ul class="post-things">
+        {% for thing in post.things %}<li><a href="{{ thing.page }}">{% include "sticker.njk" %}<span>{{ thing.title }}</span></a></li>
+        {% endfor %}
+      </ul>
+      <p class="label">Source</p>
+      <p><a href="{{ post.source | ref("source") }}">{{ post.sourceLabel }}</a></p>
+      {% if post.artifacts | length %}
+      <p class="label">Artifacts</p>
+      <p>{{ post.artifacts | length }}{% if post.captured %}, captured on {{ post.captured | longDate }}{% endif %}</p>
+      {% endif %}
+    </aside>
+  </div>
+  <footer class="thing-footer" data-pagefind-ignore>
+    <p class="muted">This post as <a href="{{ post.markdown }}">Markdown</a> · <a href="{{ site.repository }}/blob/main/content/posts/{{ year }}/{{ post.id }}.md">Edit the post</a></p>
+  </footer>
+</article>

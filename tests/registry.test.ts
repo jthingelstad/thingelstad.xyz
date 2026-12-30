@@ -12,19 +12,28 @@ import {
   featuredEntry,
   featuredMax,
   thing,
-  historyEvent,
   interview,
+  post,
+  postLimits,
   preciseDate,
   storyline
 } from '../collection/validate';
 
 const registry = await loadRegistry();
+const moments = {
+  date: '2026-10',
+  kind: 'launch',
+  title: 't',
+  summary: 's',
+  source: 'https://example.com/',
+  things: ['b']
+};
 
-test('the registry has things, topics, sourced history, and no private material', () => {
+test('the registry has things, topics, sourced posts, and no private material', () => {
   assert.ok(registry.things.length >= 50);
   assert.ok(registry.topics.length >= 10);
-  assert.ok(registry.history.length >= 30);
-  for (const event of registry.history) assert.match(event.source, /^https:\/\//);
+  assert.ok(registry.posts.length >= 30);
+  for (const event of registry.posts) assert.match(event.source, /^https:\/\//);
   assert.doesNotMatch(JSON.stringify(registry), /\/Users\/|localhost|127\.0\.0\.1|ts\.net/);
   // The word itself is Jamie's to say in an interview (question 66 is about a collector's credentials), so the
   // transcripts are left out of this one.
@@ -109,14 +118,26 @@ test('thing front matter is validated strictly', () => {
       ),
     /two different things/
   );
-  // A face is one of the thing's own artifacts, and one a page can show.
+  // A face is one of the thing's artifacts, its own or a post's, and one a page can show.
   const kept = [
     { file: 'sketch.png', title: 'A sketch' },
     { file: 'notes.txt', title: 'Notes' }
   ];
-  assert.equal(thing('example', { ...base, artifacts: kept, face: 'sketch.png' }, '', 'x').face, 'sketch.png');
-  assert.throws(() => thing('example', { ...base, artifacts: kept, face: 'other.png' }, '', 'x'), /No artifact has/);
-  assert.throws(() => thing('example', { ...base, artifacts: kept, face: 'notes.txt' }, '', 'x'), /not an image/);
+  const faced = (face: string, more: object, posts: ReturnType<typeof post>[] = []) =>
+    checkReferences({
+      things: [thing('b', { ...base, ...more, face }, '', 'x')],
+      topics: [],
+      posts,
+      featured: [],
+      stories: [],
+      interviews: []
+    });
+  faced('sketch.png', { artifacts: kept });
+  faced('sketch.png', {}, [
+    post('e', { ...moments, artifacts: [{ file: 'b/sketch.png', title: 'A sketch' }] }, '', 'x')
+  ]);
+  assert.throws(() => faced('other.png', { artifacts: kept }), /No artifact has/);
+  assert.throws(() => faced('notes.txt', { artifacts: kept }), /not an image/);
   assert.equal(preciseDate(2017, 'x'), '2017');
   assert.equal(preciseDate(new Date('2005-02-13T00:00:00Z'), 'x'), '2005-02-13');
 });
@@ -124,7 +145,7 @@ test('thing front matter is validated strictly', () => {
 test('references between files are checked after loading', () => {
   const a = thing('a', { ...base, topics: ['missing'] }, '', 'x');
   assert.throws(
-    () => checkReferences({ things: [a], topics: [], history: [], featured: [], stories: [], interviews: [] }),
+    () => checkReferences({ things: [a], topics: [], posts: [], featured: [], stories: [], interviews: [] }),
     /Unknown topic: missing/
   );
   const b = thing(
@@ -134,26 +155,51 @@ test('references between files are checked after loading', () => {
     'x'
   );
   assert.throws(
-    () => checkReferences({ things: [b], topics: [], history: [], featured: [], stories: [], interviews: [] }),
+    () => checkReferences({ things: [b], topics: [], posts: [], featured: [], stories: [], interviews: [] }),
     /Unknown thing: c/
   );
-  const event = historyEvent(
-    {
-      id: 'e',
-      date: '2026-10',
-      kind: 'launch',
-      title: 't',
-      summary: 's',
-      source: 'https://example.com/',
-      things: ['nobody']
-    },
-    'x'
-  );
+  const moment = post('e', { ...moments, things: ['nobody'] }, '', 'x');
   assert.throws(
-    () => checkReferences({ things: [], topics: [], history: [event], featured: [], stories: [], interviews: [] }),
+    () => checkReferences({ things: [], topics: [], posts: [moment], featured: [], stories: [], interviews: [] }),
     /Unknown thing: nobody/
   );
-  assert.throws(() => historyEvent({ ...event, things: [] }, 'x'), /at least one thing/);
+  assert.throws(() => post('e', { ...moments, things: [] }, '', 'x'), /at least one thing/);
+});
+
+test('a post has a short summary once it has a body, and places only its own pictures, once each', () => {
+  const one = (more: object, body = '') => post('e', { ...moments, ...more }, body, 'x');
+  const artifacts = [{ file: 'b/one.png', title: 'One' }];
+  assert.equal(one({ summary: 's'.repeat(400) }).body, '', 'with no body the summary is the text');
+  assert.throws(() => one({ summary: 's'.repeat(postLimits.summaryWithBody + 1) }, 'More.'), /at most 200 characters/);
+  assert.throws(() => one({}, 'w'.repeat(postLimits.body + 1)), /at most 5000 characters/);
+  const placed = one({ artifacts, bundles: ['b/first'] }, 'Words.\n\n![](one.png)');
+  assert.equal(placed.artifacts[0].thing, 'b');
+  assert.equal(placed.artifacts[0].file, 'one.png');
+  assert.deepEqual(placed.bundles, [{ thing: 'b', id: 'first' }]);
+  assert.throws(() => one({ artifacts }, '![](two.png)'), /not one of this post’s artifacts/);
+  assert.throws(() => one({ artifacts }, '![](one.png)\n![](one.png)'), /Duplicate: one\.png/);
+  assert.throws(() => one({ artifacts }, 'See ![](one.png) here'), /on a line of its own/);
+  assert.throws(() => one({ artifacts: [{ file: 'c/one.png', title: 'One' }] }), /c is not one of this post’s things/);
+  const many = Array.from({ length: postLimits.artifacts + 1 }, (_, i) => ({ file: `b/${i}.png`, title: `${i}` }));
+  assert.throws(() => one({ artifacts: many }), /at most 8 artifacts/);
+});
+
+test('a bundle is on its thing or in one post, never both', () => {
+  const b = thing(
+    'b',
+    {
+      ...base,
+      bundles: [{ id: 'first', title: 'First' }],
+      artifacts: [{ file: 'a.png', title: 'A', bundle: 'first' }]
+    },
+    '',
+    'x'
+  );
+  const moment = post('e', { ...moments, bundles: ['b/first'] }, '', 'x');
+  assert.throws(
+    () => checkReferences({ things: [b], topics: [], posts: [moment], featured: [], stories: [], interviews: [] }),
+    /Duplicate: b\/first/
+  );
 });
 
 test('the featured shelf names a few active things, once each', () => {
@@ -165,7 +211,7 @@ test('the featured shelf names a few active things, once each', () => {
   assert.throws(() => featuredEntry('example', 'x'), /Expected/);
   const things = ['a', 'b', 'c', 'd', 'e', 'f', 'g'].map((id) => thing(id, base, '', 'x'));
   const check = (featured: string[], list = things) =>
-    checkReferences({ things: list, topics: [], history: [], featured, stories: [], interviews: [] });
+    checkReferences({ things: list, topics: [], posts: [], featured, stories: [], interviews: [] });
   assert.deepEqual(check(['b', 'a']).featured, ['b', 'a'], 'the shelf keeps the file’s order');
   assert.throws(() => check(['a', 'a']), /Duplicate: a/);
   assert.throws(() => check(['nobody']), /Unknown thing: nobody/);
@@ -183,7 +229,7 @@ test('a story runs through at least two known things, in its order, with a body'
   assert.equal(story.started, '2005-02-13');
   assert.equal(story.ended, undefined);
   const check = (stories = [story], list = things) =>
-    checkReferences({ things: list, topics: [], history: [], featured: [], stories, interviews: [] });
+    checkReferences({ things: list, topics: [], posts: [], featured: [], stories, interviews: [] });
   assert.equal(check().stories.length, 1);
   assert.throws(() => check([story], things.slice(1)), /Unknown thing: a/);
   assert.throws(() => check([story, story]), /Duplicate: two-runs/);
@@ -215,7 +261,7 @@ test('an interview session is a numbered transcript, with every question titled 
   assert.deepEqual(item.questions[1], { n: 2, title: 'Why b', things: ['b', 'a'] });
   assert.equal(item.started, '2026-10-31');
   const check = (interviews = [item], list = things) =>
-    checkReferences({ things: list, topics: [], history: [], featured: [], stories: [], interviews });
+    checkReferences({ things: list, topics: [], posts: [], featured: [], stories: [], interviews });
   assert.equal(check().interviews.length, 1);
   assert.throws(() => check([item], things.slice(1)), /Unknown thing: a/);
   assert.throws(() => check([item, item]), /Duplicate: session-1/);
@@ -355,7 +401,7 @@ const png = (width: number, height: number) => {
   bytes.writeUInt32BE(height, 20);
   return bytes;
 };
-test('an artifact folder holds exactly the files its thing lists, and images are measured', async () => {
+test('an artifact folder holds exactly the files its thing and its posts list, and images are measured', async () => {
   const root = mkdtempSync(join(tmpdir(), 'artifacts-'));
   const folder = join(root, 'artifacts', 'example');
   mkdirSync(folder, { recursive: true });
@@ -386,7 +432,12 @@ test('an artifact folder holds exactly the files its thing lists, and images are
   assert.equal(files.get('example/.DS_Store'), undefined);
 
   writeFileSync(join(folder, 'notes.txt'), 'unlisted');
-  await assert.rejects(measureArtifacts(root, [example]), /notes\.txt: Not listed in things\/example\.md/);
+  await assert.rejects(measureArtifacts(root, [example]), /notes\.txt: Not listed/);
+  // A post may hold one of the folder's files, and then the thing does not list it too.
+  const holds = (file: string) =>
+    post('e', { ...moments, things: ['example'], artifacts: [{ file: `example/${file}`, title: 'Kept' }] }, '', 'x');
+  assert.equal((await measureArtifacts(root, [example], [holds('notes.txt')])).get('example/notes.txt')?.bytes, 8);
+  await assert.rejects(measureArtifacts(root, [example], [holds('notes.txt'), holds('logo.png')]), /logo\.png/);
   rmSync(join(folder, 'notes.txt'));
   rmSync(join(folder, 'design.png'));
   await assert.rejects(measureArtifacts(root, [example]), /design\.png: Listed, but not in the folder/);
@@ -398,7 +449,7 @@ test('an artifact folder holds exactly the files its thing lists, and images are
   writeFileSync(join(folder, 'design.png'), png(10, 10));
   writeFileSync(join(folder, 'design.ai'), '');
   await assert.rejects(measureArtifacts(root, [example]), /design\.ai: An artifact is between 1 byte and 25 MB/);
-  await assert.rejects(measureArtifacts(root, []), /artifacts\/example: No thing lists artifacts/);
+  await assert.rejects(measureArtifacts(root, []), /artifacts\/example: No thing or post lists artifacts/);
   const missing = mkdtempSync(join(tmpdir(), 'artifacts-'));
   await assert.rejects(measureArtifacts(missing, [example]), /lists artifacts, but the folder is missing/);
   assert.equal((await measureArtifacts(missing, [])).size, 0, 'no folder and nothing listed is fine');

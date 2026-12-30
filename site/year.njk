@@ -9,7 +9,7 @@ eleventyComputed:
   title: '{{ y.year }}'
   description: 'Jamie Thingelstad’s projects in {{ y.year }}: {{ y.line }}.'
 ---
-{% from "macros.njk" import shelf, thingCard %}
+{% from "macros.njk" import shelf, thingCard, postThumb %}
 {#- One year (collection/years.ts): what started, what ended, what happened, and the work behind it. The whole
     ledger is here with no script; site/js/enhance.js adds the filter by kind. #}
 {% set a = site.activity %}
@@ -57,28 +57,35 @@ eleventyComputed:
   {% endif %}
 </section>
 {% endif %}
-{% if y.events.length %}
+{% if y.posts.length %}
 <section class="year-section" id="ledger" data-filter-scope>
   <div class="shelf-head">
-    <h2>What happened</h2>
+    <h2>Posts</h2>
     {% if y.kinds.length > 1 %}<div class="filter-chips" role="group" aria-label="Filter by kind" data-filter-axis="kind" data-enhanced hidden>
       <button class="filter-chip" type="button" data-value="" aria-pressed="true">All</button>
       {% for k in y.kinds %}<button class="filter-chip" type="button" data-value="{{ k.kind }}" aria-pressed="false">{{ k.kind }} <span class="count">{{ k.count }}</span></button>
       {% endfor %}
     </div>{% endif %}
   </div>
-  <ol class="ledger">
-    {% for event in y.events %}
-    <li class="ledger-event" id="{{ event.id }}" data-filter-item data-filters="kind:{{ event.kind }} ">
-      <p class="ledger-when"><time datetime="{{ event.date }}">{{ event.date | date }}</time><span class="meta">{{ event.kind }}</span></p>
-      <div>
-        <h3>{{ event.title }}</h3>
-        <p class="small">{{ event.summary }} <a href="{{ event.source | ref("source") }}">Source</a></p>
-        <p class="year-tags">{% for id in event.things %}{% set other = site | thing(id) %}<a class="tag" href="{{ other.page }}">{{ other.title }}</a> {% endfor %}</p>
-      </div>
-    </li>
-    {% endfor %}
-  </ol>
+  {% if y.months.length > 1 %}<nav class="jumps" aria-label="Months">{% for month in y.months %}<a href="#{{ month.slug }}">{{ month.label }} <span class="count">{{ month.posts.length }}</span></a>{% endfor %}</nav>{% endif %}
+  {% for month in y.months %}
+  <section class="post-month" id="{{ month.slug }}">
+    {% if y.months.length > 1 %}<h3>{{ month.label }}</h3>{% endif %}
+    <ol class="post-rows">
+      {% for post in month.posts %}
+      <li class="post-row is-dated" id="{{ post.id }}" data-filter-item data-filters="kind:{{ post.kind }} ">
+        <p class="meta"><time datetime="{{ post.date }}">{{ post.date | dayMonth }}</time><span>{{ post.kind }}</span></p>
+        <div>
+          <h4><a href="{{ post.page }}">{{ post.title }}</a></h4>
+          <p class="clamp-two">{{ post.summary }}</p>
+          <p class="year-tags">{% for thing in post.things %}<a class="tag" href="{{ thing.page }}">{{ thing.title }}</a> {% endfor %}</p>
+        </div>
+        {{ postThumb(post, 144) }}
+      </li>
+      {% endfor %}
+    </ol>
+  </section>
+  {% endfor %}
 </section>
 {% endif %}
 {% if y.weeks.length %}

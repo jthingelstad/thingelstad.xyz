@@ -4,17 +4,8 @@ import { readFile, readdir, stat } from 'node:fs/promises';
 import { basename, join } from 'node:path';
 import { parse } from 'yaml';
 import { artifactMaxBytes, imageSize, isImage } from './artifacts';
-import type { ArtifactFile, Registry, Thing } from './schema';
-import {
-  checkReferences,
-  ContentError,
-  featuredEntry,
-  historyEvent,
-  interview,
-  storyline,
-  thing,
-  topic
-} from './validate';
+import type { ArtifactFile, Post, Registry, Thing } from './schema';
+import { checkReferences, ContentError, featuredEntry, interview, post, storyline, thing, topic } from './validate';
 
 const contentRoot = 'content';
 
@@ -62,58 +53,79 @@ export async function loadRegistry(root = contentRoot): Promise<Registry> {
       return interview(basename(name, '.md'), frontmatter, body, where);
     })
   );
-  const historyDirectory = join(root, 'history');
-  const historyFiles = (await readdir(historyDirectory)).filter((name) => /^\d{4}\.yaml$/.test(name)).sort();
-  const history = (
+  const postsDirectory = join(root, 'posts');
+  const postYears = (await readdir(postsDirectory)).filter((name) => /^\d{4}$/.test(name)).sort();
+  const posts = (
     await Promise.all(
-      historyFiles.map(async (name) => {
-        const raw = parse(await readFile(join(historyDirectory, name), 'utf8')) ?? [];
-        if (!Array.isArray(raw)) throw new ContentError(`history/${name}`, 'Expected a list of events.');
-        return raw.map((item, index) => {
-          const event = historyEvent(item, `history/${name}[${index}]`);
-          if (!event.date.startsWith(basename(name, '.yaml')))
-            throw new ContentError(
-              `history/${name}[${index}]`,
-              `Event ${event.id} belongs in ${event.date.slice(0, 4)}.yaml.`
+      postYears.map(async (year) => {
+        const names = (await readdir(join(postsDirectory, year))).filter((name) => name.endsWith('.md')).sort();
+        return Promise.all(
+          names.map(async (name) => {
+            const where = `posts/${year}/${name}`;
+            const { frontmatter, body } = splitFrontmatter(
+              await readFile(join(postsDirectory, year, name), 'utf8'),
+              where
             );
-          return event;
-        });
+            const item = post(basename(name, '.md'), frontmatter, body, where);
+            if (!item.date.startsWith(year))
+              throw new ContentError(where, `This post belongs in posts/${item.date.slice(0, 4)}/.`);
+            return item;
+          })
+        );
       })
     )
   )
     .flat()
     .sort((a, b) => b.date.localeCompare(a.date) || a.id.localeCompare(b.id));
   return {
-    ...checkReferences({ things, topics, history, featured, stories, interviews }),
-    artifactFiles: await measureArtifacts(root, things)
+    ...checkReferences({ things, topics, posts, featured, stories, interviews }),
+    artifactFiles: await measureArtifacts(root, things, posts)
   };
 }
 
-// content/artifacts/ holds one folder per thing that lists artifacts, and each folder holds exactly the files
-// its record names: an unlisted file would be published without a word about it, and a listed one that is
-// missing would be a broken link. Files whose names start with a dot (.DS_Store) are the Finder's, not
+// content/artifacts/ holds one folder per thing with artifacts, and each folder holds exactly the files that the
+// thing's record and the posts name, each named once: an unlisted file would be published without a word about it,
+// and a listed one that is missing would be a broken link. Files whose names start with a dot (.DS_Store) are the Finder's, not
 // artifacts, and are neither checked nor published.
-export async function measureArtifacts(root: string, things: Thing[]): Promise<Map<string, ArtifactFile>> {
+export async function measureArtifacts(
+  root: string,
+  things: Pick<Thing, 'id' | 'artifacts'>[],
+  posts: Pick<Post, 'id' | 'artifacts'>[] = []
+): Promise<Map<string, ArtifactFile>> {
   const directory = join(root, 'artifacts');
-  const listing = new Map(things.filter((t) => t.artifacts).map((t) => [t.id, t.artifacts!]));
+  // Each folder's files, and the record that lists each one.
+  const listing = new Map<string, Map<string, string>>();
+  const list = (folder: string, artifact: { file: string; preview?: string }, owner: string) => {
+    const files = listing.get(folder) ?? new Map<string, string>();
+    for (const name of artifact.preview ? [artifact.file, artifact.preview] : [artifact.file]) {
+      const taken = files.get(name);
+      if (taken) throw new ContentError(owner, `${folder}/${name} is already listed by ${taken}.`);
+      files.set(name, owner);
+    }
+    listing.set(folder, files);
+  };
+  for (const thing of things)
+    for (const artifact of thing.artifacts ?? []) list(thing.id, artifact, `things/${thing.id}.md`);
+  for (const post of posts)
+    for (const artifact of post.artifacts) list(artifact.thing, artifact, `the post ${post.id}`);
   const folders = existsSync(directory) ? await readdir(directory, { withFileTypes: true }) : [];
   for (const folder of folders.filter((entry) => !entry.name.startsWith('.'))) {
     const where = `artifacts/${folder.name}`;
     if (!folder.isDirectory())
       throw new ContentError(where, 'Keep each thing’s artifacts in a folder named by its id.');
-    if (!listing.has(folder.name)) throw new ContentError(where, `No thing lists artifacts in this folder.`);
+    if (!listing.has(folder.name)) throw new ContentError(where, 'No thing or post lists artifacts in this folder.');
   }
   const files = new Map<string, ArtifactFile>();
-  for (const [id, artifacts] of listing) {
+  for (const [id, owners] of listing) {
     const folder = join(directory, id);
     const where = `artifacts/${id}`;
-    const named = artifacts.flatMap((a) => (a.preview ? [a.file, a.preview] : [a.file]));
+    const named = [...owners.keys()];
     if (!existsSync(folder))
-      throw new ContentError(where, `things/${id}.md lists artifacts, but the folder is missing.`);
+      throw new ContentError(where, `${owners.get(named[0])} lists artifacts, but the folder is missing.`);
     const present = (await readdir(folder, { withFileTypes: true })).filter((entry) => !entry.name.startsWith('.'));
     for (const entry of present)
       if (!named.includes(entry.name))
-        throw new ContentError(`${where}/${entry.name}`, `Not listed in things/${id}.md.`);
+        throw new ContentError(`${where}/${entry.name}`, 'Not listed by its thing or by a post.');
     for (const name of named) {
       const entry = present.find((e) => e.name === name);
       if (!entry) throw new ContentError(`${where}/${name}`, 'Listed, but not in the folder.');

@@ -12,10 +12,10 @@ eleventyComputed:
 ---
 {#- Links to another of Jamie's strip sites carry ?ref=xyz-<placement> (the ref filter, collection/sites.ts):
     "thing" for the thing itself (Where, the screenshot, the story's call to read it), "source" for the sources
-    and the citations of connections and events. Feed, sitemap and evidence links are files, not visits, and
+    and the citations of connections. Feed, sitemap and evidence links are files, not visits, and
     the story text is content: both keep their links as written. #}
 {#- Search (collection/search-index.ts): Pagefind indexes the article, which is the words of the thing: its
-    title, summary, story, build, artifacts, connections and history. The crumbs, status line, pull quote, contents,
+    title, summary, story, posts, artifacts, build and connections. The crumbs, status line, pull quote, contents,
     record, screenshot, evidence, diagram and footer are left out. The empty image keeps Pagefind from taking the footer's photo as the page's
     image, whose address would match words like "avatars" on every page. #}
 {#- The thing as an h-entry (IndieWeb): its title (p-name, without the sticker's letters), its canonical address
@@ -28,23 +28,23 @@ eleventyComputed:
     one (/things/<id>/#artifacts, #artifact-<file>, #artifacts-<bundle>). The ids are fixed words and file names,
     never a heading's text, so a retitle never breaks a link someone sent. Each heading carries a small # link
     to its own address, the way to copy it; it is out of search and has a spoken name. #}
-{% from "macros.njk" import shelf, permalink, artifactCard, picture %}
+{% from "macros.njk" import shelf, permalink, artifactCard, picture, postThumb, postAnchors %}
 {#- The contents, as the rail beside the page and the fold above it on a phone. A count says how much is there. #}
 {%- macro contents(thing) %}
 {% if thing.body | trim %}<a class="toc-link" href="#story"><span>Story</span></a>
-{% endif %}{% if thing.story and thing.story.engineering | length %}<a class="toc-link" href="#build"><span>The build</span></a>
+{% endif %}{% if thing.posts | length %}<a class="toc-link" href="#posts"><span>Posts</span><span class="toc-count">{{ thing.posts | length }}</span></a>
+{% endif %}{% if thing.artifacts | length %}<a class="toc-link" href="{{ "#artifacts" if thing.artifactPicks | length or not thing.artifactPosts | length else thing.artifactsPage }}"><span>Artifacts</span><span class="toc-count">{{ thing.artifacts | length }}</span></a>
+{% if not thing.artifactPosts | length %}{% for bundle in thing.bundles %}<a class="toc-link toc-sub" href="#artifacts-{{ bundle.id }}"><span>{{ bundle.title }}</span><span class="toc-count">{{ bundle.artifacts | length }}</span></a>
+{% endfor %}{% endif %}{% endif %}{% if thing.story and thing.story.engineering | length %}<a class="toc-link" href="#build"><span>The build</span></a>
 {% endif %}<a class="toc-link" href="#record"><span>The record</span></a>
 {% if thing.gadget %}<a class="toc-link" href="#gadget"><span>Gadget</span></a>
-{% endif %}{% if thing.artifacts | length %}<a class="toc-link" href="#artifacts"><span>Artifacts</span><span class="toc-count">{{ thing.artifacts | length }}</span></a>
-{% for bundle in thing.bundles %}<a class="toc-link toc-sub" href="#artifacts-{{ bundle.id }}"><span>{{ bundle.title }}</span><span class="toc-count">{{ bundle.artifacts | length }}</span></a>
-{% endfor %}{% endif %}{% if thing.activity %}<a class="toc-link" href="#activity"><span>Activity</span></a>
+{% endif %}{% if thing.activity %}<a class="toc-link" href="#activity"><span>Activity</span></a>
 {% endif %}{% if thing.sources | length %}<a class="toc-link" href="#sources"><span>Sources</span><span class="toc-count">{{ thing.sources | length }}</span></a>
 {% endif %}{% if thing.connections | length or thing.inbound | length %}<a class="toc-link" href="#connections"><span>Connections</span><span class="toc-count">{{ (thing.connections | length) + (thing.inbound | length) }}</span></a>
 {% endif %}{% if thing.story and thing.story.related | length %}<a class="toc-link" href="#related"><span>Related</span><span class="toc-count">{{ thing.story.related | length }}</span></a>
-{% endif %}{% if thing.events | length %}<a class="toc-link" href="#history"><span>History</span><span class="toc-count">{{ thing.events | length }}</span></a>
 {% endif %}
 {% endmacro -%}
-<article class="thing h-entry" data-pagefind-body>
+<article class="thing h-entry" data-pagefind-body data-pagefind-filter="page:thing">
   <span hidden data-pagefind-meta="image:"></span>
   <data class="u-url" value="{{ site.url }}{{ page.url }}"></data>
   <a class="p-author h-card" href="{{ owner.url }}" hidden data-pagefind-ignore>{{ owner.name }}</a>
@@ -105,6 +105,72 @@ eleventyComputed:
   {% if thing.body | trim %}
   <section class="story e-content" id="story">
     {{ thing.body | md | safe }}
+  </section>
+  {% endif %}
+
+  {#- Its posts: the newest in full, the rest a line each under their months, all of it without a script. An old
+      address on this page (#history, a bundle's, an artifact's) lands on the post that has it now. #}
+  {% if thing.posts | length %}
+  <section class="thing-posts" id="posts">
+    <span class="anchor" id="history"></span>
+    <h2>Posts {{ permalink("posts", "Posts") }}</h2>
+    <ol class="post-rows">
+      {% for post in thing.latestPosts %}
+      <li class="post-row">
+        <div>
+          {{ postAnchors(post, thing) }}<p class="meta"><time datetime="{{ post.date }}">{{ post.date | date }}</time> · {{ post.kind }}</p>
+          <h3><a href="{{ post.page }}">{{ post.title }}</a></h3>
+          <p class="clamp-two">{{ post.summary }}</p>
+        </div>
+        {{ postThumb(post, 176) }}
+      </li>
+      {% endfor %}
+    </ol>
+    {% set lastShown = thing.latestPosts | last %}
+    {% for group in thing.earlierPosts %}
+    <h3 class="post-lines-head">{% if loop.first and lastShown.date.slice(0, 7) == group.posts[0].date.slice(0, 7) %}Earlier in {{ group.label }}{% else %}{{ group.label }}{% endif %}</h3>
+    <ol class="post-lines">
+      {% for post in group.posts %}<li>{{ postAnchors(post, thing) }}<time class="meta" datetime="{{ post.date }}">{{ post.date | dayMonth }}</time><a href="{{ post.page }}">{{ post.title }}</a></li>
+      {% endfor %}
+    </ol>
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  {#- Artifacts: once a post holds any, a few of them, each from a different post, and a page of them all. Until then a
+      thing's bundles are shelves here. Every address that was on this page still lands: a post's pieces in the list
+      above, the thing's own here. #}
+  {% if thing.artifactPicks | length or (thing.artifacts | length and not thing.artifactPosts | length) %}
+  <section class="artifacts" id="artifacts">
+    {% if thing.artifactPosts | length %}
+    {% for bundle in thing.bundles %}<span class="anchor" id="artifacts-{{ bundle.id }}"></span>{% endfor %}
+    {% for artifact in thing.ownArtifacts %}<span class="anchor" id="{{ artifact.anchor }}"></span>{% endfor %}
+    <div class="shelf-head">
+      <h2>Artifacts {{ permalink("artifacts", "Artifacts") }}</h2>
+      {% if thing.artifactsPage %}<a class="more" href="{{ thing.artifactsPage }}">All {{ thing.artifacts | length }}</a>{% endif %}
+    </div>
+    <ul class="artifact-picks">
+      {% for artifact in thing.artifactPicks %}
+      <li><a class="artifact-image" href="{{ artifact.page }}" tabindex="-1" aria-hidden="true">{{ picture(artifact.image, artifact.title, "(max-width: 540px) calc(100vw - 32px), 340px") }}</a>
+        <a href="{{ artifact.page }}"><b>{{ artifact.title }}</b></a>
+        {% if artifact.post %}<span class="meta">From {{ artifact.post.title }}</span>{% endif %}</li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <h2>Artifacts {{ permalink("artifacts", "Artifacts") }}</h2>
+    <p class="muted">Files from the project itself, kept as they were.{% if thing.artifactsPage %} <a href="{{ thing.artifactsPage }}">All {{ thing.artifacts | length }} on one page</a>.{% endif %}</p>
+    {% if thing.bundles | length %}
+    {% for bundle in thing.bundles %}
+    {% call shelf("artifacts-" + bundle.id, bundle.title, bundle.caption, bundle.cardWidth, (thing.artifactsPage + "#" + bundle.id) if (thing.artifactsPage and bundle.artifacts.length > 3), "All " + (bundle.artifacts | length), false, "h3", "artifact-bundle", true) %}
+      {% for artifact in bundle.artifacts %}{{ artifactCard(artifact, "h4", "div", bundle.cardWidth) }}{% endfor %}
+    {% endcall %}
+    {% endfor %}
+    {% else %}
+    <ul class="artifact-list">
+      {% for artifact in thing.artifacts %}{{ artifactCard(artifact, "h3") }}{% endfor %}
+    </ul>
+    {% endif %}
+    {% endif %}
   </section>
   {% endif %}
 
@@ -170,27 +236,6 @@ eleventyComputed:
     <p class="muted">{{ thing.gadget.summary }} <span class="gadget-needs-script">It runs in your browser, with JavaScript on.</span></p>
     {% if gadget.css %}<link rel="stylesheet" href="{{ gadget.css }}" />{% endif %}
     {% include "gadgets/" + thing.id + ".njk" %}
-  </section>
-  {% endif %}
-
-  {#- Artifacts: a thing may put them in bundles, each a shelf that holds every piece of it, so an address like
-      #artifact-<file> always lands on its piece. A large set also has a page of its own that shows them all at once
-      (thing-artifacts.njk). #}
-  {% if thing.artifacts | length %}
-  <section class="artifacts" id="artifacts">
-    <h2>Artifacts {{ permalink("artifacts", "Artifacts") }}</h2>
-    <p class="muted">Files from the project itself, kept as they were.{% if thing.artifactsPage %} <a href="{{ thing.artifactsPage }}">All {{ thing.artifacts | length }} on one page</a>.{% endif %}</p>
-    {% if thing.bundles | length %}
-    {% for bundle in thing.bundles %}
-    {% call shelf("artifacts-" + bundle.id, bundle.title, bundle.caption, bundle.cardWidth, (thing.artifactsPage + "#" + bundle.id) if (thing.artifactsPage and bundle.artifacts.length > 3), "All " + (bundle.artifacts | length), false, "h3", "artifact-bundle", true) %}
-      {% for artifact in bundle.artifacts %}{{ artifactCard(artifact, "h4", "div", bundle.cardWidth) }}{% endfor %}
-    {% endcall %}
-    {% endfor %}
-    {% else %}
-    <ul class="artifact-list">
-      {% for artifact in thing.artifacts %}{{ artifactCard(artifact, "h3") }}{% endfor %}
-    </ul>
-    {% endif %}
   </section>
   {% endif %}
 
@@ -319,22 +364,6 @@ eleventyComputed:
   <section class="related" id="related">
     <h2>Related {{ permalink("related", "Related") }}</h2>
     <p>{% for id in thing.story.related %}{% set other = site | thing(id) %}{% if other %}<a class="tag" href="{{ other.page }}">{{ other.title }}</a> {% endif %}{% endfor %}</p>
-  </section>
-  {% endif %}
-
-  {% if thing.events | length %}
-  <section class="events" id="history">
-    <h2>History {{ permalink("history", "History") }}</h2>
-    <ol class="event-list">
-      {% for event in thing.events %}
-      <li>
-        <time datetime="{{ event.date }}">{{ event.date | date }}</time>
-        <span class="kind kind-{{ event.kind }}">{{ event.kind }}</span>
-        <a href="{{ event | eventPage }}"><strong>{{ event.title }}</strong></a>
-        <p>{{ event.summary }} <a href="{{ event.source | ref("source") }}">Source</a></p>
-      </li>
-      {% endfor %}
-    </ol>
   </section>
   {% endif %}
 

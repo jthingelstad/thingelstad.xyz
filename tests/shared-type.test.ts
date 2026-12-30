@@ -76,6 +76,7 @@ test('every page loads the shared type from this site, and no font host', () => 
     assert.ok(pages.length > 50);
     for (const file of pages) {
       const html = readFileSync(join(out, file), 'utf8');
+      if (html.includes('http-equiv="refresh"')) continue; // /posts/ only sends a reader on to /years/
       const head = html.match(/<head>[\s\S]*?<\/head>/)?.[0] ?? '';
       const preloads = [
         ...head.matchAll(/<link rel="preload" href="([^"]+)" as="font" type="font\/woff2" crossorigin \/>/g)
