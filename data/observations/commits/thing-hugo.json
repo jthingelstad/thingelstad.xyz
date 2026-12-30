@@ -2,9 +2,11 @@
   "kind": "commits",
   "repository": "jthingelstad/thing-hugo",
   "url": "https://github.com/jthingelstad/thing-hugo",
-  "observedAt": "2026-12-24T17:42:31.458Z",
+  "observedAt": "2026-12-30T18:26:14.885Z",
   "branch": "main",
   "commits": [
+    {"sha":"dd7f0d2d7b3d","date":"2026-12-30T16:12:58.000Z","subject":"2.0.49: On This Day survives micro.blog's partial builds","by":"agent","agents":["claude"]},
+    {"sha":"8621fc56f925","date":"2026-12-30T15:45:53.000Z","subject":"2.0.48: posts on Look Up and One Horizon link to their photo there","by":"agent","agents":["claude"]},
     {"sha":"f2f8b3968f1d","date":"2026-12-24T09:25:52.000Z","subject":"2.0.47: llms.txt summaries are plain text again","by":"agent","agents":["claude"]},
     {"sha":"5d540d255d9e","date":"2026-12-06T17:11:19.000Z","subject":"Sync sites.json: the thingelstad.com MCP listed, out of the strip","by":"agent","agents":["claude"]},
     {"sha":"6e885dd9c6b7","date":"2026-12-02T18:52:55.000Z","subject":"2.0.46: the card's wait ends with its token, and a late checkbox is asked for","by":"agent","agents":["claude"]},

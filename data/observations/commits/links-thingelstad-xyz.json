@@ -2,9 +2,10 @@
   "kind": "commits",
   "repository": "jthingelstad/links.thingelstad.xyz",
   "url": "https://github.com/jthingelstad/links.thingelstad.xyz",
-  "observedAt": "2026-12-29T18:49:14.027Z",
+  "observedAt": "2026-12-30T18:26:14.885Z",
   "branch": "main",
   "commits": [
+    {"sha":"7417766d9d27","date":"2026-12-30T06:58:58.000Z","subject":"Nightly: sync and enrichment, 2026-12-30","by":"agent"},
     {"sha":"31bb1f2bf0d3","date":"2026-12-29T06:45:35.000Z","subject":"Nightly: sync and enrichment, 2026-12-29","by":"agent"},
     {"sha":"6119a799e07c","date":"2026-12-28T06:44:58.000Z","subject":"Nightly: sync and enrichment, 2026-12-28","by":"agent"},
     {"sha":"dd257387e809","date":"2026-12-27T06:52:24.000Z","subject":"Nightly: sync and enrichment, 2026-12-27","by":"agent"},
