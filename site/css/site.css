@@ -2506,57 +2506,6 @@ h4:hover > .permalink,
   letter-spacing: -0.04em;
 }
 
-.ledger {
-  padding: 0;
-  margin: 0;
-  list-style: none;
-}
-
-.ledger-event {
-  display: grid;
-  grid-template-columns: 110px minmax(0, 1fr);
-  gap: 4px 20px;
-  padding: 14px 0;
-  border-top: 1px solid var(--line);
-  scroll-margin-top: 16px;
-}
-
-.ledger-event[hidden] {
-  display: none;
-}
-
-.ledger-event:target {
-  background: var(--soft);
-}
-
-.ledger-event h3 {
-  margin: 0 0 4px;
-  font-size: var(--jt-size-base);
-}
-
-.ledger-event .small {
-  margin: 0 0 6px;
-}
-
-.ledger-when {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  margin: 0;
-  font-size: var(--jt-size-small);
-  font-weight: 600;
-}
-
-.ledger-when .meta {
-  font-weight: 400;
-}
-
-@media (width <= 40rem) {
-  .ledger-event {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
 /* /artifacts/ */
 .pull-quote {
   margin: 8px 0 0;
@@ -3629,4 +3578,576 @@ h4:hover > .permalink,
 .thing-status-line .more,
 .thing-main {
   overflow-wrap: anywhere;
+}
+
+/* An old address that has moved: it takes no room and lands where the thing is now. */
+.anchor {
+  display: block;
+  height: 0;
+  scroll-margin-top: 16px;
+}
+
+/* A post (/posts/<id>/): its words in the reading column, what it is about beside them. */
+.post-header {
+  max-width: 860px;
+}
+
+.post-header h1,
+.artifact-page h1 {
+  margin: 12px 0 0;
+  text-wrap: balance;
+}
+
+.artifact-page h1 {
+  max-width: 860px;
+  font-size: 44px;
+}
+
+.post-header .lede {
+  max-width: none;
+  margin: 16px 0 0;
+}
+
+.post-meta {
+  margin: 16px 0 0;
+  color: var(--muted);
+  font-size: var(--jt-size-meta);
+}
+
+.post-tags,
+.post-source {
+  display: none;
+}
+
+.post-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 720px) minmax(0, 260px);
+  gap: 40px 72px;
+  justify-content: space-between;
+  margin-top: 36px;
+}
+
+.post-body > :first-child {
+  margin-top: 0;
+}
+
+.post-figures {
+  display: grid;
+  gap: 28px 20px;
+  margin: 32px 0;
+}
+
+.post-figures.is-set {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+}
+
+.post-figure {
+  min-width: 0;
+  margin: 0;
+}
+
+.post-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--artifact-ground);
+}
+
+/* A tall picture, a phone's screen, stands at a size that leaves its words in view. */
+.post-figures:not(.is-set) .post-figure.is-tall img {
+  width: auto;
+  max-width: 100%;
+  max-height: 640px;
+}
+
+.post-figure figcaption {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: var(--jt-size-small);
+  line-height: 1.5;
+}
+
+.post-figure figcaption a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--underline);
+  text-underline-offset: 3px;
+}
+
+.post-aside {
+  font-size: var(--jt-size-small);
+  overflow-wrap: anywhere;
+}
+
+.post-aside p {
+  margin: 0 0 24px;
+}
+
+.post-aside .label {
+  margin: 0 0 6px;
+}
+
+.post-things {
+  display: grid;
+  gap: 10px;
+  padding: 0;
+  margin: 0 0 24px;
+  list-style: none;
+}
+
+.site-main .post-things li a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.post-near {
+  padding-top: 28px;
+  margin-top: 48px;
+  border-top: 1px solid var(--line);
+}
+
+.post-near h2 {
+  margin: 0 0 14px;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: var(--jt-size-small);
+  font-weight: 400;
+  letter-spacing: normal;
+}
+
+.post-near-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.post-near-cards a {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px 18px;
+  border-radius: 12px;
+  background: var(--soft);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.post-near-cards a:hover b {
+  color: var(--accent-text);
+}
+
+/* Posts in a list: on a thing's page the newest in full and the rest a line each, on a year's page by month. */
+.post-rows,
+.post-lines {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.post-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 24px;
+  align-items: start;
+  padding: 18px 0;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 16px;
+}
+
+.post-row.is-dated {
+  grid-template-columns: 120px minmax(0, 1fr) auto;
+}
+
+.post-row[hidden] {
+  display: none;
+}
+
+.post-row:target,
+.post-lines li:has(> .anchor:target) {
+  background: var(--soft);
+}
+
+.post-row .meta {
+  display: block;
+  margin: 0;
+}
+
+.post-row.is-dated .meta > * {
+  display: block;
+}
+
+.post-row h3,
+.post-row h4 {
+  margin: 2px 0 4px;
+  font-size: 20px;
+  line-height: 1.3;
+}
+
+.post-row h4 {
+  margin-top: 0;
+}
+
+.post-row .clamp-two {
+  margin: 0;
+  font-size: var(--jt-size-small);
+  line-height: 1.5;
+}
+
+.post-row .year-tags {
+  margin-top: 8px;
+}
+
+.post-thumb {
+  display: block;
+  width: 176px;
+  aspect-ratio: 8 / 5;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--artifact-ground);
+}
+
+.site-main li .post-thumb:not(.tag) {
+  text-decoration: none;
+}
+
+.is-dated .post-thumb {
+  width: 144px;
+}
+
+.post-thumb img,
+.artifact-siblings img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* A file with no picture: its title and kind, on a sheet of its own. */
+.file-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  height: 100%;
+  padding: 12px;
+  background: var(--field);
+  color: var(--muted);
+  font-size: var(--jt-size-label);
+  line-height: 1.3;
+  text-decoration: none;
+}
+
+.file-tile b {
+  overflow: hidden;
+  color: var(--ink);
+}
+
+.post-lines-head {
+  margin: 24px 0 6px;
+  font-size: var(--jt-size-base);
+}
+
+.post-lines li {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  gap: 0 12px;
+  align-items: baseline;
+  padding: 6px 0;
+  font-size: var(--jt-size-small);
+}
+
+.post-lines .anchor {
+  grid-column: 1 / -1;
+}
+
+.search-posts {
+  margin-top: 40px;
+}
+
+.search-posts .post-lines li {
+  grid-template-columns: 116px minmax(0, 1fr);
+}
+
+.post-month {
+  scroll-margin-top: 16px;
+}
+
+.post-month h3 {
+  margin: 20px 0 10px;
+}
+
+.post-month:not(:has(.post-row:not([hidden]))) {
+  display: none;
+}
+
+#ledger .jumps {
+  margin-top: 0;
+}
+
+/* A few of a thing's artifacts, once its posts hold them. */
+.artifact-picks {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px 20px;
+  padding: 0;
+  margin: 12px 0 0;
+  list-style: none;
+  font-size: var(--jt-size-small);
+  line-height: 1.4;
+}
+
+.artifact-picks .artifact-image {
+  display: block;
+  padding: 0;
+  margin-bottom: 10px;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+}
+
+.artifact-picks .artifact-image img {
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  object-fit: cover;
+  object-position: top;
+}
+
+.artifact-picks .meta {
+  display: block;
+  margin-top: 2px;
+}
+
+/* An artifact's own page (/artifacts/<thing>/<file>/): the picture, then what it is. */
+.artifact-full {
+  display: block;
+  width: min(100%, var(--wide));
+  margin-top: 28px;
+}
+
+.artifact-full img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--artifact-ground);
+}
+
+.artifact-full.is-tall {
+  width: min(100%, var(--wide), calc(820px * var(--shape)));
+}
+
+.artifact-about {
+  display: grid;
+  grid-template-columns: minmax(0, 640px) minmax(0, 380px);
+  gap: 24px 60px;
+  justify-content: space-between;
+  margin-top: 28px;
+}
+
+.artifact-about p:first-child {
+  margin-top: 0;
+}
+
+.artifact-about dl {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  gap: 6px 12px;
+  align-content: start;
+  margin: 0;
+  font-size: var(--jt-size-small);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.artifact-about dt {
+  color: var(--muted);
+}
+
+.artifact-about dd {
+  margin: 0;
+}
+
+.artifact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.site-main p a.pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 4px 18px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--ink);
+  font-size: var(--jt-size-meta);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.site-main p a.pill:hover {
+  background: var(--soft);
+}
+
+.artifact-document {
+  padding: 40px 48px;
+  margin-top: 32px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--field);
+  overflow-wrap: anywhere;
+}
+
+.artifact-document > * {
+  max-width: 760px;
+}
+
+.artifact-document > :first-child {
+  margin-top: 0;
+}
+
+.artifact-document :is(th, td) {
+  padding: 6px 16px 6px 0;
+  text-align: left;
+  vertical-align: top;
+}
+
+.artifact-document pre,
+.artifact-document table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  font-size: var(--jt-size-label);
+}
+
+.artifact-siblings {
+  margin-top: 48px;
+}
+
+.artifact-siblings h2 {
+  font-size: 22px;
+}
+
+.artifact-siblings ul {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 20px 16px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.site-main .artifact-siblings li a {
+  color: var(--ink);
+  font-size: var(--jt-size-label);
+  line-height: 1.35;
+  text-decoration: none;
+}
+
+.artifact-siblings img,
+.artifact-siblings .file-tile {
+  height: auto;
+  aspect-ratio: 8 / 5;
+  margin-bottom: 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.site-main .artifact-siblings a[aria-current] {
+  color: var(--accent-text);
+  font-weight: 700;
+}
+
+.artifact-siblings a[aria-current] img,
+.artifact-siblings a[aria-current] .file-tile {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (width <= 60rem) {
+  .post-grid {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 24px;
+  }
+
+  .post-aside {
+    display: none;
+  }
+
+  .post-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 12px 0 0;
+  }
+
+  .post-source {
+    display: block;
+    font-size: var(--jt-size-small);
+  }
+
+  .artifact-about {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (width <= 40rem) {
+  .post-header h1 {
+    font-size: 38px;
+  }
+
+  .artifact-page h1 {
+    font-size: 32px;
+  }
+
+  .post-row,
+  .post-row.is-dated {
+    grid-template-columns: minmax(0, 1fr) 96px;
+    gap: 4px 14px;
+  }
+
+  .post-row.is-dated > .meta {
+    grid-column: 1 / -1;
+  }
+
+  .post-row.is-dated > .meta > * {
+    display: inline;
+  }
+
+  .post-row.is-dated > .meta span::before {
+    content: '· ';
+  }
+
+  .post-row > div:only-of-type:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .post-thumb,
+  .is-dated .post-thumb {
+    width: 96px;
+  }
+
+  .post-thumb .file-tile b {
+    display: none;
+  }
+
+  .artifact-picks {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .artifact-siblings ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .artifact-document {
+    padding: 24px 18px;
+  }
 }

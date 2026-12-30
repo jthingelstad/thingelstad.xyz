@@ -15,8 +15,8 @@
     {% for href in assets.fontPreloads %}<link rel="preload" href="{{ href }}" as="font" type="font/woff2" crossorigin />
     {% endfor %}<link rel="stylesheet" href="{{ assets.tokens }}" />
     <link rel="stylesheet" href="{{ assets.css }}" />
-    <link rel="alternate" type="application/rss+xml" title="{{ site.title }} History" href="/feed.xml" />
-    <link rel="alternate" type="application/feed+json" title="{{ site.title }} History" href="/feed.json" />
+    <link rel="alternate" type="application/rss+xml" title="{{ site.title }} Posts" href="/feed.xml" />
+    <link rel="alternate" type="application/feed+json" title="{{ site.title }} Posts" href="/feed.json" />
     <link rel="alternate" type="application/rss+xml" title="{{ site.title }} Activity" href="/activity.xml" />
     {% if markdownTwin %}<link rel="alternate" type="text/markdown" href="{{ markdownTwin }}" />{% endif %}
     {% for href in owner.rel_me %}<link rel="me" href="{{ href }}" />
@@ -26,8 +26,8 @@
     <meta property="og:url" content="{{ site.url }}{{ page.url }}" />
     <meta property="og:site_name" content="{{ site.title }}" />
     {#- A thing's page shares its face (its screenshot, else its best artifact image; faceOf in collection/site.ts),
-        or none; every other page this site's front page. #}
-    {%- if thing and thing.page == page.url %}{% set share = thing.face %}{% else %}{% set share = site.face %}{% endif %}
+        or none; a post's and an artifact's page their picture when they have one; every other page this site's front page. #}
+    {%- if thing and thing.page == page.url %}{% set share = thing.face %}{% elif post and post.face and post.page == page.url %}{% set share = post.face %}{% elif kept and kept.face %}{% set share = kept.face %}{% else %}{% set share = site.face %}{% endif %}
     {% if share %}
     <meta property="og:image" content="{{ site.url }}{{ share.src }}" />
     <meta property="og:image:width" content="{{ share.width }}" />
@@ -45,7 +45,7 @@
       <a class="wordmark" href="/"><span class="mark" aria-hidden="true">T</span>{{ site.title }}</a>
       <nav aria-label="Site">
         {%- for link in [["Things", "/things/"], ["Stories", "/stories/"], ["Interviews", "/interviews/"], ["Artifacts", "/artifacts/"], ["Years", "/years/"], ["Search", "/search/"]] %}
-        <a href="{{ link[1] }}"{% if page.url.startsWith(link[1]) %} aria-current="page"{% endif %}>{{ link[0] }}</a>
+        <a href="{{ link[1] }}"{% if page.url.startsWith(link[1]) or (link[1] == '/years/' and page.url.startsWith('/posts/')) %} aria-current="page"{% endif %}>{{ link[0] }}</a>
         {%- endfor %}
       </nav>
     </header>

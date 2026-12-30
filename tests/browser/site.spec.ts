@@ -18,7 +18,15 @@ type Thing = {
   topics: string[];
   sources: { kind: string }[];
   bundles?: { id: string; title: string; caption?: string }[];
-  artifacts?: { file: string; url: string; preview?: string; bundle?: string }[];
+  artifacts?: {
+    file: string;
+    title: string;
+    url: string;
+    page: string;
+    post?: string;
+    preview?: string;
+    bundle?: string;
+  }[];
   screenshot?: { url: string };
   gadget?: { title: string; summary: string };
 };
@@ -26,7 +34,19 @@ type Output = {
   featured: string[];
   things: Thing[];
   topics: { id: string; title: string }[];
-  history: { id: string; title: string; date: string; kind: string }[];
+  // The posts, under the name the file has always had for them.
+  history: {
+    id: string;
+    title: string;
+    summary: string;
+    date: string;
+    kind: string;
+    things: string[];
+    page: string;
+    markdown: string;
+    artifacts?: string[];
+    body?: string;
+  }[];
   stories: { id: string; title: string; page: string; things: string[]; events: string[] }[];
   interviews: {
     id: string;
@@ -37,9 +57,14 @@ type Output = {
     questions: { n: number; title: string; url: string; things: string[] }[];
   }[];
 };
-const { featured, things, topics, history, stories, interviews } = JSON.parse(
-  readFileSync('_site/things.json', 'utf8')
-) as Output;
+const {
+  featured,
+  things,
+  topics,
+  history: posts,
+  stories,
+  interviews
+} = JSON.parse(readFileSync('_site/things.json', 'utf8')) as Output;
 type SharedSite = { id: string; strip_label: string; url: string; in_sites_strip: boolean };
 type Owner = { name: string; url: string; avatar: string; note: string; rel_me: string[] };
 const shared = JSON.parse(readFileSync('data/sites.json', 'utf8')) as { owner: Owner; sites: SharedSite[] };
@@ -433,7 +458,7 @@ test('every section and artifact of a thing has an address, and its # link copie
   const { id, artifacts, bundles } = things.find((thing) => thing.id === 'road-sign-math')!;
   await page.goto(`/things/${id}/`);
   // The sections are fixed words, never a heading's text, so a retitle never breaks a link someone sent.
-  for (const section of ['story', 'build', 'artifacts', 'sources', 'connections', 'related', 'history'])
+  for (const section of ['story', 'build', 'artifacts', 'sources', 'connections', 'related', 'posts'])
     await expect(page.locator(`.thing-main > section[id="${section}"]`), section).toHaveCount(1);
   // Each artifact is named by its file, the same name as its own address, and its # link is that anchor.
   const cards = page.locator('.artifact');
@@ -472,10 +497,76 @@ test('every section and artifact of a thing has an address, and its # link copie
   expect(await card.evaluate((element) => getComputedStyle(element).backgroundColor)).not.toBe('rgba(0, 0, 0, 0)');
   await expect(card.locator('.permalink')).toHaveCSS('opacity', '1');
   // A link to a section opens on its heading, in the green.
+  await page.goto(`/things/${id}/#posts`);
+  await expect(page.locator('#posts h2')).toBeInViewport();
+  // The posts were the history, and a link sent to that still opens on them.
   await page.goto(`/things/${id}/#history`);
-  await expect(page.locator('#history h2')).toBeInViewport();
+  await expect(page.locator('#posts h2')).toBeInViewport();
   expect(await fitsViewport(page)).toBe(true);
   expect(errors).toEqual([]);
+});
+
+test('a post is one h-entry with its day, its words, its things, its pictures and its source', async ({ page }) => {
+  const errors = watchErrors(page);
+  const full = posts.find((post) => post.id === 'kubb-throwing-wood-web-4-0-0')!;
+  const short = posts.find((post) => !post.body && !post.artifacts)!;
+  for (const post of [full, short]) {
+    const path = new URL(post.page).pathname;
+    await page.goto(path);
+    expect((await microformatRoots(page)).toSorted(), path).toEqual(['h-card', 'h-entry']);
+    const entry = page.locator('article.h-entry');
+    await expect(entry.locator('.p-name'), path).toHaveText(post.title);
+    await expect(entry.locator('.p-summary'), path).toHaveText(post.summary);
+    await expect(entry.locator('.dt-published'), path).toHaveAttribute('datetime', post.date);
+    await expect(entry.locator('data.u-url'), path).toHaveAttribute('value', post.page);
+    await expect(page.locator('link[rel="canonical"]'), path).toHaveAttribute('href', post.page);
+    await expect(page.locator('link[type="text/markdown"]'), path).toHaveAttribute(
+      'href',
+      new URL(post.markdown).pathname
+    );
+    // Its things stand beside it in a wide window and under its title in a narrow one, never both.
+    await expect(page.locator('.post-tags a:visible, .post-things a:visible'), path).toHaveCount(post.things.length);
+    await expect(entry.locator('.e-content img'), path).toHaveCount(post.artifacts?.length ?? 0);
+    expect(await fitsViewport(page), path).toBe(true);
+  }
+  await page.goto(new URL(full.page).pathname);
+  await page.locator('.post-figure figcaption a').first().click();
+  await expect(page).toHaveURL(new RegExp(`${new URL(full.artifacts![0]).pathname}$`));
+  expect(errors).toEqual([]);
+});
+
+test('an artifact’s page shows it, says where it is from, and opens and downloads the file', async ({
+  page,
+  request
+}) => {
+  const errors = watchErrors(page);
+  await page.goto('/artifacts/kubb-throwing-wood-web/the-hand.png/');
+  const file = '/things/kubb-throwing-wood-web/artifacts/the-hand.png';
+  await expect(page.locator('.artifact-full')).toHaveAttribute('href', file);
+  await expect(page.locator('.artifact-actions a[download]')).toHaveAttribute('href', file);
+  expect((await request.get(file)).headers()['content-type']).toBe('image/png');
+  await expect(page.locator('.artifact-siblings li')).toHaveCount(5);
+  await expect(page.locator('.artifact-siblings a[aria-current="page"]')).toHaveText('The hand, in the lesson');
+  await page.locator('.artifact-about dd a').first().click();
+  await expect(page).toHaveURL(/\/posts\/kubb-throwing-wood-web-4-0-0\/$/);
+  // A document is read on its page, without its own title a second time.
+  await page.goto('/artifacts/kubb-throwing-wood/woodcut-spec.md/');
+  await expect(page.locator('h1')).toHaveCount(1);
+  await expect(page.locator('.artifact-document h2').first()).toBeVisible();
+  expect(await fitsViewport(page)).toBe(true);
+  expect(errors).toEqual([]);
+});
+
+test('an artifact or bundle that moved into a post is still where its old address points', async ({ page }) => {
+  const web = things.find((thing) => thing.id === 'kubb-throwing-wood-web')!;
+  await page.goto('/things/kubb-throwing-wood-web/');
+  const ids = new Set(
+    await page.locator('.thing-main [id]').evaluateAll((elements) => elements.map((element) => element.id))
+  );
+  for (const artifact of web.artifacts!) expect(ids, artifact.file).toContain(`artifact-${artifact.file}`);
+  await page.goto('/things/kubb-throwing-wood-web/#artifact-the-hand.png');
+  await expect(page.locator('.post-row', { has: page.locator('[id="artifact-the-hand.png"]') })).toBeInViewport();
+  await expect(page.locator('.artifact-picks li')).toHaveCount(3);
 });
 
 test('connections link both ways and topics gather their things', async ({ page }) => {
@@ -540,12 +631,12 @@ test('years chart the record, and each year opens what started, ended and happen
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('2026');
   await expect(page.locator('#started .shelf-card').first()).toBeVisible();
   await expect(page.locator('#work .work-tile').first()).toContainText('commits');
-  const events = history.filter((event) => event.date.startsWith('2026'));
-  await expect(page.locator('.ledger-event')).toHaveCount(events.length);
+  const year = posts.filter((post) => post.date.startsWith('2026'));
+  await expect(page.locator('#ledger .post-row')).toHaveCount(year.length);
   expect(await fitsViewport(page)).toBe(true);
-  const kind = events[0].kind;
+  const kind = year[0].kind;
   await page.locator(`[data-filter-axis="kind"] [data-value="${kind}"]`).click();
-  await expect(page.locator('.ledger-event:visible')).toHaveCount(events.filter((e) => e.kind === kind).length);
+  await expect(page.locator('#ledger .post-row:visible')).toHaveCount(year.filter((p) => p.kind === kind).length);
   await page.locator('.year-nav a[rel="prev"]').click();
   await expect(page).toHaveURL(/\/years\/2025\/$/);
   await page.goto('/years/2003/');
@@ -553,13 +644,12 @@ test('years chart the record, and each year opens what started, ended and happen
   expect(errors).toEqual([]);
 });
 
-test('the old pages’ fragments reach the year they name', async ({ page }) => {
+test('the old pages’ fragments reach the post or the year they name', async ({ page }) => {
   // CloudFront redirects /history/, /timeline/ and /activity/ to /years/ and the browser keeps the fragment
   // (tests/deployment.test.ts covers the redirects, which the local server does not run).
-  const event = history[0];
-  const year = event.date.slice(0, 4);
+  const event = posts[0];
   await page.goto(`/years/#${event.id}`);
-  await expect(page).toHaveURL(new RegExp(`/years/${year}/#${event.id}$`));
+  await expect(page).toHaveURL(new RegExp(`/posts/${event.id}/#${event.id}$`));
   await expect(page.locator(`[id="${event.id}"]`)).toBeInViewport();
   await page.goto('/years/#2013');
   await expect(page).toHaveURL(/\/years\/2013\/$/);
@@ -572,7 +662,7 @@ test('the old pages’ fragments reach the year they name', async ({ page }) => 
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Years');
 });
 
-test('artifacts gather on one page, each leading to its place on its thing’s page', async ({ page }) => {
+test('artifacts gather on one page, each leading to a page of its own', async ({ page }) => {
   const errors = watchErrors(page);
   await page.goto('/artifacts/');
   await expect(page.locator('.site-header nav a[aria-current="page"]')).toHaveText('Artifacts');
@@ -591,10 +681,10 @@ test('artifacts gather on one page, each leading to its place on its thing’s p
   await expect.poll(() => track.evaluate((element) => element.scrollLeft)).toBeGreaterThan(before);
   const figure = shelf.locator('.artifact-figure').first();
   const href = (await figure.getAttribute('href'))!;
-  expect(href).toMatch(/^\/things\/[a-z0-9-]+\/#artifact-/);
+  expect(href).toMatch(/^\/artifacts\/[a-z0-9-]+\/[^/]+\/$/);
   await figure.click();
   await expect(page).toHaveURL(new RegExp(`${href.replace(/[.*+?^$()|[\]\\]/g, '\\$&')}$`));
-  await expect(page.locator(`[id="${decodeURIComponent(href.split('#')[1])}"]`)).toBeVisible();
+  await expect(page.locator('.artifact-page h1')).toBeVisible();
   expect(errors).toEqual([]);
 });
 
@@ -623,10 +713,12 @@ test('a story tells an idea across several things in order, and each thing links
   expect(errors).toEqual([]);
 });
 
-test('a thing’s events lead to their year, and the machine outputs are reachable', async ({ page }) => {
+test('a thing’s posts lead to their pages, and the machine outputs are reachable', async ({ page }) => {
   const errors = watchErrors(page);
   await page.goto('/things/weekly-thing/');
-  await page.locator('.event-list').getByRole('link').first().click();
+  await page.locator('.post-rows h3').getByRole('link').first().click();
+  await expect(page).toHaveURL(/\/posts\/[a-z0-9-]+\/$/);
+  await page.locator('.crumbs a').last().click();
   await expect(page).toHaveURL(/\/years\/\d{4}\/#[a-z0-9-]+$/);
   const anchor = new URL(page.url()).hash.slice(1);
   await expect(page.locator(`#${anchor}`)).toBeInViewport();
@@ -637,7 +729,8 @@ test('a thing’s events lead to their year, and the machine outputs are reachab
     '/llms.txt',
     '/llms-full.txt',
     '/things.json',
-    '/things/weekly-thing.md'
+    '/things/weekly-thing.md',
+    '/posts/weekly-thing-100.md'
   ]) {
     const response = await page.request.get(path);
     expect(response.ok(), path).toBe(true);
@@ -1020,7 +1113,7 @@ test('each feed is served as the type its head link names, and the sitemap lists
     .locator('.site-header nav a')
     .evaluateAll((links) => links.map((link) => link.getAttribute('href')!));
   expect(header).toContain('/search/');
-  for (const path of [...header, '/years/2026/', ...things.map((thing) => new URL(thing.page).pathname)])
+  for (const path of [...header, '/years/2026/', ...[...things, ...posts].map((item) => new URL(item.page).pathname)])
     expect(pages, path).toContain(path);
 });
 
@@ -1078,6 +1171,10 @@ test('the shared type: Inter Tight headings, Inter text, nothing under 14px, no 
     ['/years/', 200],
     ['/years/2026/', 200],
     ['/artifacts/', 200],
+    ['/posts/kubb-throwing-wood-web-4-0-0/', 200],
+    ['/artifacts/kubb-throwing-wood-web/the-hand.png/', 200],
+    ['/artifacts/kubb-throwing-wood/woodcut-spec.md/', 200],
+    ['/things/kubb-throwing-wood-web/', 200],
     ['/search/?q=wiki', 200],
     ['/things/nothing-here/', 404]
   ] as const) {
@@ -1227,8 +1324,8 @@ test.describe('without JavaScript', () => {
     await expect(page.locator('.filters')).toBeHidden();
     await expect(page.locator('.topics-list dt:visible')).toHaveCount(topics.length);
     await page.goto('/years/2026/');
-    await expect(page.locator('.ledger-event:visible')).toHaveCount(
-      history.filter((event) => event.date.startsWith('2026')).length
+    await expect(page.locator('#ledger .post-row:visible')).toHaveCount(
+      posts.filter((event) => event.date.startsWith('2026')).length
     );
     await expect(page.locator('.shelf-arrow:visible')).toHaveCount(0);
     await expect(page.locator('#started .shelf-card').first()).toBeVisible();
@@ -1292,6 +1389,10 @@ test('a large set of artifacts has a page of its own, and the shelves still hold
 const imagePages = [
   { path: '/', budget: 1_500_000 },
   { path: '/artifacts/', budget: 3_000_000 },
+  { path: '/years/2026/', budget: 3_000_000 },
+  ...posts
+    .filter((post) => (post.artifacts?.length ?? 0) >= 4)
+    .map((post) => ({ path: new URL(post.page).pathname, budget: 2_500_000 })),
   ...things
     .filter((thing) => thing.screenshot || thing.artifacts?.length)
     .flatMap((thing) => [
@@ -1335,9 +1436,7 @@ test('every page with pictures keeps its images within budget', async ({ context
   expect(over).toEqual([]);
 });
 
-test('every picture offers smaller copies at its own shape, and its artifact link opens the original', async ({
-  page
-}) => {
+test('every picture offers smaller copies at its own shape, and its artifact link opens its page', async ({ page }) => {
   for (const path of ['/', '/artifacts/', '/things/changelog/', '/things/road-sign-math-2026/all-artifacts/']) {
     await page.goto(path);
     const pictures = page.locator('.artifact-image img, .artifact-figure img, .screenshot img, .feature-cover img');
@@ -1357,7 +1456,7 @@ test('every picture offers smaller copies at its own shape, and its artifact lin
       const widths = [...attrs.srcset.matchAll(/ (\d+)w/g)].map((m) => Number(m[1]));
       expect(widths.length, path).toBeGreaterThan(0);
       expect(Math.max(...widths), `${attrs.src}: never enlarged`).toBeLessThanOrEqual(attrs.width);
-      if (attrs.link) expect(attrs.link, 'an artifact opens as itself').toMatch(/^\/things\/[a-z0-9-]+\/artifacts\//);
+      if (attrs.link) expect(attrs.link, 'to its own page').toMatch(/^\/artifacts\/[a-z0-9-]+\/[^/]+\/$/);
     }
   }
 });
@@ -1400,7 +1499,10 @@ test('no picture is drawn softer than its source allows: the copy picked has the
     '/artifacts/',
     '/things/thingy-model/',
     '/things/changelog/all-artifacts/',
-    '/things/sync/'
+    '/things/sync/',
+    '/things/kubb-throwing-wood-web/',
+    '/posts/kubb-throwing-wood-web-4-0-0/',
+    '/artifacts/kubb-throwing-wood-web/the-hand.png/'
   ]) {
     await page.goto(path);
     await page.evaluate(() => {

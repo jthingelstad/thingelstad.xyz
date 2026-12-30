@@ -135,6 +135,24 @@ async function start(root) {
     history.replaceState(null, '', query ? `?${query}` : location.pathname);
   };
 
+  // The posts the words match, best first. The filters are for things, so they leave these alone.
+  const postsShown = 12;
+  const postSection = document.querySelector('[data-search-posts]');
+  const showPosts = (posts) => {
+    postSection.hidden = !posts.length;
+    postSection.querySelector('ul').replaceChildren(
+      ...posts.map((data) => {
+        const [item, when, link] = ['li', 'span', 'a'].map((name) => document.createElement(name));
+        when.className = 'meta';
+        when.textContent = data.meta.date ?? '';
+        link.href = data.url;
+        link.textContent = data.meta.title;
+        item.append(when, link);
+        return item;
+      })
+    );
+  };
+
   let run = 0;
   async function update() {
     const current = ++run;
@@ -142,10 +160,17 @@ async function start(root) {
     writeAddress(term);
     // The things the words match, best first, each with the passage that matched; every thing without words.
     let excerpts = null;
+    let posts = [];
     if (term) {
-      const search = await pagefind.search(term);
-      const found = await Promise.all(search.results.map((result) => result.data()));
+      const [search, inPosts] = await Promise.all(
+        ['thing', 'post'].map((page) => pagefind.search(term, { filters: { page } }))
+      );
+      const [found, told] = await Promise.all([
+        Promise.all(search.results.map((result) => result.data())),
+        Promise.all(inPosts.results.slice(0, postsShown).map((result) => result.data()))
+      ]);
       if (current !== run) return;
+      posts = told.filter((data) => related(term, data.excerpt));
       excerpts = new Map(found.filter((data) => related(term, data.excerpt)).map((data) => [data.url, data.excerpt]));
     }
     const candidates = excerpts ? [...excerpts.keys()].flatMap((page) => byPage.get(page) ?? []) : things;
@@ -172,6 +197,7 @@ async function start(root) {
       if (text) summary.after(withoutTitle(excerpt(text), thing.row.querySelector('.thing-title').textContent));
     }
     list.append(...shown.map((thing) => thing.row));
+    showPosts(posts);
 
     // A facet with a choice is counted without its own choice, so its other values say what they would add.
     for (const facet of facets)

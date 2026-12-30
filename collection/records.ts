@@ -1,18 +1,27 @@
 // The model as records: the Markdown twins, llms.txt and things.json, which is what Librarian ingests.
 import { stringify } from 'yaml';
-import {
-  siteUrl,
-  type SiteArtifact,
-  type SiteBundle,
-  type SiteInterview,
-  type SiteModel,
-  type SiteThing
-} from './site';
+import { siteUrl, type SiteBundle, type SiteInterview, type SiteModel, type SiteThing } from './site';
+import type { SiteArtifact, SitePost } from './posts';
 
 // The artifact as its record has it, with its address: what the Markdown twin and things.json carry.
-const artifactRecord = ({ src, anchor: _a, kind: _k, bytes: _b, size: _s, image: _i, ...artifact }: SiteArtifact) => ({
+// One that belongs to a post says which.
+const artifactRecord = ({
+  src,
+  page,
+  post,
+  thing: _t,
+  path: _p,
+  anchor: _a,
+  kind: _k,
+  bytes: _b,
+  size: _s,
+  image: _i,
+  ...artifact
+}: SiteArtifact) => ({
   ...artifact,
-  url: `${siteUrl}${src}`
+  ...(post ? { post: post.id } : {}),
+  url: `${siteUrl}${src}`,
+  page: `${siteUrl}${page}`
 });
 const bundleRecord = ({ artifacts: _a, cardWidth: _w, ...bundle }: SiteBundle) => bundle;
 
@@ -43,6 +52,31 @@ export function thingMarkdown(thing: SiteThing) {
   return `---\n${yaml}\n---\n\n# ${thing.title}\n\n${thing.summary}\n${body ? `\n${body}\n` : ''}`;
 }
 
+// The Markdown twin of a post, at /posts/<id>.md: its record and its body, with each artifact it places linked.
+export function postMarkdown(post: SitePost) {
+  const frontmatter = {
+    id: post.id,
+    date: post.date,
+    kind: post.kind,
+    title: post.title,
+    summary: post.summary,
+    source: post.source,
+    things: post.things.map((thing) => thing.id),
+    ...(post.artifacts.length
+      ? { artifacts: post.artifacts.map((artifact) => ({ thing: artifact.thing, ...artifactRecord(artifact) })) }
+      : {}),
+    page: `${siteUrl}${post.page}`
+  };
+  const line = (artifact: SiteArtifact) =>
+    artifact.image
+      ? `![${artifact.title}](${siteUrl}${artifact.image.src})`
+      : `[${artifact.title}](${siteUrl}${artifact.src})`;
+  const blocks = post.blocks.map((block) =>
+    block.kind === 'text' ? block.text : block.artifacts.map(line).join('\n')
+  );
+  return `---\n${stringify(frontmatter, { lineWidth: 0 })}---\n\n${[`# ${post.title}`, post.summary, ...blocks].join('\n\n')}\n`;
+}
+
 // llms.txt (llmstxt.org) as its reference parser reads it: prose only above the first `##`, and under each heading
 // nothing but `- [name](url): notes` lines, one link each. The parser fails on a line under a heading that has no
 // link, and keeps only the first of two, so a name never carries a bracket (tests/llms-shape.ts guards the shape).
@@ -56,7 +90,7 @@ export function llmsText(model: SiteModel) {
     '',
     `> ${model.description}`,
     '',
-    `Every thing has a Markdown twin at /things/<id>.md. The whole registry with the latest observation for each source is ${model.url}/things.json. The history ledger is ${model.url}/feed.json. Status is a decision; activity is evidence.`,
+    `Every thing has a Markdown twin at /things/<id>.md, and every post one at /posts/<id>.md. The whole registry with the latest observation for each source is ${model.url}/things.json. Every post, with its text, is in ${model.url}/feed.json. Status is a decision; activity is evidence.`,
     '',
     ...(model.featured.length
       ? [
@@ -94,7 +128,7 @@ export function llmsText(model: SiteModel) {
       : []),
     '## Optional',
     '',
-    `- [Years](${model.url}/years/): every year, with what started and ended, its sourced events, and the commits and publications behind them; ${model.url}/activity.xml has one item a day`,
+    `- [Years](${model.url}/years/): every year, with what started and ended, its posts, and the commits and publications behind them; ${model.url}/activity.xml has one item a day`,
     `- [Artifacts](${model.url}/artifacts/): the sketches, screenshots and files kept from the building`,
     `- [Full text](${model.url}/llms-full.txt): every thing's record and story in one file`,
     `- [About](${model.url}/about/): what this site is, how it is kept, and who writes it`,
@@ -155,13 +189,13 @@ export function thingsJson(model: SiteModel) {
       latest: thing.latest
     })),
     topics: model.topics.map(({ things, ...topic }) => ({ ...topic, things: things.map((t) => t.id) })),
-    stories: model.stories.map(({ events, ...story }) => ({
+    stories: model.stories.map(({ posts, ...story }) => ({
       ...story,
       cast: undefined,
       latest: undefined,
       page: `${model.url}${story.page}`,
       body: story.body.trim(),
-      events: events.map((event) => event.id)
+      events: posts.map((post) => post.id)
     })),
     interviews: model.interviews.map(({ cast: _c, previous: _p, next: _n, name: _name, ...item }) => ({
       ...item,
@@ -176,7 +210,20 @@ export function thingsJson(model: SiteModel) {
       })),
       body: item.body.trim()
     })),
-    history: model.history
+    // The posts. The name is older than they are, and what reads this file knows it.
+    history: model.posts.map((post) => ({
+      id: post.id,
+      date: post.date,
+      kind: post.kind,
+      title: post.title,
+      summary: post.summary,
+      source: post.source,
+      things: post.things.map((thing) => thing.id),
+      page: `${model.url}${post.page}`,
+      markdown: `${model.url}${post.markdown}`,
+      ...(post.artifacts.length ? { artifacts: post.artifacts.map((artifact) => `${model.url}${artifact.page}`) } : {}),
+      ...(post.body ? { body: post.body } : {})
+    }))
   };
 }
 

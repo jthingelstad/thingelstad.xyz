@@ -2,7 +2,6 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { parse } from 'yaml';
 import { splitFrontmatter } from '../collection/load';
 
 // Every quotation of Jamie's interview sessions on the site is his words, as the transcript has them, linked to the
@@ -95,6 +94,7 @@ for (const session of sessions) {
 }
 const things = pages('content/things');
 const stories = pages('content/stories');
+const posts = readdirSync(join(root, 'content/posts')).flatMap((year) => pages(`content/posts/${year}`));
 
 // The about page's quotations: each <q> belongs to the next question link after it.
 // The site's own pages quote in <q>, each followed by a link to its question.
@@ -139,7 +139,7 @@ function thingPulls(): (Quote & { id: string })[] {
 }
 
 test('every quotation of an interview session is what the transcript says, linked to its question', () => {
-  const all = [...things, ...stories]
+  const all = [...things, ...stories, ...posts]
     .flatMap((page) => quotations(page.file, page.body))
     .concat(pageQuotations('site/about.njk'), pageQuotations('site/artifacts.njk'), sessionPulls(), thingPulls());
   assert.ok(all.length >= 60, `the site quotes the interview (${all.length} quotations)`);
@@ -195,7 +195,7 @@ test('a page quotes only questions that are about it', () => {
 
 test('the pages speak of Jamie in the third person outside his quotations', () => {
   const problems: string[] = [];
-  for (const page of [...things, ...stories]) {
+  for (const page of [...things, ...stories, ...posts]) {
     const outside = page.body
       .replace(/\[“[^\]]*”\]\([^)]*\)/g, '')
       .replace(/^>.*$/gm, '')
@@ -208,7 +208,7 @@ test('the pages speak of Jamie in the third person outside his quotations', () =
 });
 
 // Front matter is page text too: summaries, connection details, story introductions and engineering lines, bundle
-// and artifact titles and captions, and the ledger's titles and summaries are in Thingy's voice, the third person
+// and artifact titles and captions, and the posts' titles and summaries are in Thingy's voice, the third person
 // about Jamie (docs/THINGY.md, "Where Thingy says “I”"). Left out: addresses and file names, which are not prose;
 // ids, which anchors keep even when the title changes; a thing's story.questions, which are a reader's; and the
 // site's own name, Things I’ve built, which is Jamie's.
@@ -236,21 +236,12 @@ function firstPerson(text: string) {
 
 test('front matter speaks of Jamie in the third person outside his quotations', () => {
   const problems: string[] = [];
-  for (const page of [...things, ...stories]) {
+  for (const page of [...things, ...stories, ...posts]) {
     for (const { path, text } of strings(page.data, '', [])) {
       if (path === '.pull.words') continue; // his quotation, held to the transcript above
       const found = firstPerson(text);
       if (found) problems.push(`${page.file} ${path.slice(1)}: ${found.join(', ')}`);
     }
-  }
-  for (const name of readdirSync(join(root, 'content/history')).filter((n) => n.endsWith('.yaml'))) {
-    const events = parse(readFileSync(join(root, 'content/history', name), 'utf8')) as Record<string, unknown>[];
-    events.forEach((event, i) => {
-      for (const { path, text } of strings(event, '', [])) {
-        const found = firstPerson(text);
-        if (found) problems.push(`content/history/${name} [${i}]${path}: ${found.join(', ')}`);
-      }
-    });
   }
   assert.deepEqual(problems, []);
 });

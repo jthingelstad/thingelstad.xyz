@@ -14,7 +14,7 @@ import {
   reachThreshold
 } from '../collection/site';
 import { activityRss, jsonFeed, rssFeed, rssItems } from '../collection/feeds';
-import { llmsFullText, llmsText, thingMarkdown, thingsJson } from '../collection/records';
+import { llmsFullText, llmsText, postMarkdown, thingMarkdown, thingsJson } from '../collection/records';
 import { sparkline } from '../collection/charts';
 import { parseTranscript } from '../collection/interviews';
 import { splitFrontmatter } from '../collection/load';
@@ -39,7 +39,8 @@ import { connectionDiagram, connectionSource, phoneWidth } from '../collection/d
 import { parseSites, siteRef, sitesPath, stripUrls, withRef } from '../collection/sites';
 import { sitesStrip, sitesStripAll } from '../collection/sites-strip';
 import { sitemapEntries, sitemapXml, w3c } from '../collection/lastmod';
-import { faceOf, type SiteArtifact } from '../collection/site';
+import { faceOf } from '../collection/site';
+import type { SiteArtifact } from '../collection/posts';
 import { imageJobs, keepsOriginal, picture, shareImage, widthsFor, type ImageSource } from '../collection/images';
 import { writeImages } from '../collection/image-files';
 import { mkdtempSync, rmSync } from 'node:fs';
@@ -90,10 +91,10 @@ test('the model keeps status as a decision and activity as evidence', () => {
   );
 });
 
-test('inbound connections and events are attached to the thing they concern', () => {
+test('inbound connections and posts are attached to the thing they concern', () => {
   const elixir = model.things.find((t) => t.id === 'elixir')!;
   assert.ok(elixir.inbound.some((edge) => edge.from === 'elixir-bot'));
-  assert.ok(elixir.events.every((event) => event.things.includes('elixir')));
+  assert.ok(elixir.posts.every((post) => post.things.some((thing) => thing.id === 'elixir')));
 });
 
 test('the Markdown twin is valid front matter that carries the registry record', () => {
@@ -154,7 +155,7 @@ test('things.json carries the registry plus the latest observation per source', 
   assert.equal(github.observation?.kind, 'github');
   const web = weekly.sources.find((s) => s.kind === 'website')!;
   assert.equal(web.observation?.kind, 'web');
-  assert.equal(json.history.length, registry.history.length);
+  assert.equal(json.history.length, registry.posts.length);
   assert.ok(json.topics.every((topic) => Array.isArray(topic.things)));
   assert.doesNotMatch(JSON.stringify(json), /\/Users\/|localhost|127\.0\.0\.1|ts\.net/);
 });
@@ -277,16 +278,22 @@ test('All Things lists every active thing with a website of its own, by collecti
     assert.equal(find('things-ive-built')!.href, 'https://thingelstad.xyz/', 'this site never tags itself');
 });
 
-test('the feeds are the ledger, newest first', () => {
+test('the feeds are the posts, whole, newest first', () => {
   const feed = jsonFeed(model);
-  assert.equal(feed.items.length, registry.history.length);
-  assert.equal(feed.items[0].id, registry.history[0].id);
+  assert.equal(feed.items.length, registry.posts.length);
+  assert.equal(feed.items[0].id, registry.posts[0].id);
   for (let i = 1; i < feed.items.length; i++)
     assert.ok(feed.items[i - 1].date_published >= feed.items[i].date_published);
   const rss = rssFeed(model);
-  assert.equal(rss.match(/<item>/g)?.length, Math.min(rssItems, registry.history.length), 'RSS carries the newest');
-  assert.ok(rss.includes(`<guid isPermaLink="false">${registry.history[0].id}</guid>`), 'newest first');
+  assert.equal(rss.match(/<item>/g)?.length, Math.min(rssItems, registry.posts.length), 'RSS carries the newest');
+  assert.ok(rss.includes(`<guid isPermaLink="false">${registry.posts[0].id}</guid>`), 'newest first');
   assert.ok(rss.includes(`<atom:link href="${siteUrl}/feed.xml"`));
+  // A post with a body is in the feed with it, its pictures and its links absolute.
+  const full = feed.items.find((item) => item.id === 'kubb-throwing-wood-web-4-0-0')!;
+  assert.equal(full.url, `${siteUrl}/posts/kubb-throwing-wood-web-4-0-0/`);
+  assert.match(full.content_html, /<h2[^>]*>A hand on the baton<\/h2>/);
+  assert.equal(full.content_html.match(/<img src="https:\/\/thingelstad\.xyz\//g)?.length, 5);
+  for (const item of feed.items) assert.doesNotMatch(item.content_html, /(?:href|src)="\//, item.id);
   assert.ok(!rss.includes('<description><p>'), 'HTML inside RSS descriptions is escaped');
 });
 
@@ -533,7 +540,8 @@ test('artifacts are published beside their thing, shown by an image where there 
     title: icons.title,
     caption: icons.caption,
     preview: 'jerseys.png',
-    url: `${siteUrl}/things/velotweets/artifacts/jerseys.zip`
+    url: `${siteUrl}/things/velotweets/artifacts/jerseys.zip`,
+    page: `${siteUrl}/artifacts/velotweets/jerseys.zip/`
   });
   assert.ok(!thingMarkdown(bare).includes('artifacts:'));
   const json = thingsJson(model).things.find((t) => t.id === 'velotweets')!;
@@ -577,12 +585,44 @@ test('bundles group a thing’s artifacts in their order, and the twin and thing
   assert.equal(json.artifacts?.[0].bundle, 'the-plan');
 });
 
+test('a post holds its artifacts, the thing lists them, and the twin carries both', () => {
+  const post = model.posts.find((p) => p.id === 'kubb-throwing-wood-web-4-0-0')!;
+  const web = model.things.find((t) => t.id === 'kubb-throwing-wood-web')!;
+  assert.equal(post.page, '/posts/kubb-throwing-wood-web-4-0-0/');
+  assert.deepEqual(
+    post.blocks.flatMap((b) => (b.kind === 'artifacts' ? [b.artifacts.length] : [])),
+    [1, 2, 1, 1],
+    'pictures on neighbouring lines stand side by side'
+  );
+  for (const artifact of post.artifacts) {
+    assert.equal(artifact.src, `/things/kubb-throwing-wood-web/artifacts/${artifact.file}`, 'its address is unchanged');
+    assert.equal(artifact.post?.id, post.id);
+    assert.ok(web.artifacts.some((a) => a.file === artifact.file));
+  }
+  assert.equal(web.latestPosts.length, 5);
+  assert.equal(web.latestPosts.length + web.earlierPosts.reduce((n, g) => n + g.posts.length, 0), web.posts.length);
+  assert.ok(post.neighbors.before!.date <= post.date && post.neighbors.after!.date >= post.date);
+  const twin = splitFrontmatter(postMarkdown(post), 'twin') as { frontmatter: Record<string, unknown>; body: string };
+  assert.equal(twin.frontmatter.page, `${siteUrl}${post.page}`);
+  assert.equal((twin.frontmatter.artifacts as unknown[]).length, 5);
+  assert.ok(
+    twin.body.includes(`![The hand, in the lesson](${siteUrl}/things/kubb-throwing-wood-web/artifacts/the-hand.png)`)
+  );
+  // Every artifact has one page, and each belongs to one thing or one post.
+  const pages = model.artifacts.map((kept) => kept.artifact.page);
+  assert.equal(new Set(pages).size, pages.length);
+  assert.equal(
+    pages.length,
+    model.things.reduce((n, t) => n + t.artifacts.length, 0)
+  );
+});
+
 test('the years and sparklines render without gaps in the data', () => {
   const { timeline, years } = model;
   assert.equal(years.length, timeline.lastYear - timeline.firstYear + 1);
   assert.equal(years[0].year, timeline.lastYear, 'newest year first');
   assert.equal(years.flatMap((y) => y.started).length, timeline.rows.length, 'each thing starts once');
-  assert.equal(years.flatMap((y) => y.events).length, registry.history.length, 'each event is in one year');
+  assert.equal(years.flatMap((y) => y.posts).length, registry.posts.length, 'each post is in one year');
   for (const y of years) {
     assert.equal(y.total, y.started.length + y.already.length, `${y.year}: alive is new plus already alive`);
     assert.ok(y.share > 0 && y.share <= 100, `${y.year}: its bar fits`);
@@ -590,7 +630,11 @@ test('the years and sparklines render without gaps in the data', () => {
     assert.equal(y.older, y.year > timeline.firstYear ? y.year - 1 : null);
     assert.equal(y.newer, y.year < timeline.lastYear ? y.year + 1 : null);
     for (const week of y.weeks) assert.ok(week.start.startsWith(String(y.year)), week.id);
-    for (const event of y.events) assert.ok(event.date.startsWith(String(y.year)), event.id);
+    for (const post of y.posts) assert.ok(post.date.startsWith(String(y.year)), post.id);
+    assert.deepEqual(
+      y.months.flatMap((m) => m.posts.map((p) => p.id)),
+      y.posts.map((p) => p.id)
+    );
   }
   assert.ok(
     years.some((y) => y.tiles.length),
@@ -1126,7 +1170,7 @@ test('every sitemap page carries the date its content last changed, never the bu
     'content/things/weekly-thing.md': '2026-10-01T09:00:00-05:00',
     'content/topics.yaml': '2026-09-01T00:00:00Z',
     'content/featured.yaml': '2026-10-24T00:00:00Z',
-    'content/history/2026.yaml': '2026-10-02T00:00:00Z',
+    'content/posts/2026/weekly-thing-357.md': '2026-10-02T00:00:00Z',
     'content/stories/weekly-thing-tools.md': '2099-01-01T00:00:00Z',
     'content/interviews/session-1.md': '2026-11-05T00:00:00Z',
     'content/interviews/session-2.md': '2026-11-05T00:00:00Z',
@@ -1141,6 +1185,7 @@ test('every sitemap page carries the date its content last changed, never the bu
   };
   const fileDate = (path: string) =>
     dates[path] ??
+    (path.startsWith('content/artifacts/') && path.includes('.') ? '2026-09-01T00:00:00Z' : undefined) ??
     Object.entries(dates)
       .filter(([file]) => file.startsWith(`${path}/`))
       .map(([, date]) => date)
@@ -1156,6 +1201,8 @@ test('every sitemap page carries the date its content last changed, never the bu
       model.years.length +
       model.things.length +
       model.artifactPages.length +
+      model.posts.length +
+      model.artifacts.length +
       (model.stories.length ? 1 + model.stories.length : 0) +
       (model.interviews.length ? 1 + model.interviews.length : 0)
   );
@@ -1171,7 +1218,7 @@ test('every sitemap page carries the date its content last changed, never the bu
   const expected = [
     Date.parse('2026-10-01T14:00:00Z'),
     Date.parse(weekly.latest?.date ?? '1970'),
-    ...weekly.events.map((e) => Date.parse(toInstant(e.date)))
+    ...weekly.posts.map((e) => Date.parse(toInstant(e.date)))
   ];
   assert.ok(
     weekly.stories.some((story) => story.id === 'weekly-thing-tools'),
@@ -1191,7 +1238,10 @@ test('every sitemap page carries the date its content last changed, never the bu
   assert.equal(lastmod('/interviews/'), '2026-11-05T00:00:00Z');
   assert.equal(lastmod('/about/'), '2026-11-05T00:00:00Z', 'the about page quotes the interview');
   assert.equal(lastmod('/things/weekly-thing/'), '2099-01-01T00:00:00Z', 'the thing page still shows its story');
-  for (const entry of entries) assert.notEqual(entry.lastmod, w3c(model.generated), entry.loc);
+  // One post here happened on the very day this model is built, so its date is the build's.
+  const today = new Set(model.posts.filter((post) => toInstant(post.date) === w3c(model.generated)).map((p) => p.page));
+  for (const entry of entries)
+    if (!today.has(new URL(entry.loc).pathname)) assert.notEqual(entry.lastmod, w3c(model.generated), entry.loc);
   // A list is as new as the newest thing it lists.
   const newestThing = model.things
     .map((thing) => lastmod(thing.page)!)
@@ -1262,6 +1312,10 @@ test('a thing’s face is its screenshot, else its artifact image that best fits
       file,
       title: file,
       anchor: `artifact-${file}`,
+      thing: 't',
+      page: `/artifacts/t/${file}/`,
+      path: `content/artifacts/t/${file}`,
+      post: null,
       src: `/things/t/artifacts/${file}`,
       kind: 'PNG image',
       bytes: 1,

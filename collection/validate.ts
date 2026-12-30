@@ -6,7 +6,8 @@ import {
   type Artifact,
   type ArtifactBundle,
   type Connection,
-  type HistoryEvent,
+  type Post,
+  type PostArtifact,
   type Interview,
   type Registry,
   type Story,
@@ -342,15 +343,7 @@ export function thing(id: string, frontmatter: unknown, body: string, where: str
     const named = artifacts.findIndex((a) => a.bundle !== undefined);
     if (named >= 0) throw new ContentError(`${where}.artifacts[${named}].bundle`, 'This thing has no bundles to name.');
   }
-  // A face is one of the thing's own artifacts, and one a page can show: an image, or a file with a preview.
-  if (item.face !== undefined) {
-    const face = text(item.face, `${where}.face`, 200);
-    const named = artifacts.find((a) => a.file === face);
-    if (!named) throw new ContentError(`${where}.face`, `No artifact has the file ${face}.`);
-    if (!isImage(named.file) && !named.preview)
-      throw new ContentError(`${where}.face`, `${face} is not an image and has no preview to show.`);
-    result.face = face;
-  }
+  if (item.face !== undefined) result.face = artifactFile(item.face, `${where}.face`);
   if (item.validators !== undefined) result.validators = validators(item.validators, `${where}.validators`);
   if (item.gadget !== undefined) result.gadget = gadget(item.gadget, `${where}.gadget`);
   if (result.story && !result.body) throw new ContentError(where, 'A story needs a body: the idea behind the thing.');
@@ -464,22 +457,78 @@ export function featuredEntry(value: unknown, where: string): string {
   return identifier(item.thing, `${where}.thing`);
 }
 export const featuredMax = 6;
-export function historyEvent(value: unknown, where: string): HistoryEvent {
-  const item = record(value, ['id', 'date', 'kind', 'title', 'summary', 'source', 'things'], where);
+// A post's limits. The summary of a post with a body is the line under its title, and the body tells the moment, not
+// the whole project (Jamie approved the numbers with the drawings, 2026-12-30). About 2,500 characters is the aim.
+export const postLimits = { summaryWithBody: 200, body: 5000, artifacts: 8 };
+// A paragraph of the body that is only pictures, one to a line, places the post's own artifacts there.
+export const placedArtifact = /^!\[\]\(([^()\s]+)\)$/;
+function postArtifact(value: unknown, where: string): PostArtifact {
+  const item = record(value, ['file', 'title', 'caption', 'date', 'source', 'preview'], where);
+  const [thing, file, ...rest] = text(item.file, `${where}.file`, 200).split('/');
+  if (!file || rest.length)
+    throw new ContentError(`${where}.file`, 'Name the file with its folder, such as thing-id/front-page.png.');
+  return { ...artifact({ ...item, file }, where), thing: identifier(thing, `${where}.file`) };
+}
+export function post(id: string, frontmatter: unknown, body: string, where: string): Post {
+  const item = record(
+    frontmatter,
+    ['date', 'kind', 'title', 'summary', 'source', 'things', 'artifacts', 'bundles'],
+    where
+  );
   if (!eventKinds.includes(item.kind as never))
-    throw new ContentError(`${where}.kind`, `Event kind must be one of ${eventKinds.join(', ')}.`);
+    throw new ContentError(`${where}.kind`, `The kind must be one of ${eventKinds.join(', ')}.`);
   const things = list(item.things, `${where}.things`, 50).map((t, i) => identifier(t, `${where}.things[${i}]`));
-  if (!things.length) throw new ContentError(where, 'An event needs at least one thing.');
+  if (!things.length) throw new ContentError(where, 'A post needs at least one thing.');
   unique(things, `${where}.things`);
-  return {
-    id: identifier(item.id, `${where}.id`),
+  const result: Post = {
+    id: identifier(id, where),
     date: preciseDate(item.date, `${where}.date`),
-    kind: item.kind as HistoryEvent['kind'],
+    kind: item.kind as Post['kind'],
     title: text(item.title, `${where}.title`, 200),
     summary: text(item.summary, `${where}.summary`),
     source: publicUrl(item.source, `${where}.source`),
-    things
+    things,
+    artifacts: list(item.artifacts, `${where}.artifacts`).map((a, i) => postArtifact(a, `${where}.artifacts[${i}]`)),
+    bundles: list(item.bundles, `${where}.bundles`).map((b, i) => {
+      const at = `${where}.bundles[${i}]`;
+      const [thing, bundle] = text(b, at, 200).split('/');
+      return { thing: identifier(thing, at), id: identifier(bundle, at) };
+    }),
+    body: body.trim()
   };
+  if (result.artifacts.length > postLimits.artifacts)
+    throw new ContentError(`${where}.artifacts`, `A post shows at most ${postLimits.artifacts} artifacts.`);
+  for (const { thing } of [...result.artifacts, ...result.bundles])
+    if (!things.includes(thing)) throw new ContentError(where, `${thing} is not one of this post’s things.`);
+  if (!result.body) return result;
+  if (result.summary.length > postLimits.summaryWithBody)
+    throw new ContentError(
+      `${where}.summary`,
+      `With a body, a summary is at most ${postLimits.summaryWithBody} characters; this one has ${result.summary.length}.`
+    );
+  if (result.body.length > postLimits.body)
+    throw new ContentError(where, `The body is at most ${postLimits.body} characters.`);
+  if (/\/Users\//.test(result.body) || [...result.body].some((c) => c.charCodeAt(0) < 9))
+    throw new ContentError(where, 'The body contains a local path or control characters.');
+  const placed: string[] = [];
+  for (const line of result.body.split('\n')) {
+    const name = placedArtifact.exec(line.trim())?.[1];
+    if (name) placed.push(name);
+    else if (/!\[/.test(line))
+      throw new ContentError(
+        where,
+        'Place a picture on a line of its own, as ![](its-file.png); its title is its words.'
+      );
+  }
+  unique(placed, `${where} (pictures in the body)`);
+  for (const name of placed)
+    if (!result.artifacts.some((a) => a.file === name))
+      throw new ContentError(where, `The body places ${name}, which is not one of this post’s artifacts.`);
+  unique(
+    result.artifacts.map((a) => a.file),
+    `${where}.artifacts`
+  );
+  return result;
 }
 
 // Cross-record checks once every file has been read.
@@ -489,8 +538,8 @@ export function checkReferences(registry: Registry) {
   unique([...registry.things.map((t) => t.id)], 'things');
   unique([...registry.topics.map((t) => t.id)], 'topics');
   unique(
-    registry.history.map((e) => e.id),
-    'history'
+    registry.posts.map((p) => p.id),
+    'posts'
   );
   const reference = (id: string, where: string) => {
     if (!thingIds.has(id)) throw new ContentError(where, `Unknown thing: ${id}.`);
@@ -502,7 +551,28 @@ export function checkReferences(registry: Registry) {
     for (const edge of item.connections) reference(edge.to, `${where}.connections`);
     for (const related of item.story?.related ?? []) reference(related, `${where}.story.related`);
   }
-  for (const event of registry.history) for (const id of event.things) reference(id, `history/${event.id}`);
+  for (const item of registry.posts) for (const id of item.things) reference(id, `posts/${item.id}`);
+  // A bundle is in one place: still on its thing, or in the post that took it over.
+  unique(
+    [
+      ...registry.things.flatMap((t) => (t.bundles ?? []).map((b) => `${t.id}/${b.id}`)),
+      ...registry.posts.flatMap((p) => p.bundles.map((b) => `${b.thing}/${b.id}`))
+    ],
+    'bundles'
+  );
+  // A face is one of the thing's artifacts, its own or a post's, and one a page can show: an image, or a file with a
+  // preview.
+  for (const item of registry.things) {
+    if (item.face === undefined) continue;
+    const where = `things/${item.id}.face`;
+    const kept = [
+      ...(item.artifacts ?? []),
+      ...registry.posts.flatMap((p) => p.artifacts.filter((a) => a.thing === item.id))
+    ].find((a) => a.file === item.face);
+    if (!kept) throw new ContentError(where, `No artifact has the file ${item.face}.`);
+    if (!isImage(kept.file) && !kept.preview)
+      throw new ContentError(where, `${item.face} is not an image and has no preview to show.`);
+  }
   unique(
     registry.stories.map((s) => s.id),
     'stories'

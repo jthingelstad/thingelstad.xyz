@@ -38,13 +38,13 @@
     picture that covers its box (grow above 1) is drawn wider than the box by that much. #}
 {% macro shelfSizes(width, grow) %}{% set g = grow or 1 %}(max-width: {{ (width / 0.82) | round }}px) {{ (82 * g) | round }}vw, {{ (width * g) | round }}px{% endmacro %}
 
-{#- An artifact as a figure that leads to its place on its thing's page, on a shelf of cards `width` wide or in the
+{#- An artifact as a figure that leads to its own page, on a shelf of cards `width` wide or in the
     grid of smaller sets (no width). The figure covers a 4:3 box from the top, so an image wider than that is drawn
     at the box's height and comes out wider than the box: its sizes grow to match, or a panorama would go soft. On a
     phone the grid is one column, the window less its 32px of gutters; saying 100vw sent a 3x phone the next copy up. #}
-{% macro artifactFigure(thing, artifact, width) %}
+{% macro artifactFigure(artifact, width) %}
 {%- set wide = (artifact.image.width / artifact.image.height) / (4 / 3) %}{% set grow = wide if wide > 1 else 1 %}
-<a class="artifact-figure" href="{{ thing.page }}#{{ artifact.anchor }}"><figure>
+<a class="artifact-figure" href="{{ artifact.page }}"><figure>
   {{ picture(artifact.image, artifact.alt or artifact.title, shelfSizes(width, grow) if width else "(max-width: 540px) calc(" + ((100 * grow) | round) + "vw - " + ((32 * grow) | round) + "px), " + ((340 * grow) | round) + "px") }}
   <figcaption><b>{{ artifact.title }}</b>{% if artifact.caption %}<span class="muted clamp-two">{{ artifact.caption }}</span>{% endif %}</figcaption>
 </figure></a>
@@ -57,17 +57,16 @@
 {#- The small # beside a heading, the way to copy its address. It is out of search and has a spoken name. #}
 {% macro permalink(id, label) %}<a class="permalink" href="#{{ id }}" aria-label="Link to {{ label }}" data-pagefind-ignore>#</a>{% endmacro %}
 
-{#- Files from the project itself, published beside its page. An image is shown as it is and opens full size; any
-    other file is a download, shown by its preview when it has one. The titles and captions are the thing's words and
-    are indexed; the file names and sizes are not. An artifact is a list item in a grid and a div on a shelf. #}
-{#- On a shelf, `width` is the bundle's card width; in a grid it is left out, and the grid's one column is widest, about 590px, up to a 900px window; on a phone it is the window less 58px of gutters. The link still opens the file itself. #}
+{#- An artifact among its thing's: its picture and its title lead to its page. The titles and captions are the thing's
+    words and are indexed; the file names and sizes are not. It is a list item in a grid and a div on a shelf. #}
+{#- On a shelf, `width` is the bundle's card width; in a grid it is left out, and the grid's one column is widest, about 590px, up to a 900px window; on a phone it is the window less 58px of gutters. #}
 {% macro artifactCard(artifact, heading, tag, width) %}
 {%- set box = tag or "li" %}
 <{{ box }} class="artifact" id="{{ artifact.anchor }}">
   {% if artifact.image %}
-  <a class="artifact-image" href="{{ artifact.image.src }}" data-pagefind-ignore>{{ picture(artifact.image, artifact.title, shelfSizes(width) if width else "(max-width: 660px) calc(100vw - 58px), (max-width: 900px) 600px, 440px") }}</a>
+  <a class="artifact-image" href="{{ artifact.page }}" data-pagefind-ignore>{{ picture(artifact.image, artifact.title, shelfSizes(width) if width else "(max-width: 660px) calc(100vw - 58px), (max-width: 900px) 600px, 440px") }}</a>
   {% endif %}
-  <{{ heading }} class="artifact-title">{{ artifact.title }} {{ permalink(artifact.anchor, artifact.title) }}</{{ heading }}>
+  <{{ heading }} class="artifact-title"><a href="{{ artifact.page }}">{{ artifact.title }}</a> {{ permalink(artifact.anchor, artifact.title) }}</{{ heading }}>
   {% if artifact.caption %}<p class="artifact-caption">{{ artifact.caption }}</p>{% endif %}
   <p class="artifact-meta muted" data-pagefind-ignore>
     <a href="{{ artifact.src }}" download>{{ artifact.file }}</a> · {{ artifact.kind }}, {{ artifact.size }}
@@ -76,3 +75,26 @@
   </p>
 </{{ box }}>
 {% endmacro %}
+
+{#- An artifact in a post, at the width of the text or beside others in a set. A file with no picture is a card with
+    its kind. Its picture and its title lead to its page. #}
+{% macro postFigure(artifact, inSet) %}
+<figure class="post-figure{% if artifact.image and artifact.image.height > artifact.image.width %} is-tall{% endif %}">
+  {% if artifact.image %}<a href="{{ artifact.page }}" tabindex="-1" aria-hidden="true">{{ picture(artifact.image, artifact.title, "(max-width: 960px) calc(50vw - 24px), 352px" if inSet else "(max-width: 960px) calc(100vw - 32px), 720px") }}</a>{% endif %}
+  <figcaption>{% if not artifact.image %}<span class="meta">{{ artifact.kind }}</span> {% endif %}<a href="{{ artifact.page }}"><b>{{ artifact.title }}</b></a></figcaption>
+</figure>
+{% endmacro %}
+
+{#- What stands beside a post in a list: its first picture, cropped to the box, or a small tile naming its file. #}
+{% macro postThumb(post, width) %}{% set shown = post.thumbnail %}
+{%- if shown %}<a class="post-thumb" href="{{ post.page }}" tabindex="-1" aria-hidden="true" data-pagefind-ignore>
+  {%- if shown.image %}{% set shape = (shown.image.width / shown.image.height) / 1.6 %}{{ picture(shown.image, "", ((width * (shape if shape > 1 else 1)) | round) + "px") }}
+  {%- else %}<span class="file-tile"><b>{{ shown.title }}</b>{{ shown.kind }}</span>{% endif %}</a>{% endif %}
+{%- endmacro %}
+
+{#- Old addresses on a thing's page (#artifact-<file>, #artifacts-<bundle>) for what is now in a post: they land on
+    the post's place in the list. #}
+{% macro postAnchors(post, thing) %}
+{%- for bundle in post.bundles %}{% if bundle.thing == thing.id %}<span class="anchor" id="artifacts-{{ bundle.id }}"></span>{% endif %}{% endfor %}
+{%- for artifact in post.artifacts %}{% if artifact.thing == thing.id %}<span class="anchor" id="{{ artifact.anchor }}"></span>{% endif %}{% endfor %}
+{%- endmacro %}

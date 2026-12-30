@@ -7,13 +7,10 @@
 import {
   githubKey,
   websiteKey,
-  type Artifact,
   type ArtifactBundle,
-  type ArtifactFile,
   type CommitLogObservation,
   type Connection,
   type GitHubObservation,
-  type HistoryEvent,
   type Interview,
   type MonthCount,
   type Observation,
@@ -31,10 +28,8 @@ import {
   type WebObservation
 } from './schema';
 import { captureLink, capturedUrl } from './adapters/wayback';
-import { artifactKind, formatBytes, isImage } from './artifacts';
 import {
   imageJobs,
-  keepsOriginal,
   picture,
   shareImage,
   type ImageJob,
@@ -43,6 +38,17 @@ import {
   type ShareImage
 } from './images';
 import { rootOrigin, siteKey } from './adapters/tinylytics';
+import {
+  buildPosts,
+  groupPosts,
+  postLink,
+  siteArtifact,
+  type MeasuredArtifact,
+  type PostGroup,
+  type PostThing,
+  type SiteArtifact,
+  type SitePost
+} from './posts';
 import { currentSite, stripUrls, withRef } from './sites';
 import { parseTranscript, type Turn } from './interviews';
 import { buildYearPages, type YearPage } from './years';
@@ -122,17 +128,6 @@ type SiteViews = { site: string; total: number; until: string; months: MonthCoun
 export const screenshotAsset = (observation: ScreenshotObservation) =>
   `/assets/screenshots/${observation.image.replace(/\.jpg$/, '')}-${observation.sha256.slice(0, 10)}.jpg`;
 type InboundConnection = Connection & { from: string };
-// An artifact as its page shows it: where it is published, what kind of file it is and how big, and the image
-// that shows it, which is the file itself or its preview (null for a file with neither). Its anchor is its
-// address on the page (#artifact-<file>), named by its file, which never changes, so a link to it stays good.
-export type SiteArtifact = Artifact & {
-  anchor: string;
-  src: string;
-  kind: string;
-  bytes: number;
-  size: string;
-  image: { src: string; width: number; height: number; picture: Picture | null } | null; // picture: null for a GIF
-};
 // A thing's face: the one picture that stands for it where a page is shared (og:image). The artifact its record
 // names as its `face`, when it names one: a choice made by hand wins. Otherwise its captured front page
 // when it has one; else the first of its artifact images, in their listed order, that reads well as a wide share
@@ -147,11 +142,7 @@ const faceRank = ({ width, height }: { width: number; height: number }) => {
   if (aspect >= 1) return 2;
   return 3;
 };
-export function faceOf(
-  screenshot: SiteScreenshot | null,
-  artifacts: (SiteArtifact & { face: ShareImage | null })[],
-  chosen?: string
-): Face | null {
+export function faceOf(screenshot: SiteScreenshot | null, artifacts: MeasuredArtifact[], chosen?: string): Face | null {
   const named = chosen === undefined ? undefined : artifacts.find((artifact) => artifact.file === chosen);
   if (named?.face) return { ...named.face, from: 'artifact', file: named.file };
   if (screenshot) return { ...screenshot.share, from: 'screenshot' };
@@ -162,40 +153,6 @@ export function faceOf(
   const pick = best === 2 ? ranked.toSorted((a, b) => area(b) - area(a))[0] : ranked[0];
   return pick ? { ...pick.face!, from: 'artifact', file: pick.file } : null;
 }
-const artifactPath = (id: string, file: string) => `/things/${id}/artifacts/${file}`;
-type MeasuredArtifact = SiteArtifact & { face: ShareImage | null }; // the share image it would make, if picked
-function siteArtifact(id: string, artifact: Artifact, files: Map<string, ArtifactFile> | undefined): MeasuredArtifact {
-  const measured = (file: string) => {
-    const found = files?.get(`${id}/${file}`);
-    if (!found) throw new Error(`The artifact ${id}/${file} was not measured; load the registry with loadRegistry.`);
-    return found;
-  };
-  const { bytes } = measured(artifact.file);
-  const shown = isImage(artifact.file) ? artifact.file : artifact.preview;
-  const image = shown ? measured(shown) : null;
-  const source: ImageSource | null =
-    shown && image
-      ? { path: `content/artifacts/${id}/${shown}`, sha256: image.sha256!, width: image.width!, height: image.height! }
-      : null;
-  return {
-    ...artifact,
-    anchor: `artifact-${artifact.file}`,
-    src: artifactPath(id, artifact.file),
-    kind: artifactKind(artifact.file),
-    bytes,
-    size: formatBytes(bytes),
-    image:
-      shown && source
-        ? {
-            src: artifactPath(id, shown),
-            width: source.width,
-            height: source.height,
-            picture: keepsOriginal(shown) ? null : picture(source)
-          }
-        : null,
-    face: source ? shareImage(source, artifact.title) : null
-  };
-}
 // A bundle as its page shows it, with its artifacts in their listed order.
 // A bundle's shelf is as wide as its pictures want: narrow for phone screenshots, wider for the rest.
 export type SiteBundle = ArtifactBundle & { artifacts: SiteArtifact[]; cardWidth: number };
@@ -203,10 +160,14 @@ const bundleCardWidth = (artifacts: SiteArtifact[]) => {
   const image = artifacts.find((artifact) => artifact.image)?.image;
   return image && image.height > image.width * 1.3 ? 186 : 300;
 };
-// A thing with this many artifacts also gets a page of them. The shelves on its own page keep every piece, so an
-// address like #artifact-<file> holds either way. The page is not at /things/<id>/artifacts/: every file there goes
-// out as an artifact, HTML as bytes to download (scripts/publish-plan.mjs), so an old project's page never runs here.
+// A thing's own page shows a few of its artifacts once any of them is in a post, each from a different one, and all of
+// them are on a page of their own. Until then its bundles stand on its page as shelves, and a large set has the page
+// too. That page is not at /things/<id>/artifacts/: every file there goes out as an artifact, HTML as bytes to
+// download (scripts/publish-plan.mjs), so an old project's page never runs here.
 const artifactPageAt = 20;
+const artifactsShown = 3;
+// A thing's newest posts are shown in full; the rest are one line each, under their months.
+const postsShown = 5;
 // A small monogram "sticker" for each thing: its initials on a tinted tile, tilted a degree or two. The
 // hue and tilt come from the id, so a thing keeps its sticker from build to build.
 export type Sticker = { letters: string; hue: number; tilt: number };
@@ -225,15 +186,20 @@ export type SiteThing = Omit<Thing, 'sources' | 'bundles' | 'artifacts' | 'pull'
   statusDescription: string;
   sticker: Sticker;
   sources: SiteSource[];
-  events: HistoryEvent[];
+  posts: SitePost[]; // newest first
+  latestPosts: SitePost[]; // the ones its page shows in full
+  earlierPosts: PostGroup[]; // the rest, by month
   inbound: InboundConnection[];
   topicList: (Topic & { page: string })[];
   latest: Evidence | null; // the newest dated evidence across every source
   months: MonthCount[]; // commits and publications per month, last twelve months
   screenshot: SiteScreenshot | null;
-  artifacts: SiteArtifact[];
-  bundles: SiteBundle[]; // empty when its artifacts are not in bundles
-  artifactsPage: string | null; // the page of them, for a large set
+  artifacts: SiteArtifact[]; // every one in its folder: its posts' first, newest first, then its own
+  artifactPosts: SitePost[]; // the posts that hold some of them
+  ownArtifacts: SiteArtifact[]; // the ones no post holds
+  artifactPicks: SiteArtifact[]; // the few its page shows, when posts hold any
+  bundles: SiteBundle[]; // of its own artifacts; empty when they are not in bundles
+  artifactsPage: string | null; // the page of them all
   pull: { n: number; words: string; session: number; page: string } | null;
   face: Face | null; // what a share of its page shows
   views: SiteViews | null;
@@ -264,14 +230,14 @@ const facetSlug = (label: string) =>
 // A topic is a filter on /things/, and this is its address. /topics/<id>/ redirects here (infra/viewer-request.mjs).
 const topicPage = (id: string) => `/things/?topic=${id}`;
 type SiteTopic = Topic & { page: string; things: SiteThing[] };
-// A story with its things in the order it tells them, the events of those things oldest first (a story reads
+// A story with its things in the order it tells them, the posts about those things oldest first (a story reads
 // forward), and its span: as written, or else from its things. It is still going while any of them is.
 type SiteStoryline = Storyline & {
   page: string;
   cast: SiteThing[];
-  events: HistoryEvent[];
+  posts: SitePost[];
   span: { started: string | null; ended: string | null; ongoing: boolean };
-  latest: string | null; // the newest event date among its things: what orders the stories
+  latest: string | null; // the newest post's date among its things: what orders the stories
 };
 // An interview session with its questions read from the transcript and resolved to things, and the things it is
 // about in the order they first come up.
@@ -289,7 +255,7 @@ type TimelineRow = {
   thing: SiteThing;
   start: number;
   end: number;
-  events: { event: HistoryEvent; year: number }[];
+  posts: { post: SitePost; year: number }[];
 };
 export type Timeline = {
   firstYear: number;
@@ -328,19 +294,22 @@ const bundleWords = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 
 type ArtifactSet = { thing: SiteThing; count: number; note: string; picks: SiteArtifact[] };
 function artifactSet(thing: SiteThing): ArtifactSet {
   const shown = thing.artifacts.filter((artifact) => artifact.image);
-  const groups = thing.bundles.length
-    ? thing.bundles.map((bundle) => bundle.artifacts.filter((artifact) => artifact.image))
-    : [shown];
+  const own = thing.bundles.length ? thing.bundles.map((bundle) => bundle.artifacts) : [thing.ownArtifacts];
+  const groups = [...thing.artifactPosts.map((post) => shown.filter((a) => a.post?.id === post.id)), ...own].map(
+    (group) => group.filter((artifact) => artifact.image)
+  );
   const longest = Math.max(0, ...groups.map((group) => group.length));
   const turns = Array.from({ length: longest }, (_, i) => groups.flatMap((group) => group[i] ?? []));
-  const bundles = thing.bundles.length;
+  const [bundles, posts] = [thing.bundles.length, thing.artifactPosts.length];
   return {
     thing,
     count: thing.artifacts.length,
     note:
-      bundles > 1
-        ? `${thing.artifacts.length}, in ${bundleWords[bundles] ?? bundles} bundles`
-        : `${thing.artifacts.length}`,
+      posts > 1
+        ? `${thing.artifacts.length}, from ${bundleWords[posts] ?? posts} posts`
+        : bundles > 1 && !posts
+          ? `${thing.artifacts.length}, in ${bundleWords[bundles] ?? bundles} bundles`
+          : `${thing.artifacts.length}`,
     picks: turns.flat().slice(0, picksShown)
   };
 }
@@ -364,10 +333,11 @@ export type SiteModel = {
   interviews: SiteInterview[];
   stillToAsk: SiteThing[];
   words: { n: number; words: string; session: number; page: string }[]; // the front page's In his words
-  lately: { event: HistoryEvent; things: SiteThing[] }[]; // the newest events
+  lately: SitePost[]; // the newest posts
   artifactPages: SiteThing[];
   interviewIndex: { thing: SiteThing; sessions: { session: number; n: number; page: string }[] }[];
-  history: HistoryEvent[];
+  posts: SitePost[]; // newest first
+  artifacts: { artifact: SiteArtifact; owner: SiteThing; siblings: SiteArtifact[]; face: ShareImage | null }[]; // a page each
   timeline: Timeline;
   years: YearPage[]; // newest first
   artifactSets: ArtifactSet[]; // the things with artifacts, most first
@@ -389,6 +359,16 @@ export function formatDate(date: string) {
     month: 'short',
     ...(date.length === 10 ? { day: 'numeric' } : {})
   }).format(value);
+}
+// The same date in full: December 24, 2026.
+export function longDate(date: string) {
+  if (date.length === 4) return date;
+  return new Intl.DateTimeFormat('en-US', {
+    timeZone: 'UTC',
+    year: 'numeric',
+    month: 'long',
+    ...(date.length === 10 ? { day: 'numeric' } : {})
+  }).format(new Date(`${date.length === 7 ? `${date}-01` : date}T12:00:00Z`));
 }
 // Stars and forks show only where other people picked a repository up. Below this they say nothing
 // about the work, and observations collected before the counts existed have neither.
@@ -579,6 +559,11 @@ export function buildSiteModel(
       inbound.set(connection.to, [...(inbound.get(connection.to) ?? []), { ...connection, from: thing.id }]);
   const window = lastTwelveMonths(now);
 
+  const postThings = new Map<string, PostThing>(
+    registry.things.map(({ id, title }) => [id, { id, title, page: `/things/${id}/`, sticker: sticker(id, title) }])
+  );
+  const posts = buildPosts(registry.posts, postThings, registry.artifactFiles);
+  const faces = new Map<string, ShareImage | null>(); // by the artifact's page
   const things: SiteThing[] = registry.things.map((thing) => {
     const sources: SiteSource[] = thing.sources.map((source) => {
       if (source.kind === 'github') {
@@ -627,20 +612,42 @@ export function buildSiteModel(
     );
     for (const { month, count } of [...fromLogs, ...sources.filter((s) => !logged(s)).flatMap(sourceMonths)])
       if (counts.has(month)) counts.set(month, (counts.get(month) ?? 0) + count);
-    const events = registry.history.filter((event) => event.things.includes(thing.id));
-    const eventYears = events.map((event) => year(event.date));
-    const start = thing.started ? year(thing.started) : eventYears.length ? Math.min(...eventYears) : null;
+    const own = posts.filter((post) => post.things.some((t) => t.id === thing.id));
+    const postYears = own.map((post) => year(post.date));
+    const start = thing.started ? year(thing.started) : postYears.length ? Math.min(...postYears) : null;
     const end = thing.ended
       ? year(thing.ended)
       : thing.status === 'active' || thing.status === 'dormant'
         ? now.getUTCFullYear()
-        : eventYears.length
-          ? Math.max(...eventYears)
+        : postYears.length
+          ? Math.max(...postYears)
           : start;
-    const measured = (thing.artifacts ?? []).map((artifact) =>
-      siteArtifact(thing.id, artifact, registry.artifactFiles)
+    const kept = registry.posts.flatMap((post) =>
+      post.artifacts
+        .filter((artifact) => artifact.thing === thing.id)
+        .map(({ thing: _thing, ...artifact }) =>
+          siteArtifact(thing.id, artifact, registry.artifactFiles, postLink(post))
+        )
     );
+    const measured = [
+      ...kept,
+      ...(thing.artifacts ?? []).map((artifact) => siteArtifact(thing.id, artifact, registry.artifactFiles))
+    ];
+    for (const artifact of measured) faces.set(artifact.page, artifact.face);
     const artifacts: SiteArtifact[] = measured.map(({ face: _face, ...artifact }) => artifact);
+    const ownArtifacts = artifacts.filter((artifact) => !artifact.post);
+    const artifactPosts = own.filter((post) => post.artifacts.some((artifact) => artifact.thing === thing.id));
+    const pictured = (group: SiteArtifact[]) => group.filter((artifact) => artifact.image).slice(0, 1);
+    const artifactPicks = kept.length
+      ? [
+          ...artifactPosts.map((post) => artifacts.filter((artifact) => artifact.post?.id === post.id)),
+          ...(thing.bundles?.length
+            ? thing.bundles.map((bundle) => ownArtifacts.filter((artifact) => artifact.bundle === bundle.id))
+            : [ownArtifacts])
+        ]
+          .flatMap(pictured)
+          .slice(0, artifactsShown)
+      : [];
     const screenshot = shot ? siteScreenshot(shot) : null;
     return {
       ...thing,
@@ -650,7 +657,9 @@ export function buildSiteModel(
       statusDescription: statusDescriptions[thing.status],
       sticker: sticker(thing.id, thing.title),
       sources,
-      events,
+      posts: own,
+      latestPosts: own.slice(0, postsShown),
+      earlierPosts: groupPosts(own.slice(postsShown), own[0]?.date),
       inbound: inbound.get(thing.id) ?? [],
       topicList: thing.topics.flatMap((id) => {
         const topic = topicById.get(id);
@@ -661,10 +670,13 @@ export function buildSiteModel(
       screenshot,
       face: faceOf(screenshot, measured, thing.face),
       artifacts,
+      artifactPosts,
+      ownArtifacts,
+      artifactPicks,
       bundles: (thing.bundles ?? []).map((bundle) => ({
         ...bundle,
-        artifacts: artifacts.filter((artifact) => artifact.bundle === bundle.id),
-        cardWidth: bundleCardWidth(artifacts.filter((artifact) => artifact.bundle === bundle.id))
+        artifacts: ownArtifacts.filter((artifact) => artifact.bundle === bundle.id),
+        cardWidth: bundleCardWidth(ownArtifacts.filter((artifact) => artifact.bundle === bundle.id))
       })),
       views: viewed ? { site: viewed.url, total: viewed.hits, until: viewed.until, months: viewMonths(viewed) } : null,
       validators: thing.validators
@@ -676,7 +688,10 @@ export function buildSiteModel(
       stories: registry.stories
         .filter((story) => story.things.includes(thing.id))
         .map((story) => ({ id: story.id, title: story.title, page: `/stories/${story.id}/` })),
-      artifactsPage: (thing.artifacts?.length ?? 0) >= artifactPageAt ? `/things/${thing.id}/all-artifacts/` : null,
+      artifactsPage:
+        artifacts.length >= artifactPageAt || (kept.length && artifacts.length > artifactPicks.length)
+          ? `/things/${thing.id}/all-artifacts/`
+          : null,
       pull: (() => {
         const line = thing.pull;
         if (!line) return null;
@@ -714,8 +729,8 @@ export function buildSiteModel(
   const stories: SiteStoryline[] = registry.stories
     .map((story) => {
       const cast = story.things.map((id) => byId.get(id)!);
-      const events = registry.history
-        .filter((event) => event.things.some((id) => story.things.includes(id)))
+      const told = posts
+        .filter((post) => post.things.some(({ id }) => story.things.includes(id)))
         .toSorted((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
       const starts = cast.map((t) => t.started).filter((d): d is string => !!d);
       const ongoing = !story.ended && cast.some((t) => t.status === 'active' || t.status === 'dormant');
@@ -724,13 +739,13 @@ export function buildSiteModel(
         ...story,
         page: `/stories/${story.id}/`,
         cast,
-        events,
+        posts: told,
         span: {
           started: story.started ?? (starts.length ? starts.toSorted()[0] : null),
           ended: story.ended ?? (ongoing || !ends.length ? null : ends.toSorted().at(-1)!),
           ongoing
         },
-        latest: events.at(-1)?.date ?? null
+        latest: told.at(-1)?.date ?? null
       };
     })
     .toSorted((a, b) => (b.latest ?? '').localeCompare(a.latest ?? '') || a.title.localeCompare(b.title));
@@ -791,7 +806,7 @@ export function buildSiteModel(
       thing,
       start: thing.span.start!,
       end: thing.span.end ?? thing.span.start!,
-      events: thing.events.map((event) => ({ event, year: year(event.date) }))
+      posts: thing.posts.map((post) => ({ post, year: year(post.date) }))
     }))
     .sort((a, b) => a.start - b.start || a.thing.title.localeCompare(b.thing.title));
   const firstYear = rows.length ? Math.min(...rows.map((row) => row.start)) : now.getUTCFullYear();
@@ -861,7 +876,8 @@ export function buildSiteModel(
       things.flatMap((thing) => [
         ...(thing.screenshot ? [thing.screenshot.picture] : []),
         ...thing.artifacts.flatMap((artifact) => (artifact.image?.picture ? [artifact.image.picture] : [])),
-        ...(thing.face ? [thing.face] : [])
+        ...(thing.face ? [thing.face] : []),
+        ...thing.artifacts.flatMap((artifact) => faces.get(artifact.page) ?? [])
       ])
     ),
     featured: registry.featured.map((id) => {
@@ -906,14 +922,21 @@ export function buildSiteModel(
         page: `${item.page}#q${line.n}`
       }))
     ),
-    lately: registry.history
-      .toSorted((a, b) => b.date.localeCompare(a.date))
-      .slice(0, 10)
-      .map((event) => ({ event, things: event.things.map((id) => byId.get(id)!) })),
+    lately: posts.slice(0, 10),
     artifactPages: things.filter((thing) => thing.artifactsPage),
-    history: registry.history,
+    posts,
+    artifacts: things.flatMap((owner) =>
+      owner.artifacts.map((artifact) => ({
+        artifact,
+        owner,
+        siblings: artifact.post
+          ? posts.find((post) => post.id === artifact.post!.id)!.artifacts
+          : owner.ownArtifacts.filter((other) => other.bundle === artifact.bundle),
+        face: faces.get(artifact.page) ?? null
+      }))
+    ),
     timeline,
-    years: buildYearPages(timeline, registry.history, activity.activity),
+    years: buildYearPages(timeline, posts, activity.activity),
     artifactSets,
     artifactShelf: artifactSets.filter((set) => set.picks.length).slice(0, shelfSets),
     artifactTotal: artifactSets.reduce((sum, set) => sum + set.count, 0),

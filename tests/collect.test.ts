@@ -140,7 +140,7 @@ const thing = (id: string, sources: Thing['sources']): Thing => ({
 });
 const registry: Registry = {
   topics: [],
-  history: [],
+  posts: [],
   featured: [],
   stories: [],
   interviews: [],
