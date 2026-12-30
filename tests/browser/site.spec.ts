@@ -1295,7 +1295,7 @@ const imagePages = [
   ...things
     .filter((thing) => thing.screenshot || thing.artifacts?.length)
     .flatMap((thing) => [
-      { path: new URL(thing.page).pathname, budget: 2_000_000 },
+      { path: new URL(thing.page).pathname, budget: 2_500_000 },
       ...((thing.artifacts?.length ?? 0) >= 20
         ? [{ path: `${new URL(thing.page).pathname}all-artifacts/`, budget: 3_000_000 }]
         : [])

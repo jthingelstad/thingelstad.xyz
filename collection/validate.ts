@@ -354,7 +354,7 @@ export function thing(id: string, frontmatter: unknown, body: string, where: str
   if (item.validators !== undefined) result.validators = validators(item.validators, `${where}.validators`);
   if (item.gadget !== undefined) result.gadget = gadget(item.gadget, `${where}.gadget`);
   if (result.story && !result.body) throw new ContentError(where, 'A story needs a body: the idea behind the thing.');
-  if (result.body.length > 20000) throw new ContentError(where, 'The body is too long.');
+  if (result.body.length > 30000) throw new ContentError(where, 'The body is too long.');
   if (/\/Users\//.test(result.body) || [...result.body].some((c) => c.charCodeAt(0) < 9))
     throw new ContentError(where, 'The body contains a local path or control characters.');
   unique(result.topics, `${where}.topics`);
