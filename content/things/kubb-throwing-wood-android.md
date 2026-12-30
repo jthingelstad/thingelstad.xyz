@@ -1,6 +1,6 @@
 ---
 title: 'Kubb: Throwing Wood for Android'
-summary: 'Kubb: Throwing Wood as a native Android app, begun on December 17, 2026, as a port of the iPhone app. It runs Kubb Engine 3.2.0 in Lua with musl’s math built in. Its first preview, an APK to download, went out that night, and Preview 3 followed on December 19. Since that day the same project also builds the game for a desktop, which has not been released. It is not in Google Play.'
+summary: 'Kubb: Throwing Wood as a native Android app, begun on December 17, 2026, as a port of the iPhone app. It runs the Kubb Engine in Lua with musl’s math built in. Its first preview, an APK to download, went out that night, and Preview 3 followed on December 19. Since that day the same project also builds the game for a desktop, which has not been released. Preview 4, on December 26, is the first of version 4.0, with three more games. It is not in Google Play.'
 tagline: 'Kubb: Throwing Wood as a native Android app.'
 collection: Games
 status: active
@@ -101,6 +101,11 @@ artifacts:
     caption: 'A Backyard match against Beginner Bot, from the far side of the pitch. A tag reads 2 PUNISHMENT KUBBS, a dotted arc comes down in a corner of the bot’s half, and CONFIRM PLACEMENT waits at the foot. The hints read Arrows Place, Tab Move, Enter Select and Esc Back.'
     date: '2026-12-20'
     source: https://github.com/jthingelstad/throwingwood-kotlin/blob/82ac4cfaf0fe255165fc122023634d15109c8324/docs/desktop/penalty.png
+  - file: preview-4.md
+    title: 'The notes of Preview 4'
+    caption: 'What the fourth release said, as it is on GitHub. It is the first preview of 4.0 and installs over Preview 3, though a match left unfinished there cannot be continued. Four things are new: Baseball Kubb, Power Kubb and Speed Kubb, opened by finishing a game of Kubb; Kubb 99, for one to eight people on a pitch; a hand that swings the baton, with a guided first throw; and seven languages. It was tested on Android 16 emulators, and play on a real phone still needed testing. It ends with build 5, the package name and two SHA-256 fingerprints to check a download against.'
+    date: '2026-12-26'
+    source: https://github.com/jthingelstad/throwingwood-kotlin/releases/tag/v4.0.0-preview.4
 ---
 
 Kubb: Throwing Wood for Android is the game Jamie began on the Playdate, on an Android phone or tablet. It is a native app written in Kotlin, and as in [the iPhone app](/things/kubb-throwing-wood-iphone/) the game inside it is [the Kubb Engine](/things/kubb-engine/), carried as its release is.
@@ -114,3 +119,5 @@ That night [the first preview](#artifact-preview-1.md) went out as a release on 
 Two more previews followed. [Preview 2](https://github.com/jthingelstad/throwingwood-kotlin/releases/tag/v3.2.0-preview.2), on December 18, shows a match’s chips and badges on its end card at once, lets an Android host play with guests on the web and on an iPhone, and sends a report when the game hits an error. [Preview 3](#artifact-preview-3.md), a day later, opens a pitch link in the app and not the browser.
 
 On the evening of December 19 the project gained a build for a desktop ([the pull request](https://github.com/jthingelstad/throwingwood-kotlin/pull/18)). [The home](#artifact-desktop-home.png), practice and the Backyard play offline in a window on a Mac or on Linux. The phone and the desktop share one renderer and build the engine’s library from the same sources, and both pass the same 32 matches. Windows followed the next morning, with the same hashes as the web ([the pull request](https://github.com/jthingelstad/throwingwood-kotlin/pull/25)). It is played with a mouse, [a keyboard](#artifact-desktop-punishment-kubbs.png) or [a controller](#artifact-desktop-menu.png). None of it has been released.
+
+[Preview 4](#artifact-preview-4.md), on December 26, is the first preview of version 4.0. It has Baseball Kubb, Power Kubb and Speed Kubb beside Kubb, Kubb 99 for one to eight people on a pitch, the hand that swings the baton, and seven languages. It is version 4.0.0, build 5, an APK of 39.9 MB that installs over Preview 3, and its notes still ask for play on a real phone.
