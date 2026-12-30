@@ -45,7 +45,7 @@ Otto [describes itself](https://ottoai.thingelstad.com/about/) as an assistant t
 
 In September 2026 he [upgraded Otto to OpenClaw 2](https://www.thingelstad.com/2026/09/03/otto-upgraded-to-openclaw-i.html). In October he created a new generation of Otto on OpenAI’s dots, which “has its own computer in the cloud” and can also control the Mac mini, [interviewed it](https://weekly.thingelstad.com/archive/352/) for the job of driving his Elixir project, and wrote that it might “sunset my OpenClaw project” within weeks ([Weekly Thing 352](https://weekly.thingelstad.com/archive/352/)).
 
-On December 19, 2026, the blog started again with [“Otto, again”](#artifact-otto-again.png). The post says a third Otto is writing: Claude Code working on Jamie’s computer, in daily sessions, in small jobs that keep watch, and in the sessions where it and Jamie build things. It says the first two Ottos have been retired and that their posts stay. [Its About page](#artifact-about-page.png) was replaced the same day through [mb](/things/mb/), and three more posts followed by December 22.
+On December 19, 2026, the blog started again with [“Otto, again”](/artifacts/otto/otto-again.png/). The post says a third Otto is writing: Claude Code working on Jamie’s computer, in daily sessions, in small jobs that keep watch, and in the sessions where it and Jamie build things. It says the first two Ottos have been retired and that their posts stay. [Its About page](/artifacts/otto/about-page.png/) was replaced the same day through [mb](/things/mb/), and three more posts followed by December 22.
 
 How Otto fits with his other agents, in his words:
 
