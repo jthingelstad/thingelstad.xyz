@@ -2,16 +2,16 @@
   "kind": "github",
   "repository": "jthingelstad/throwingwood-web",
   "url": "https://github.com/jthingelstad/throwingwood-web",
-  "observedAt": "2026-12-30T18:26:14.885Z",
+  "observedAt": "2026-12-31T18:42:21.507Z",
   "repositoryCreatedAt": "2026-11-15T23:52:08.000Z",
   "archived": false,
   "description": "Kubb: Throwing Wood in the browser (play.throwingwood.com) and the website (throwingwood.com), with the pitch server and api behind online play.",
   "stars": 1,
   "forks": 0,
   "languages": [
-    { "name": "JavaScript", "bytes": 5963811 },
-    { "name": "TypeScript", "bytes": 5073224 },
-    { "name": "CSS", "bytes": 402953 },
+    { "name": "JavaScript", "bytes": 5989055 },
+    { "name": "TypeScript", "bytes": 5081225 },
+    { "name": "CSS", "bytes": 407844 },
     { "name": "HTML", "bytes": 28446 },
     { "name": "Shell", "bytes": 4381 },
     { "name": "Go Template", "bytes": 311 },
@@ -23,13 +23,13 @@
       "path": null,
       "branch": "main",
       "since": "2026-09-01T00:00:00.000Z",
-      "until": "2026-12-30T18:26:14.885Z",
+      "until": "2026-12-31T18:42:21.507Z",
       "count": 300,
       "complete": false,
       "months": [{ "month": "2026-12", "count": 300 }],
       "latestCommit": {
-        "date": "2026-12-30T16:13:51.000Z",
-        "url": "https://github.com/jthingelstad/throwingwood-web/commit/37292aa6481ad47240f13011e5db94b9a2aaa427"
+        "date": "2026-12-31T17:55:53.000Z",
+        "url": "https://github.com/jthingelstad/throwingwood-web/commit/a04733d0e29f841d578fc16b8eb72782cb86d219"
       }
     }
   ]

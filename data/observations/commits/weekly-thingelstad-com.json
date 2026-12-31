@@ -2,9 +2,12 @@
   "kind": "commits",
   "repository": "jthingelstad/weekly.thingelstad.com",
   "url": "https://github.com/jthingelstad/weekly.thingelstad.com",
-  "observedAt": "2026-12-30T18:26:14.885Z",
+  "observedAt": "2026-12-31T18:42:21.507Z",
   "branch": "main",
   "commits": [
+    {"sha":"526daf61ab29","date":"2026-12-31T15:56:05.000Z","subject":"Keep the browser tests off the live sites","by":"agent","agents":["claude"]},
+    {"sha":"19cc91f4ab57","date":"2026-12-31T11:34:03.000Z","subject":"Refresh librarian graph","by":"me"},
+    {"sha":"7c2efe031b69","date":"2026-12-30T20:08:19.000Z","subject":"Refresh librarian graph","by":"me"},
     {"sha":"f3ef50964319","date":"2026-12-30T11:33:10.000Z","subject":"Refresh librarian graph","by":"me"},
     {"sha":"6abe089071e5","date":"2026-12-29T20:40:22.000Z","subject":"Refresh librarian graph","by":"me"},
     {"sha":"1c6f13668638","date":"2026-12-29T11:29:45.000Z","subject":"Refresh librarian graph","by":"me"},

@@ -2,9 +2,10 @@
   "kind": "commits",
   "repository": "jthingelstad/yvn-release-notes",
   "url": "https://github.com/jthingelstad/yvn-release-notes",
-  "observedAt": "2026-12-30T18:26:14.885Z",
+  "observedAt": "2026-12-31T18:42:21.507Z",
   "branch": "main",
   "commits": [
+    {"sha":"9403ec5e89f4","date":"2026-12-31T15:12:19.000Z","subject":"Keep monthly backups for at most a year, and give a contact address","by":"agent","agents":["claude"]},
     {"sha":"4f50af3e9e70","date":"2026-12-30T15:15:56.000Z","subject":"Changelog 0.0.62: every icon for everyone, and iPhone Duo fixes","by":"agent","agents":["claude"]},
     {"sha":"b958396e7185","date":"2026-12-30T01:38:35.000Z","subject":"Changelog: signing up from an app","by":"agent","agents":["claude"]},
     {"sha":"961a277c13e5","date":"2026-12-30T01:38:35.000Z","subject":"Let someone new sign up from the app","by":"agent","agents":["claude"]},
