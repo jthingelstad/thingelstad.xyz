@@ -2,9 +2,10 @@
   "kind": "commits",
   "repository": "jthingelstad/poap.thingelstad.xyz",
   "url": "https://github.com/jthingelstad/poap.thingelstad.xyz",
-  "observedAt": "2026-12-24T17:42:31.458Z",
+  "observedAt": "2026-12-31T18:42:21.507Z",
   "branch": "main",
   "commits": [
+    {"sha":"0d7fd7d336e7","date":"2026-12-31T15:56:10.000Z","subject":"Read each published artwork once per browser test run","by":"agent","agents":["claude"]},
     {"sha":"9b5f01608b95","date":"2026-12-24T14:19:14.000Z","subject":"Say one drop in the singular on the year pages","by":"agent","agents":["claude"]},
     {"sha":"0490495e6114","date":"2026-12-24T14:04:36.000Z","subject":"Say what the 40 drops of the 612 challenge were","by":"agent","agents":["claude"]},
     {"sha":"58c10bc1ba83","date":"2026-12-24T12:24:33.000Z","subject":"Say that drops marked private are unlisted, and public on purpose","by":"agent","agents":["claude"]},

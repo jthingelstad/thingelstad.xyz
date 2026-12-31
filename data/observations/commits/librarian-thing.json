@@ -2,9 +2,10 @@
   "kind": "commits",
   "repository": "jthingelstad/librarian-thing",
   "url": "https://github.com/jthingelstad/librarian-thing",
-  "observedAt": "2026-12-25T17:43:26.009Z",
+  "observedAt": "2026-12-31T18:42:21.507Z",
   "branch": "main",
   "commits": [
+    {"sha":"c6a5b3cd5b39","date":"2026-12-31T12:21:41.000Z","subject":"Blog round: list every titled post once for the weekly Featured decision","by":"agent","agents":["claude"]},
     {"sha":"26bc6ad54dfe","date":"2026-12-24T19:25:47.000Z","subject":"A corpus that cannot be packed loads as JSON and stops no deploy","by":"agent","agents":["claude"]},
     {"sha":"360ae5e62e5c","date":"2026-12-24T19:25:47.000Z","subject":"Librarian: read the search vectors as binary on a cold start","by":"agent","agents":["claude"]},
     {"sha":"42adb1e2eab0","date":"2026-12-24T14:56:12.000Z","subject":"Thingy keeps five promises about chats and questions","by":"agent","agents":["claude"]},

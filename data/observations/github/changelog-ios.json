@@ -2,7 +2,7 @@
   "kind": "github",
   "repository": "jthingelstad/changelog-ios",
   "url": "https://github.com/jthingelstad/changelog-ios",
-  "observedAt": "2026-12-30T18:26:14.885Z",
+  "observedAt": "2026-12-31T18:42:21.507Z",
   "repositoryCreatedAt": "2026-10-29T12:43:23.000Z",
   "archived": false,
   "description": "Changelog: a fast iPhone app for sending notes, photos and dates into Release Notes",
@@ -19,17 +19,17 @@
       "path": null,
       "branch": "main",
       "since": "2026-09-01T00:00:00.000Z",
-      "until": "2026-12-30T18:26:14.885Z",
-      "count": 120,
+      "until": "2026-12-31T18:42:21.507Z",
+      "count": 121,
       "complete": true,
       "months": [
         { "month": "2026-10", "count": 76 },
         { "month": "2026-11", "count": 27 },
-        { "month": "2026-12", "count": 17 }
+        { "month": "2026-12", "count": 18 }
       ],
       "latestCommit": {
-        "date": "2026-12-30T15:43:30.000Z",
-        "url": "https://github.com/jthingelstad/changelog-ios/commit/91bd0065fe9e93332883682c7d91b4c2ee7ec113"
+        "date": "2026-12-31T15:17:33.000Z",
+        "url": "https://github.com/jthingelstad/changelog-ios/commit/5870af437220a6cee56aea3b8fb995c14edd2b7f"
       }
     }
   ]

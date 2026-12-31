@@ -2,9 +2,10 @@
   "kind": "commits",
   "repository": "jthingelstad/changelog-ios",
   "url": "https://github.com/jthingelstad/changelog-ios",
-  "observedAt": "2026-12-30T18:26:14.885Z",
+  "observedAt": "2026-12-31T18:42:21.507Z",
   "branch": "main",
   "commits": [
+    {"sha":"5870af437220","date":"2026-12-31T15:17:33.000Z","subject":"Leave Health and Fitness off the privacy answers","by":"agent","agents":["claude"]},
     {"sha":"91bd0065fe9e","date":"2026-12-30T15:43:30.000Z","subject":"Name the App Store listing Changelog: Your Daily Journal","by":"agent","agents":["claude"]},
     {"sha":"1e17e5f9da18","date":"2026-12-30T15:33:29.000Z","subject":"Say how a later build reaches outside testers","by":"agent","agents":["claude"]},
     {"sha":"c33f7cff2d73","date":"2026-12-30T14:47:31.000Z","subject":"Keep the refresh spinner from sticking on iPhone Duo","by":"agent","agents":["claude"]},
