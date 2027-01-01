@@ -624,8 +624,10 @@ test('years chart the record, and each year opens what started, ended and happen
   await expect(rows.first()).toHaveAttribute('id', `y${now}`);
   await expect(rows.first().locator('.year-row-line')).toContainText(/^\d+ alive/);
   await expect(rows.first().locator('.year-bars')).toHaveAttribute('aria-label', /^\d+ alive/);
+  // The newest year that started something: early in January the first row has nothing new to draw.
+  const started = rows.filter({ has: page.locator('.bar-new') }).first();
   for (const bar of ['.bar-already', '.bar-new'])
-    expect((await rows.first().locator(bar).boundingBox())!.width, `${bar} is drawn`).toBeGreaterThan(4);
+    expect((await started.locator(bar).boundingBox())!.width, `${bar} is drawn`).toBeGreaterThan(4);
   expect(await fitsViewport(page)).toBe(true);
   await page.goto('/years/2026/');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('2026');
