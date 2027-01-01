@@ -2,9 +2,10 @@
   "kind": "commits",
   "repository": "jthingelstad/things4good.xyz",
   "url": "https://github.com/jthingelstad/things4good.xyz",
-  "observedAt": "2026-12-24T17:42:31.458Z",
+  "observedAt": "2027-01-01T18:50:58.831Z",
   "branch": "main",
   "commits": [
+    {"sha":"5b4988d6e1d8","date":"2027-01-01T12:36:40.000Z","subject":"deps: js-yaml, ws and minimatch past new advisories","by":"agent","agents":["claude"]},
     {"sha":"73beb569e3dd","date":"2026-12-24T17:08:16.000Z","subject":"Say 2025 was the biggest year up to then","by":"agent","agents":["claude"]},
     {"sha":"50aa2635679c","date":"2026-12-24T14:12:15.000Z","subject":"Count an IPv6 home as one address in the hourly limits","by":"agent","agents":["claude"]},
     {"sha":"b21bd5fb602e","date":"2026-12-24T11:22:07.000Z","subject":"Send a Content-Security-Policy on every page and on the order service","by":"agent","agents":["claude"]},

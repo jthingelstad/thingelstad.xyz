@@ -2,9 +2,10 @@
   "kind": "commits",
   "repository": "jthingelstad/wt-builder",
   "url": "https://github.com/jthingelstad/wt-builder",
-  "observedAt": "2026-12-30T18:26:14.885Z",
+  "observedAt": "2027-01-01T18:50:58.831Z",
   "branch": "main",
   "commits": [
+    {"sha":"e794335f18fb","date":"2027-01-01T18:19:06.000Z","subject":"The Weekly Thing's emails say what is counted","by":"agent","agents":["claude"]},
     {"sha":"04bca065e71e","date":"2026-12-30T16:49:13.000Z","subject":"A transcript is checked for misheard words before Jamie sees it","by":"agent","agents":["claude"]},
     {"sha":"e1bda4110b85","date":"2026-12-30T16:49:13.000Z","subject":"An episode's transcript is drafted by gpt-transcribe","by":"agent","agents":["claude"]},
     {"sha":"79909a7c5be3","date":"2026-12-30T16:11:48.000Z","subject":"The docs name the policy that lets WT Builder use Polly","by":"agent","agents":["claude"]},

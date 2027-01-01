@@ -2,9 +2,11 @@
   "kind": "commits",
   "repository": "jthingelstad/elixir-mcp",
   "url": "https://github.com/jthingelstad/elixir-mcp",
-  "observedAt": "2026-12-30T18:26:14.885Z",
+  "observedAt": "2027-01-01T18:50:58.831Z",
   "branch": "main",
   "commits": [
+    {"sha":"c568f1b5e29b","date":"2027-01-01T12:33:20.000Z","subject":"A 2026 recap read in 2027 says \"Mar 3\", not \"Mar 3 2026\"","by":"agent","agents":["claude"]},
+    {"sha":"80f6cbe13fa5","date":"2027-01-01T12:33:20.000Z","subject":"deps: js-yaml 4.3.3 and ws 8.23.4, past new advisories","by":"agent","agents":["claude"]},
     {"sha":"8ee621e16711","date":"2026-12-30T00:17:27.000Z","subject":"A Discord post already delivered reads as gone, not refused","by":"agent","agents":["claude"]},
     {"sha":"b82eb26a3b32","date":"2026-12-28T00:58:46.000Z","subject":"Submits lock shared rows in one order","by":"agent","agents":["claude"]},
     {"sha":"af396be92330","date":"2026-12-28T00:40:55.000Z","subject":"Badge art no longer deadlocks profile submits","by":"agent","agents":["claude"]},

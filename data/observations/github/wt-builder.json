@@ -2,7 +2,7 @@
   "kind": "github",
   "repository": "jthingelstad/wt-builder",
   "url": "https://github.com/jthingelstad/wt-builder",
-  "observedAt": "2026-12-30T18:26:14.885Z",
+  "observedAt": "2027-01-01T18:50:58.831Z",
   "repositoryCreatedAt": "2026-07-27T04:23:50.000Z",
   "archived": false,
   "description": "Item-first authoring and publishing application for The Weekly Thing",
@@ -21,19 +21,19 @@
     {
       "path": null,
       "branch": "main",
-      "since": "2026-09-01T00:00:00.000Z",
-      "until": "2026-12-30T18:26:14.885Z",
-      "count": 300,
-      "complete": false,
+      "since": "2026-10-01T00:00:00.000Z",
+      "until": "2027-01-01T18:50:58.831Z",
+      "count": 183,
+      "complete": true,
       "months": [
-        { "month": "2026-09", "count": 118 },
         { "month": "2026-10", "count": 106 },
         { "month": "2026-11", "count": 16 },
-        { "month": "2026-12", "count": 60 }
+        { "month": "2026-12", "count": 60 },
+        { "month": "2027-01", "count": 1 }
       ],
       "latestCommit": {
-        "date": "2026-12-30T16:49:13.000Z",
-        "url": "https://github.com/jthingelstad/wt-builder/commit/04bca065e71ee002c2d1be29da72c53921678233"
+        "date": "2027-01-01T18:19:06.000Z",
+        "url": "https://github.com/jthingelstad/wt-builder/commit/e794335f18fbd9b8ff5ee2350d186c54ff07ce83"
       }
     }
   ]

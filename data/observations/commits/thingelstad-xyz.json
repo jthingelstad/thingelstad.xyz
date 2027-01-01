@@ -2,9 +2,11 @@
   "kind": "commits",
   "repository": "jthingelstad/thingelstad.xyz",
   "url": "https://github.com/jthingelstad/thingelstad.xyz",
-  "observedAt": "2026-12-30T18:26:14.885Z",
+  "observedAt": "2027-01-01T18:50:58.831Z",
   "branch": "main",
   "commits": [
+    {"sha":"3b30ac4fa01c","date":"2027-01-01T12:48:28.000Z","subject":"Years test: read the bars from the newest year that started something","by":"agent","agents":["claude"]},
+    {"sha":"f2a7493a741e","date":"2027-01-01T12:48:28.000Z","subject":"deps: js-yaml 4.3.3, past a new advisory","by":"agent","agents":["claude"]},
     {"sha":"5b5d336b6841","date":"2026-12-30T16:33:26.000Z","subject":"A post's edit dates every page that shows its artifacts","by":"agent","agents":["claude"]},
     {"sha":"1386ee1d5289","date":"2026-12-30T16:33:26.000Z","subject":"The site's own post: every moment gets a page of its own","by":"agent","agents":["claude"]},
     {"sha":"15f1acd0e276","date":"2026-12-30T16:33:26.000Z","subject":"The record job writes posts, and moves one older bundle a run","by":"agent","agents":["claude"]},

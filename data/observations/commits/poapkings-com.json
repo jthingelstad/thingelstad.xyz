@@ -2,9 +2,12 @@
   "kind": "commits",
   "repository": "jthingelstad/poapkings.com",
   "url": "https://github.com/jthingelstad/poapkings.com",
-  "observedAt": "2026-12-31T18:42:21.507Z",
+  "observedAt": "2027-01-01T18:50:58.831Z",
   "branch": "main",
   "commits": [
+    {"sha":"19b3fb6520b3","date":"2027-01-01T18:25:07.000Z","subject":"The site says things the way a person would","by":"agent","agents":["claude"]},
+    {"sha":"85deeff4824b","date":"2027-01-01T12:37:00.000Z","subject":"deps: js-yaml and minimatch past new advisories","by":"agent","agents":["claude"]},
+    {"sha":"c7c1988c2b07","date":"2027-01-01T00:15:33.000Z","subject":"Refresh Clash Royale data","by":"agent"},
     {"sha":"eb1616855a40","date":"2026-12-31T00:15:42.000Z","subject":"Refresh Clash Royale data","by":"agent"},
     {"sha":"8af8309e94d7","date":"2026-12-30T00:15:40.000Z","subject":"Refresh Clash Royale data","by":"agent"},
     {"sha":"7524f1e1e8b8","date":"2026-12-29T00:15:40.000Z","subject":"Refresh Clash Royale data","by":"agent"},

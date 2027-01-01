@@ -2,14 +2,14 @@
   "kind": "github",
   "repository": "jthingelstad/elixir-mcp",
   "url": "https://github.com/jthingelstad/elixir-mcp",
-  "observedAt": "2026-12-30T18:26:14.885Z",
+  "observedAt": "2027-01-01T18:50:58.831Z",
   "repositoryCreatedAt": "2026-09-03T14:18:34.000Z",
   "archived": false,
   "description": "Clash Royale history recorder + remote MCP server. Unofficial; not endorsed by Supercell.",
   "stars": 2,
   "forks": 0,
   "languages": [
-    { "name": "JavaScript", "bytes": 15168886 },
+    { "name": "JavaScript", "bytes": 15170423 },
     { "name": "TypeScript", "bytes": 1585710 },
     { "name": "CSS", "bytes": 335357 },
     { "name": "Nunjucks", "bytes": 92470 },
@@ -23,24 +23,25 @@
     {
       "path": null,
       "branch": "main",
-      "since": "2026-09-01T00:00:00.000Z",
-      "until": "2026-12-30T18:26:14.885Z",
+      "since": "2026-10-01T00:00:00.000Z",
+      "until": "2027-01-01T18:50:58.831Z",
       "count": 270,
       "complete": false,
       "months": [
-        { "month": "2026-11", "count": 160 },
-        { "month": "2026-12", "count": 110 }
+        { "month": "2026-11", "count": 158 },
+        { "month": "2026-12", "count": 110 },
+        { "month": "2027-01", "count": 2 }
       ],
       "latestCommit": {
-        "date": "2026-12-30T00:17:27.000Z",
-        "url": "https://github.com/jthingelstad/elixir-mcp/commit/8ee621e167119b8b86bac81b47202c388c9665af"
+        "date": "2027-01-01T12:33:20.000Z",
+        "url": "https://github.com/jthingelstad/elixir-mcp/commit/c568f1b5e29b466e2e87d0f290a73e7e375d9f19"
       }
     },
     {
       "path": "packages/clan",
       "branch": "main",
-      "since": "2026-09-01T00:00:00.000Z",
-      "until": "2026-12-30T18:26:14.885Z",
+      "since": "2026-10-01T00:00:00.000Z",
+      "until": "2027-01-01T18:50:58.831Z",
       "count": 158,
       "complete": true,
       "months": [
@@ -56,8 +57,8 @@
     {
       "path": "packages/clan-engine",
       "branch": "main",
-      "since": "2026-09-01T00:00:00.000Z",
-      "until": "2026-12-30T18:26:14.885Z",
+      "since": "2026-10-01T00:00:00.000Z",
+      "until": "2027-01-01T18:50:58.831Z",
       "count": 115,
       "complete": true,
       "months": [
@@ -73,8 +74,8 @@
     {
       "path": "packages/clan-state",
       "branch": "main",
-      "since": "2026-09-01T00:00:00.000Z",
-      "until": "2026-12-30T18:26:14.885Z",
+      "since": "2026-10-01T00:00:00.000Z",
+      "until": "2027-01-01T18:50:58.831Z",
       "count": 30,
       "complete": true,
       "months": [
@@ -89,8 +90,8 @@
     {
       "path": "packages/clan-web",
       "branch": "main",
-      "since": "2026-09-01T00:00:00.000Z",
-      "until": "2026-12-30T18:26:14.885Z",
+      "since": "2026-10-01T00:00:00.000Z",
+      "until": "2027-01-01T18:50:58.831Z",
       "count": 126,
       "complete": true,
       "months": [
