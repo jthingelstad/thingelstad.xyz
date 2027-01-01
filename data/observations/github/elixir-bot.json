@@ -2,7 +2,7 @@
   "kind": "github",
   "repository": "jthingelstad/elixir-bot",
   "url": "https://github.com/jthingelstad/elixir-bot",
-  "observedAt": "2026-12-01T00:03:26.140Z",
+  "observedAt": "2027-01-01T18:50:58.831Z",
   "repositoryCreatedAt": "2026-02-27T21:09:06.000Z",
   "archived": true,
   "description": "LLM-powered, channel-native Discord agent for the POAP KINGS Clash Royale clan — event-sourced reactive engine, scoped public/leadership memory, and GitHub-backed poapkings.com publishing.",
@@ -21,11 +21,11 @@
     {
       "path": null,
       "branch": "main",
-      "since": "2026-09-01T00:00:00.000Z",
-      "until": "2026-12-01T00:03:26.140Z",
-      "count": 52,
+      "since": "2026-10-01T00:00:00.000Z",
+      "until": "2027-01-01T18:50:58.831Z",
+      "count": 0,
       "complete": true,
-      "months": [{ "month": "2026-09", "count": 52 }],
+      "months": [],
       "latestCommit": {
         "date": "2026-09-26T20:54:41.000Z",
         "url": "https://github.com/jthingelstad/elixir-bot/commit/555d743ceb72a7779a6e47fab4912ae5d024e70e"

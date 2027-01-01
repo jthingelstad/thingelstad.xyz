@@ -2,9 +2,10 @@
   "kind": "commits",
   "repository": "jthingelstad/another.thingelstad.com",
   "url": "https://github.com/jthingelstad/another.thingelstad.com",
-  "observedAt": "2026-12-24T17:42:31.458Z",
+  "observedAt": "2027-01-01T18:50:58.831Z",
   "branch": "main",
   "commits": [
+    {"sha":"9af6152015e0","date":"2027-01-01T12:36:49.000Z","subject":"deps: js-yaml and minimatch past new advisories","by":"agent","agents":["claude"]},
     {"sha":"d98b4e790cf2","date":"2026-12-24T14:43:18.000Z","subject":"Keep a branch run started by hand out of the deploy queue","by":"agent","agents":["claude"]},
     {"sha":"7dc4782938f2","date":"2026-12-24T14:03:53.000Z","subject":"Open /search/?q= with the words searched, and handle a refused play","by":"agent","agents":["claude"]},
     {"sha":"615a84c1dce1","date":"2026-12-24T11:31:58.000Z","subject":"Match script tags in any case in the policy test","by":"agent","agents":["claude"]},

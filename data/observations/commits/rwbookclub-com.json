@@ -2,9 +2,10 @@
   "kind": "commits",
   "repository": "jthingelstad/rwbookclub.com",
   "url": "https://github.com/jthingelstad/rwbookclub.com",
-  "observedAt": "2026-12-24T17:42:31.458Z",
+  "observedAt": "2027-01-01T18:50:58.831Z",
   "branch": "main",
   "commits": [
+    {"sha":"8933dd2e92e5","date":"2027-01-01T12:37:04.000Z","subject":"deps: js-yaml, ws and minimatch past new advisories","by":"agent","agents":["claude"]},
     {"sha":"f133cfb8d0a1","date":"2026-12-24T10:31:50.000Z","subject":"Never redirect a bare path to another host","by":"agent","agents":["claude"]},
     {"sha":"8a64b234fbef","date":"2026-12-23T12:31:12.000Z","subject":"Except the Pillow ImageMath advisory from the audit until a release fixes it","by":"agent","agents":["claude"],"paths":["agent"]},
     {"sha":"9a2030f0c247","date":"2026-12-23T12:31:12.000Z","subject":"Pin the patched domutils","by":"agent","agents":["claude"]},

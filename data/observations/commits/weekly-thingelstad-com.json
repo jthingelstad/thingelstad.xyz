@@ -2,9 +2,12 @@
   "kind": "commits",
   "repository": "jthingelstad/weekly.thingelstad.com",
   "url": "https://github.com/jthingelstad/weekly.thingelstad.com",
-  "observedAt": "2026-12-31T18:42:21.507Z",
+  "observedAt": "2027-01-01T18:50:58.831Z",
   "branch": "main",
   "commits": [
+    {"sha":"3de04ac3dcd0","date":"2027-01-01T16:45:48.000Z","subject":"Plain words on the site's own pages","by":"agent","agents":["claude"]},
+    {"sha":"315cf1f508ac","date":"2027-01-01T12:36:44.000Z","subject":"deps: js-yaml, ws and minimatch past new advisories","by":"agent","agents":["claude"]},
+    {"sha":"478b6666ee51","date":"2026-12-31T20:26:35.000Z","subject":"Refresh librarian graph","by":"me"},
     {"sha":"526daf61ab29","date":"2026-12-31T15:56:05.000Z","subject":"Keep the browser tests off the live sites","by":"agent","agents":["claude"]},
     {"sha":"19cc91f4ab57","date":"2026-12-31T11:34:03.000Z","subject":"Refresh librarian graph","by":"me"},
     {"sha":"7c2efe031b69","date":"2026-12-30T20:08:19.000Z","subject":"Refresh librarian graph","by":"me"},

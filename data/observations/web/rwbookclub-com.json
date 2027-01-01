@@ -1,13 +1,12 @@
 {
   "kind": "web",
   "url": "https://rwbookclub.com/",
-  "observedAt": "2026-12-18T16:45:51.194Z",
+  "observedAt": "2027-01-01T18:50:58.831Z",
   "sitemap": {
     "url": "https://rwbookclub.com/sitemap.xml",
     "pages": 381,
     "newestModified": "2026-12-02T00:00:00.000Z",
     "months": [
-      { "month": "2026-01", "count": 1 },
       { "month": "2026-04", "count": 2 },
       { "month": "2026-05", "count": 1 },
       { "month": "2026-06", "count": 59 },
@@ -24,7 +23,6 @@
     "items": 20,
     "newestPublished": "2026-10-27T12:00:00.000Z",
     "months": [
-      { "month": "2026-01", "count": 1 },
       { "month": "2026-05", "count": 1 },
       { "month": "2026-06", "count": 1 },
       { "month": "2026-07", "count": 1 },

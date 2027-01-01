@@ -2,7 +2,7 @@
   "kind": "github",
   "repository": "jthingelstad/rwbookclub.com",
   "url": "https://github.com/jthingelstad/rwbookclub.com",
-  "observedAt": "2026-12-24T17:42:31.458Z",
+  "observedAt": "2027-01-01T18:50:58.831Z",
   "repositoryCreatedAt": "2026-04-09T23:16:42.000Z",
   "archived": false,
   "description": "Monorepo for the R/W Book Club: the public website, the shared knowledge corpus, and Oliver — the club's Discord agent.",
@@ -26,30 +26,29 @@
     {
       "path": null,
       "branch": "main",
-      "since": "2026-09-01T00:00:00.000Z",
-      "until": "2026-12-24T17:42:31.458Z",
-      "count": 47,
+      "since": "2026-10-01T00:00:00.000Z",
+      "until": "2027-01-01T18:50:58.831Z",
+      "count": 38,
       "complete": true,
       "months": [
-        { "month": "2026-09", "count": 10 },
         { "month": "2026-10", "count": 18 },
         { "month": "2026-11", "count": 8 },
-        { "month": "2026-12", "count": 11 }
+        { "month": "2026-12", "count": 11 },
+        { "month": "2027-01", "count": 1 }
       ],
       "latestCommit": {
-        "date": "2026-12-24T10:31:50.000Z",
-        "url": "https://github.com/jthingelstad/rwbookclub.com/commit/f133cfb8d0a172b20e09b90ae2626eea252a5846"
+        "date": "2027-01-01T12:37:04.000Z",
+        "url": "https://github.com/jthingelstad/rwbookclub.com/commit/8933dd2e92e523ebc2e41adf8e5777ad230d6f10"
       }
     },
     {
       "path": "agent",
       "branch": "main",
-      "since": "2026-09-01T00:00:00.000Z",
-      "until": "2026-12-24T17:42:31.458Z",
-      "count": 16,
+      "since": "2026-10-01T00:00:00.000Z",
+      "until": "2027-01-01T18:50:58.831Z",
+      "count": 11,
       "complete": true,
       "months": [
-        { "month": "2026-09", "count": 5 },
         { "month": "2026-10", "count": 5 },
         { "month": "2026-11", "count": 1 },
         { "month": "2026-12", "count": 5 }

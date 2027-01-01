@@ -2,7 +2,7 @@
   "kind": "github",
   "repository": "jthingelstad/elixir-mcp-collector",
   "url": "https://github.com/jthingelstad/elixir-mcp-collector",
-  "observedAt": "2026-12-28T21:29:08.210Z",
+  "observedAt": "2027-01-01T18:50:58.831Z",
   "repositoryCreatedAt": "2026-09-04T16:09:29.000Z",
   "archived": false,
   "description": "The operator-run collector for Elixir MCP — fetches Clash Royale history (via your own IP-bound API key) so AI agents can query it. Zero-trust: no cloud access. Unofficial; not endorsed by Supercell.",
@@ -22,12 +22,11 @@
     {
       "path": null,
       "branch": "main",
-      "since": "2026-09-01T00:00:00.000Z",
-      "until": "2026-12-28T21:29:08.210Z",
-      "count": 78,
+      "since": "2026-10-01T00:00:00.000Z",
+      "until": "2027-01-01T18:50:58.831Z",
+      "count": 13,
       "complete": true,
       "months": [
-        { "month": "2026-09", "count": 65 },
         { "month": "2026-11", "count": 2 },
         { "month": "2026-12", "count": 11 }
       ],
