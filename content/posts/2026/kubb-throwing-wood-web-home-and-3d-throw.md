@@ -10,7 +10,7 @@ things:
 artifacts:
   - file: kubb-throwing-wood-web/home-four-games.png
     title: 'The home page, four games first'
-    caption: 'The top of throwingwood.com on January 1, 2027, at 1280 pixels wide. The heading is “Play four kinds of kubb”, with Play, the App Store and the Android preview beside it. Below are pictures of Kubb, Baseball Kubb, Speed Kubb and Power Kubb, the last marked Preview. The line “Coming soon to Steam” was added the day after the page.'
+    caption: 'The top of throwingwood.com on January 1, 2027. The heading is “Play four kinds of kubb”, with Play, the App Store and the Android preview beside it. Below are pictures of Kubb, Baseball Kubb, Speed Kubb and Power Kubb, the last marked Preview. The line “Coming soon to Steam” was added the day after the page.'
     date: '2027-01-01'
     source: https://throwingwood.com/
   - file: kubb-throwing-wood-web/whats-new-4.0.55.png
