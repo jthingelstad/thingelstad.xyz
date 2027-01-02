@@ -425,9 +425,14 @@ test('a thing’s bundles each have a heading, an anchor and their own artifacts
   request
 }) => {
   const errors = watchErrors(page);
-  const { bundles, artifacts } = things.find((thing) => thing.id === 'changelog')!;
-  expect(bundles!.length).toBeGreaterThan(1);
-  await page.goto('/things/changelog/');
+  // Bundles are shelves on a thing's page until a post holds one of its artifacts. The example is whichever thing the
+  // record still shows that way, so that no thing has to stay without posts to keep this test.
+  const shelved = things.find(
+    (thing) => (thing.bundles?.length ?? 0) > 1 && thing.artifacts!.every((artifact) => !artifact.post)
+  )!;
+  const { bundles, artifacts } = shelved;
+  const path = new URL(shelved.page).pathname;
+  await page.goto(path);
   const sections = page.locator('.artifacts .artifact-bundle');
   await expect(sections).toHaveCount(bundles!.length);
   for (const [i, bundle] of bundles!.entries()) {
@@ -443,10 +448,10 @@ test('a thing’s bundles each have a heading, an anchor and their own artifacts
     expect(hrefs).toEqual(own.map((artifact) => new URL(artifact.url).pathname));
   }
   // A bundle's anchor is an address of its own.
-  await page.goto(`/things/changelog/#artifacts-${bundles![0].id}`);
+  await page.goto(`${path}#artifacts-${bundles![0].id}`);
   await expect(sections.first()).toBeInViewport();
   // Markdown is served as text, to read in the browser.
-  const plan = artifacts!.find((artifact) => artifact.file.endsWith('.md'))!;
+  const plan = things.flatMap((thing) => thing.artifacts ?? []).find((artifact) => artifact.file.endsWith('.md'))!;
   const response = await request.get(new URL(plan.url).pathname);
   expect(response.headers()['content-type']).toBe('text/plain; charset=utf-8');
   expect(await fitsViewport(page)).toBe(true);
@@ -1373,17 +1378,27 @@ test('a line of his opens the pages that have one, and leads to its question', a
 });
 
 test('a large set of artifacts has a page of its own, and the shelves still hold every piece', async ({ page }) => {
-  const changelog = things.find((thing) => thing.id === 'changelog')!;
-  const artifacts = changelog.artifacts!;
-  await page.goto('/things/changelog/');
+  // A thing with twenty or more artifacts, all of them still on its shelves (no post holds one), and a bundle long
+  // enough to link to the page of them all. Chosen from the record, as in the bundles test above.
+  const large = things.find(
+    (thing) =>
+      (thing.artifacts?.length ?? 0) >= 20 &&
+      thing.artifacts!.every((artifact) => !artifact.post) &&
+      (thing.bundles ?? []).some(
+        (bundle) => thing.artifacts!.filter((artifact) => artifact.bundle === bundle.id).length > 3
+      )
+  )!;
+  const artifacts = large.artifacts!;
+  const path = new URL(large.page).pathname;
+  await page.goto(path);
   await expect(page.locator('.artifacts .shelf-track .artifact')).toHaveCount(artifacts.length);
   await page.locator('.artifacts .artifact-bundle .more').first().click();
-  await expect(page).toHaveURL(/\/things\/changelog\/all-artifacts\/#/);
+  await expect(page).toHaveURL(new RegExp(`${path}all-artifacts/#`));
   await expect(page.locator('.thing-artifacts .artifact')).toHaveCount(artifacts.length);
   expect(await fitsViewport(page)).toBe(true);
-  await page.goto('/things/changelog/all-artifacts/');
+  await page.goto(`${path}all-artifacts/`);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Artifacts');
-  await expect(page.locator('.crumbs a[href="/things/changelog/"]')).toBeVisible();
+  await expect(page.locator(`.crumbs a[href="${path}"]`)).toBeVisible();
 });
 
 // Pages that show pictures, and the most image bytes each may load with every picture in it loaded (lazy ones too).
