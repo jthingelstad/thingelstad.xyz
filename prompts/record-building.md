@@ -68,6 +68,10 @@ web and the iPhone app, the same step on another client in the window is
 recorded too, as a development post from its public pull requests. A release
 that is still a draft does not hold the post back: date it by the merge, and
 say plainly what has and has not been published.
+Android's "Preview" is the full game (Jamie, 2027-01-02: "Android preview just
+means not in play store. Otherwise it is the fulll and ready game."). A
+published Preview is a release like an App Store release, recorded the same
+way, and never written up as a lesser or unfinished version.
 
 **GitHub is the record of the work, not Otto's checkouts.** Much of Jamie's
 building happens on his laptop. Throwing Wood is the main example. It reaches
