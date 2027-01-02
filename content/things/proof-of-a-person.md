@@ -30,6 +30,22 @@ connections:
     label: preserves
     detail: The 612 POAP Challenge drops are one of the series on the capsule’s Issued page, and the archive keeps a mirror of the challenge site.
     source: https://poap.thingelstad.xyz/issued/
+artifacts:
+  - file: home-2027-01-01.png
+    title: 'The home page'
+    caption: 'The whole home page on January 1, 2027. Under the four letters and “Proof of a Person” are the numbers: 259 tokens collected, 130 from other people’s drops, 130 drops issued, 2,072 tokens minted from them, 639 people who collected one, and 376 invitations never minted. Then six chapters, a year each from 2021 to 2026, the six parts of the capsule, and five pieces of Jamie’s writing with a line on each.'
+    date: '2027-01-01'
+    source: https://poap.thingelstad.xyz/
+  - file: timeline-2027-01-01.png
+    title: 'The timeline, six years'
+    caption: 'The timeline’s first page on January 1, 2027. It says how each year reads: collected tokens on the left, the drops Jamie made on the right, and his writing and POAP the company down the middle. Six cards follow, from 2021, “Getting hooked”, to 2026, “The last rally”, each with its counts and a line from his posts.'
+    date: '2027-01-01'
+    source: https://poap.thingelstad.xyz/timeline/
+  - file: what-jamie-told-poap-2027-01-01.png
+    title: 'What Jamie told POAP'
+    caption: 'The top of the advice page on January 1, 2027, a table of what Jamie suggested to POAP from 2021 to 2025 beside what came of it. The first six rows: city treasure hunts, which POAP and Jamie both ran; organizing as a DAO, no; a way to invalidate a farmed event; RSS feeds of claims, which Jamie built as POAP2RSS; webhooks; and events signed by the issuer’s wallet.'
+    date: '2027-01-01'
+    source: https://poap.thingelstad.xyz/writing/advice/
 ---
 
 POAP went into maintenance mode in March 2026 and wound down that summer. On October 17, 2026 Jamie captured his whole POAP life into a public [archive](https://github.com/jthingelstad/poap-archive): every token he collected, every drop he created, the people who minted them, and the posts and Weekly Thing sections he wrote about POAP from 2021 on. The tokens themselves stay on the Gnosis chain. The archive keeps the records and artwork that lived on POAP’s own services, which would otherwise be gone.
