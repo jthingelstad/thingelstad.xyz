@@ -561,7 +561,8 @@ test('bundles group a thing’s artifacts in their order, and the twin and thing
     changelog.bundles.map((b) => b.id),
     record.bundles!.map((b) => b.id)
   );
-  // Each bundle holds its own artifacts in their listed order, and together they hold every one once.
+  // Each bundle holds its own artifacts in their listed order, and together they hold every one the record lists
+  // once. The artifacts its posts hold are the thing's too, and belong to no bundle.
   for (const bundle of changelog.bundles)
     assert.deepEqual(
       bundle.artifacts.map((a) => a.file),
@@ -569,7 +570,7 @@ test('bundles group a thing’s artifacts in their order, and the twin and thing
     );
   assert.equal(
     changelog.bundles.reduce((n, b) => n + b.artifacts.length, 0),
-    changelog.artifacts.length
+    changelog.artifacts.filter((a) => !a.post).length
   );
   assert.equal(changelog.bundles[0].artifacts[0].src, '/things/changelog/artifacts/api-plan-2026-10-29.md');
   assert.deepEqual(model.things.find((t) => t.id === 'velotweets')!.bundles, [], 'artifacts without bundles');
@@ -578,11 +579,14 @@ test('bundles group a thing’s artifacts in their order, and the twin and thing
     frontmatter: Record<string, unknown>;
   };
   assert.deepEqual(frontmatter.bundles, record.bundles, 'the twin carries the bundles as written');
-  assert.equal((frontmatter.artifacts as Record<string, unknown>[])[0].bundle, 'the-plan');
+  const inTwin = (frontmatter.artifacts as Record<string, unknown>[]).find((a) =>
+    String(a.file).endsWith('api-plan-2026-10-29.md')
+  );
+  assert.equal(inTwin?.bundle, 'the-plan');
   assert.ok(!thingMarkdown(model.things.find((t) => t.id === 'velotweets')!).includes('bundles:'));
   const json = thingsJson(model).things.find((t) => t.id === 'changelog')!;
   assert.deepEqual(json.bundles, record.bundles);
-  assert.equal(json.artifacts?.[0].bundle, 'the-plan');
+  assert.equal(json.artifacts?.find((a) => a.file.endsWith('api-plan-2026-10-29.md'))?.bundle, 'the-plan');
 });
 
 test('a post holds its artifacts, the thing lists them, and the twin carries both', () => {

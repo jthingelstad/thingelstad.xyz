@@ -45,9 +45,6 @@ bundles:
   - id: first-scaffold
     title: The first scaffold
     caption: From the repository’s first half hour.
-  - id: before
-    title: 'Before: the first day, in iOS’s own look'
-    caption: October 29, on the simulator against the Release Notes dev server’s fictional account. Grouped lists on gray, the system font, and blue links.
   - id: after
     title: 'After: on the paper'
     caption: The same screens on October 30, after the redesign that put every screen on the Release Notes website’s paper, with the same fictional account and the same dates. Cream and navy, cobalt for actions, a tangerine Commit, and the site’s two typefaces, Bricolage Grotesque and Martian Mono.
@@ -83,36 +80,6 @@ artifacts:
     caption: From the first scaffold, before the API it talks to was live. Photos and voice memos, Upcoming, and Shortcuts and widgets are listed for later versions; all three arrived that same day.
     date: '2026-10-29'
     source: https://github.com/jthingelstad/changelog-ios/blob/db1850e180878ab1c61e933aad28a4603116d59c/README.md
-  - file: sign-in-2026-10-29.png
-    bundle: before
-    title: The first screen
-    caption: The first scaffold’s sign-in, that morning, which took a token pasted from Release Notes’ Settings. Signing in with Release Notes itself came that evening.
-    date: '2026-10-29'
-  - file: log-2026-10-29.png
-    bundle: before
-    title: Log, in iOS’s own look
-    caption: Today’s version, a box for what changed, one-tap tags, buttons for a photo, the camera, a voice memo and the place, and Commit, with today’s activity underneath.
-    date: '2026-10-29'
-  - file: upcoming-2026-10-29.png
-    bundle: before
-    title: Upcoming
-    caption: Birthdays, an anniversary, a trip and an event, each in the line the morning email gives it, like “Mom turns 6.8.0.”
-    date: '2026-10-29'
-  - file: add-a-date-2026-10-29.png
-    bundle: before
-    title: Adding a date
-    caption: A birthday, anniversary, trip or event, whether it goes in the morning email, and when the phone sends its reminder.
-    date: '2026-10-29'
-  - file: activity-2026-10-29.png
-    bundle: before
-    title: Activity
-    caption: What came in, changed and went out, from every channel, without a note’s words.
-    date: '2026-10-29'
-  - file: settings-2026-10-29.png
-    bundle: before
-    title: The foot of Settings
-    caption: 'Pinned tags, links to Release Notes, a debug build’s server switch, and the build line: Changelog 0.0.0, build 8a54afc, made Oct 29 at 3:57 PM CDT.'
-    date: '2026-10-29'
   - file: sign-in-2026-10-30.png
     bundle: after
     title: Signing in
