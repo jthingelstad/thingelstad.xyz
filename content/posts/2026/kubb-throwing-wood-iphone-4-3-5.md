@@ -18,6 +18,11 @@ artifacts:
     caption: 'The chart Jamie posted on December 29. Bars give the battery an iPhone 16 Pro used in an hour, whole phone with the screen, before Metal and after: a still pitch, 8.9 and 7.8 percent; aiming, 13.5 and 8.4; a game against a bot, 16.5 and 8.4; Kubb 99 with eight players, 42.5 and 16.5. Each is the average of two recordings of about 70 seconds.'
     date: '2026-12-29'
     source: https://www.thingelstad.com/2026/12/29/i-moved-throwing-wood-to.html
+  - file: kubb-throwing-wood-iphone/app-store-4.3.5.md
+    title: 'The App Store’s What’s New for 4.3.5'
+    caption: 'Two fields cut from the file in the app’s repository that holds the words the App Store shows, as it stood when 4.3.5 was released: What’s New for iPhone and iPad, 3,019 characters, and for Apple TV, 854. Each is marked approved by Jamie on December 29, 2026. The iPhone and iPad field carries the notes for 4.0 below those for 4.3, added on December 30 at his word, since 4.0.0 never shipped there. The sections keep the file’s own headings, which say 4.3.4.'
+    date: '2026-12-30'
+    source: https://github.com/jthingelstad/throwingwood-apple/blob/8035103e/docs/store/APP-STORE-TEXT.md
 ---
 
 Apple TV came first. Apple released 4.3.4 for it on December 29 and 4.3.5 early on December 30, and the iPhone and iPad version followed later that day. The Mac’s 4.3.5 was still waiting for review.
