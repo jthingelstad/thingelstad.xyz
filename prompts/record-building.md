@@ -61,6 +61,14 @@ live: a release, a deploy, a TestFlight upload, a Playdate build. The
 projects-desk `sites-manifest.json` (`~/Projects/projects-desk`) gives each site
 its `deploy_signal`.
 
+**Every client of a product gets the same treatment** (Jamie, 2027-01-02:
+"Android preview for throwing wood should get the same treatment as other
+clients"). When a step is recorded for one client, such as a new engine on the
+web and the iPhone app, the same step on another client in the window is
+recorded too, as a development post from its public pull requests. A release
+that is still a draft does not hold the post back: date it by the merge, and
+say plainly what has and has not been published.
+
 **GitHub is the record of the work, not Otto's checkouts.** Much of Jamie's
 building happens on his laptop. Throwing Wood is the main example. It reaches
 Otto only through GitHub (Jamie, 2026-12-01: "the connection point would still
