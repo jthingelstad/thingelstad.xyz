@@ -30,7 +30,6 @@ sources:
     role: reference
 story:
   color: '#eaa18f'
-  introduction: Curiosity, collected and shared.
   engineering:
     - WT Builder keeps an issue structured until it is sent, then renders different editions for the website, email, and audio.
     - The public archive is an Eleventy site. Thingy’s private Librarian API builds the searchable archive that Thingy answers from.

@@ -1,7 +1,7 @@
 ---
 title: 'Kubb: Throwing Wood on the web'
 site_name: 'Kubb: Throwing Wood'
-summary: 'The Playdate game Kubb: Throwing Wood in a web browser: a match on a link with friends, a match against the computer, or the practice pitch, thrown with three timed taps in place of the crank. Anyone can watch an open game and move the camera round the pitch. It runs the Kubb Engine, and a phone running the iPhone game can join its pitches. Since December 4, 2026, the game is at play.throwingwood.com. A player can sign in for a profile, badges, chips and pitches that last, and a guest plays without. Version 4.0.0, on December 24, added three more games beside Kubb, Baseball Kubb, Speed Kubb and Power Kubb, and since December 27 the pitch server plays a shared match itself.'
+summary: 'Kubb: Throwing Wood in a web browser. Play friends with a link, play the computer, or practice, and throw with three timed taps instead of a crank. It’s been at play.throwingwood.com since December 4, 2026.'
 tagline: 'The Playdate Kubb game in a web browser, with friends on one pitch at a link.'
 collection: Games
 status: active
@@ -39,7 +39,7 @@ connections:
     source: https://github.com/jthingelstad/kubb.thingelstad.xyz
   - to: kubb-throwing-wood
     label: is the Playdate game, in a browser
-    detail: The Playdate game’s own Lua core, its geometry, physics, rules, throwing order, computer thrower and notation, runs unchanged in the browser, since November 17, 2026 as the Kubb Engine. Three timed taps stand in for the crank, and the look is the game’s Woodcut in colour.
+    detail: The Playdate game’s own Lua core, its geometry, physics, rules, throwing order, computer thrower and notation, runs unchanged in the browser, since November 17, 2026 as the Kubb Engine. Three timed taps stand in for the crank, and the look is the game’s Woodcut in color.
     source: https://throwingwood.com/
 face: tok.png
 gadget:
@@ -47,7 +47,6 @@ gadget:
   summary: A kept match from the game on the web, replayed throw by throw from its recorded actions, in a frame from throwingwood.com.
 story:
   color: '#3f7a2e'
-  introduction: Friends on one pitch, each on their own screen.
   engineering:
     - The Kubb Engine, the Playdate game’s Lua core with a session and a room around it, runs unchanged in the browser, compiled as Lua 5.4 in WebAssembly with wasmoon, so the same throw gives the same result in every browser. It is copied in from a tagged release. For a time the site carried several releases at once, so each match was played, replayed and drawn on the engine it began on. From December 1, 2026, it carried the newest alone, and a match made on an older engine was no longer replayed. Since December 8 it carries more than one again, on December 14 engine 3.1 beside 3.0, 2.1 and 1.13, and a pitch plays on the newest engine every member carries.
     - Since version 3.1.2, on December 14, 2026, a throw is three taps. The first starts the backswing, which runs back at a steady pace by itself, the second stops it and so sets the distance, and the third releases as the ring crosses the solid mark. An early or a late release still throws, and the baton goes where the timing sent it. From version 1.26.0, on December 4, the distance was a pull and letting go started the swing. Before that the crank was a dial, a straight linear meter or, from version 1.19.0, a swipe called Direct, the player’s choice.
@@ -95,9 +94,9 @@ There are three ways to play. With friends, on a pitch at a link: whoever opens 
 
 A throw is three taps in time. THROW starts the backswing, POWER stops it at the distance, and RELEASE lets go as a ring crosses the solid mark. The target circle is dragged on the pitch, and while someone aims, everyone else watches. On the first day the crank was a dial, wound back with a drag, and the only shouts were NICE!, OOH! and TOK!
 
-It wears the Playdate game’s Woodcut in colour: black outlines and hard shadows, a green pitch, Team A in marigold and Team B in violet, TOK! and KLAK! bursts, and the recorded knocks of wood. A player can sign in, for a profile, badges and chips, and a guest plays without.
+It wears the Playdate game’s Woodcut in color: black outlines and hard shadows, a green pitch, Team A in marigold and Team B in violet, TOK! and KLAK! bursts, and the recorded knocks of wood. A player can sign in, for a profile, badges and chips, and a guest plays without.
 
-Jamie asked for the Playdate game on the web, the same game with something of the web added, and Claude built it in one day, November 15, 2026, while the Playdate game was at its release candidate. Jamie made the design calls that day: teams picked in a lobby, a match, the computer and an open pitch, Woodcut in colour, and live and listed. [The captures of that evening](/posts/kubb-throwing-wood-web-launch/) are kept.
+Jamie asked for the Playdate game on the web, the same game with something of the web added, and Claude built it in one day, November 15, 2026, while the Playdate game was at its release candidate. Jamie made the design calls that day: teams picked in a lobby, a match, the computer and an open pitch, Woodcut in color, and live and listed. [The captures of that evening](/posts/kubb-throwing-wood-web-launch/) are kept.
 
 On November 16 a tester sent a report from inside it: six batons at one field kubb, and every one missed. A match here is kept as the actions its players sent, so this one could be replayed exactly, and the replay is kept until November 17, 2027. It is the match in [the gadget](#gadget).
 

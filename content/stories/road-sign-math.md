@@ -25,5 +25,3 @@ That was not the end of it. In March 2021 Tammy found a sign near Phoenix, and R
 Then, in October 2026, the third reboot. The iPhone app he had wanted since 2011 exists, built with coding agents. You photograph a sign from the passenger seat, the app reads the numbers, you make the math true, and you post it. The sixteen signs from the blog became its first sixteen. [roadsignmath.xyz](https://roadsignmath.xyz/) became the map of every sign, the blog retired on October 30, 2026, and the next day the app [went to Apple](https://github.com/jthingelstad/roadsignmath.xyz/pull/22) for a public beta. [“It’s entirely different because of AI. Without it I could not create the experience I always envisioned.”](https://thingelstad.xyz/interviews/session-2/#q10)
 
 The point system from the first site did not come back. “The point system wasn’t a good idea. So I want to keep to the root which is a fun road trip game based on math and finding signs.” There are badges instead, little road signs for firsts and places, and no ranks.
-
-Twenty-one years, three sites, one game.

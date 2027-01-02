@@ -3,13 +3,13 @@
   description: Software that observes, remembers, and acts. It started as tools for Jamie and grew into companions for whole communities.
 - id: mediawiki
   title: MediaWiki
-  description: 'Jamie spent years building on MediaWiki: communities, extensions, skins, and knowledge with structure.'
+  description: 'Jamie spent years building on MediaWiki: communities, extensions, skins, and wikis that work like databases.'
 - id: semantic-mediawiki
   title: Semantic MediaWiki
   description: A wiki can be a database too. Semantic MediaWiki let Jamie ask a wiki questions, and that changed how he built on wikis.
 - id: poap
   title: POAP
-  description: Proof of participation. Collected memories, and the tools Jamie built to connect those tokens to the open web.
+  description: The POAPs Jamie collected, and the tools he built to bring them to the open web.
 - id: crypto
   title: Crypto
   description: Jamie’s experiments with onchain participation and digital collectibles, almost all of them through POAP.
@@ -24,7 +24,7 @@
   description: Games, playful arithmetic, and the communities that form around them. Kubb, Clash Royale, and math on road signs.
 - id: archives
   title: Archives
-  description: Keeping content, collections, and the evidence behind them, so they are still there years from now.
+  description: Saving things so they’re still there years from now.
 - id: reading
   title: Reading
   description: Books, reading, and the ways Jamie’s family and his book club share them.

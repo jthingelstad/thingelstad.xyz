@@ -263,7 +263,7 @@ artifacts:
   - file: before-drill-aim.png
     bundle: the-brief
     title: Throwing a kubb, before
-    caption: 'Aiming a kubb back across the pitch: a landing marker on the grass, a grey power band on the dial, and a note in the corner that the cut curls right.'
+    caption: 'Aiming a kubb back across the pitch: a landing marker on the grass, a gray power band on the dial, and a note in the corner that the cut curls right.'
     date: '2026-11-13'
   - file: before-drill-result.png
     bundle: the-brief
@@ -303,12 +303,12 @@ artifacts:
   - file: woodcut-mid-turn.png
     bundle: woodcut-screens
     title: Mid-turn
-    caption: Two field kubbs standing, one grey and down, and two black batons already thrown, so what is left to hit reads at a glance.
+    caption: Two field kubbs standing, one gray and down, and two black batons already thrown, so what is left to hit reads at a glance.
     date: '2026-11-13'
   - file: woodcut-drill-aim.png
     bundle: woodcut-screens
     title: Throwing a kubb
-    caption: The kubb in the hand at the bottom, the landing marker out on the pitch, the grey band on the gauge, and CUT RIGHT while a button is held.
+    caption: The kubb in the hand at the bottom, the landing marker out on the pitch, the gray band on the gauge, and CUT RIGHT while a button is held.
     date: '2026-11-13'
   - file: woodcut-drill-result.png
     bundle: woodcut-screens
@@ -333,7 +333,7 @@ artifacts:
   - file: sketch-punishment-kubb.png
     bundle: later-screens
     title: The punishment kubb
-    caption: Placing a kubb from above, with grey circles around the stakes where it may not go.
+    caption: Placing a kubb from above, with gray circles around the stakes where it may not go.
     date: '2026-11-13'
   - file: sketch-names.png
     bundle: later-screens
@@ -368,7 +368,7 @@ One of them is a tester’s report from inside the web version on November 16: s
 
 On November 19 Jamie wrote down what one player had found: “a playdate user was super confused because he was turning the crank opposite of the direction I thought made sense. He says even though he knows it now it is still backward to him. That feels like a left - right hand pref for playdate crank.” ([the game’s design notes](https://github.com/jthingelstad/playdate-kubb/blob/main/docs/DESIGN.md)). So the crank’s direction became a setting, a choice in the System Menu on every screen with a throw, and a player who turns the crank forward three times without a throw is told how to flip it.
 
-A check run on a Playdate on November 20, before and after a change, found that the plan for a short throw had grown from about 2 milliseconds to about 25. With engine 0.8.2, and the plan worked out every other frame while the circle moves, [aiming at a kubb a step away](/artifacts/kubb-throwing-wood/device-short-aim.png/) costs about what it costs at 6 meters. The same day the kubb set left the Playdate: a set is a look for colour screens. [The checks made on the device](#artifacts-on-the-device) are kept.
+A check run on a Playdate on November 20, before and after a change, found that the plan for a short throw had grown from about 2 milliseconds to about 25. With engine 0.8.2, and the plan worked out every other frame while the circle moves, [aiming at a kubb a step away](/artifacts/kubb-throwing-wood/device-short-aim.png/) costs about what it costs at 6 meters. The same day the kubb set left the Playdate: a set is a look for color screens. [The checks made on the device](#artifacts-on-the-device) are kept.
 
 Version 1.0.0, build 17, was tagged on November 22 on the engine’s core 1.0.0 ([the pull request](https://github.com/jthingelstad/playdate-kubb/pull/165)). On November 27 Jamie sent the game to Panic for the Playdate Catalog as version 1.1.1, build 19, on engine 1.4.1 ([his post](https://www.thingelstad.com/2026/11/27/i-submitted-kubb-throwing-wood.html)), and the same build became the download on [the game’s page](/artifacts/kubb-throwing-wood/playdate-games-page.png/). [The release notes at that tag](/artifacts/kubb-throwing-wood/releases-1.1.1.md/) keep every version.
 

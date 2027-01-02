@@ -30,7 +30,6 @@ connections:
     source: https://weekly.thingelstad.com/archive/342/
 story:
   color: '#24272d'
-  introduction: An open-web tool built for people, scripts, and agents.
   engineering:
     - The CLI and MCP tools share the same service layer.
     - Write operations return durable receipts so an uncertain result can be checked before a request is sent again.

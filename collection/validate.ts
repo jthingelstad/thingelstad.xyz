@@ -179,14 +179,13 @@ function connection(value: unknown, where: string): Connection {
 function story(value: unknown, where: string): Story {
   const item = record(
     value,
-    ['color', 'introduction', 'engineering', 'stack', 'source', 'sourceLabel', 'related', 'questions', 'started'],
+    ['color', 'engineering', 'stack', 'source', 'sourceLabel', 'related', 'questions', 'started'],
     where
   );
   const color = text(item.color, `${where}.color`, 7);
   if (!/^#[\da-f]{6}$/i.test(color)) throw new ContentError(where, 'Color must be a six-digit hex value.');
   const result: Story = {
     color,
-    introduction: text(item.introduction, `${where}.introduction`, 1000),
     engineering: texts(item.engineering, `${where}.engineering`, 30),
     stack: texts(item.stack, `${where}.stack`, 30),
     related: list(item.related, `${where}.related`, 50).map((id, i) => identifier(id, `${where}.related[${i}]`)),

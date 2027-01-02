@@ -1,6 +1,6 @@
 ---
 title: 'Kubb: Throwing Wood for iPhone'
-summary: 'Kubb: Throwing Wood as a native iPhone app, begun on November 17, 2026. It runs the Kubb Engine in Lua with musl’s math built in, so its throws match the web game’s hash for hash, and it plays on the same pitches. It has been in the App Store since November 24, 2026, and plays on an iPad too. The same project builds an app for Apple TV, a build for the Mac, and a game for Apple Vision Pro on which work was frozen on December 21. Version 3.3.0, in the App Store since December 24, has accounts, pitches that last, badges, chips, emotes and Sign in with Apple. Version 4 has been with testers since December 26, and since December 27 Metal draws its pitch.'
+summary: 'Kubb: Throwing Wood for iPhone and iPad, begun on November 17, 2026, and in the App Store since November 24. There’s an Apple TV app too. It plays on the same pitches as the web game.'
 collection: Games
 status: active
 url: https://apps.apple.com/us/app/kubb-throwing-wood/id6836326990
@@ -39,7 +39,6 @@ connections:
 face: aim-clock.png
 story:
   color: '#c85a1e'
-  introduction: The web’s match, in the hand.
   engineering:
     - A SwiftUI app for iOS 26, in Swift with no third-party packages, built on the skeleton of the Road Sign Math app.
     - The game is the Kubb Engine, run in Lua 5.4.5, the Lua that wasmoon 1.16 builds. Apple’s math library differs from the web’s in the last bit on some arguments, so musl 1.2.5’s math is compiled in instead, with every name renamed so nothing falls back to Apple’s, and no fused multiply-adds.
@@ -147,7 +146,7 @@ On November 19 it took on, alongside the web game, the controls the two share, a
 
 Later that day it became an iPad app as well. Jamie: “The idea of an iPad version would just be to give us a little bit bigger screen” ([the app’s notes](https://github.com/jthingelstad/throwingwood-ios/blob/main/docs/RENDER.md)). So [the iPad](/posts/kubb-throwing-wood-iphone-on-ipad/) plays the same game, with the same throw and the same cards, and nothing is drawn for it that the phone lacks. The layout goes by the window, not the device: [upright](/artifacts/kubb-throwing-wood-iphone/ipad-upright.png/) is the phone’s layout, and [on its side](/artifacts/kubb-throwing-wood-iphone/ipad-on-its-side.png/) or in a resizable window it is the web’s wide one.
 
-The first outside testers got it on November 20, once builds 113 and 121 had passed Apple’s Beta App Review, and anyone can join them from [the TestFlight link](https://testflight.apple.com/join/rTx8uTn1) on [the game’s iPhone page](https://throwingwood.com/ios/). Versions 0.3, 0.4 and 0.5 reached the app’s main branch by that night, each following the web: [the highlight reel and sliders that stop anywhere](/posts/kubb-throwing-wood-highlight-reels/), then [scenes](/posts/kubb-throwing-wood-iphone-scenes/), where the controls take a scene’s colours too, “dark mode for the game,” in Jamie’s words ([the app’s guide](https://github.com/jthingelstad/throwingwood-ios/blob/main/AGENTS.md)), then one Settings card and [watching](#artifacts-version-0-5), with the same rules as [the web’s](/posts/kubb-throwing-wood-web-observer/).
+The first outside testers got it on November 20, once builds 113 and 121 had passed Apple’s Beta App Review, and anyone can join them from [the TestFlight link](https://testflight.apple.com/join/rTx8uTn1) on [the game’s iPhone page](https://throwingwood.com/ios/). Versions 0.3, 0.4 and 0.5 reached the app’s main branch by that night, each following the web: [the highlight reel and sliders that stop anywhere](/posts/kubb-throwing-wood-highlight-reels/), then [scenes](/posts/kubb-throwing-wood-iphone-scenes/), where the controls take a scene’s colors too, “dark mode for the game,” in Jamie’s words ([the app’s guide](https://github.com/jthingelstad/throwingwood-ios/blob/main/AGENTS.md)), then one Settings card and [watching](#artifacts-version-0-5), with the same rules as [the web’s](/posts/kubb-throwing-wood-web-observer/).
 
 Apple approved version 1.0.0, build 260, on November 24, 2026, and it went live in [the App Store](https://apps.apple.com/us/app/kubb-throwing-wood/id6836326990) for iPhone and iPad ([the pull request](https://github.com/jthingelstad/throwingwood-ios/pull/58)). It has seven places to play and [the king’s crown for its icon](/artifacts/kubb-throwing-wood-iphone/app-icon.png/). Jamie introduced the game on his blog the next day: “I have always thought it would be fun to have a ‘real’ Kubb game to play on my iPhone or online, and I’ve been able to make that a reality!” ([his post](https://www.thingelstad.com/2026/11/25/introducing-kubb-throwing-wood.html)). Versions 1.1.0, 1.4.0 and 1.9.0 followed in the App Store by December 3, each on a newer engine, and [the pictures for the App Store](/posts/kubb-throwing-wood-iphone-1-1-0/) were [taken again](/posts/kubb-throwing-wood-iphone-1-9-0/) as the game changed.
 

@@ -37,7 +37,6 @@ connections:
     source: https://thingelstad.xyz/about/
 story:
   color: '#df8541'
-  introduction: Thingy, from more than one angle.
   engineering:
     - An editable Blender master holds the body, articulated hands, clothing, props, and a shared 40-bone skeleton.
     - Seven Scenes switch on the same rig. Each declares its accessories (the workshop’s tools, the Outdoors daypack, the Concert headphones, the Kitchen grill), and a new Scene is one more entry in that list.

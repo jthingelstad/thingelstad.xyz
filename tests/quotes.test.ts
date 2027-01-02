@@ -207,7 +207,7 @@ test('the pages speak of Jamie in the third person outside his quotations', () =
   assert.deepEqual(problems, []);
 });
 
-// Front matter is page text too: summaries, connection details, story introductions and engineering lines, bundle
+// Front matter is page text too: summaries, connection details, story engineering lines, bundle
 // and artifact titles and captions, and the posts' titles and summaries are in Thingy's voice, the third person
 // about Jamie (docs/THINGY.md, "Where Thingy says “I”"). Left out: addresses and file names, which are not prose;
 // ids, which anchors keep even when the title changes; a thing's story.questions, which are a reader's; and the

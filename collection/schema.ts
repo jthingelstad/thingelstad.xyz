@@ -42,7 +42,6 @@ export type Connection = {
 
 export type Story = {
   color: string;
-  introduction: string;
   engineering: string[];
   stack: string[];
   source?: string;

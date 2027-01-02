@@ -21,7 +21,6 @@ connections:
     source: https://notes.yourversionnumber.com/guide/changelog/
 story:
   color: '#1a4fe0'
-  introduction: What changed today? Commit.
   engineering:
     - The app talks only to Release Notes’ public /v1 API. Signing in is OAuth with PKCE, and the code that comes back is spent once for an ordinary API token, with no refresh token.
     - Every write goes through an offline queue with an idempotency key, so a note written without a connection waits on the phone, and a resend never makes a duplicate.

@@ -33,7 +33,6 @@ connections:
     source: https://github.com/jthingelstad/yvn-release-notes
 story:
   color: '#1763ff'
-  introduction: A different way to count the days.
   engineering:
     - A framework-free static site calculates its numbers in the browser.
     - Dates, people, themes, and signed cards travel in the URL, making a view shareable without an account.

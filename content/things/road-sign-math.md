@@ -34,7 +34,6 @@ connections:
     source: https://www.thingelstad.com/2023/10/21/road-sign-math.html
 story:
   color: '#287454'
-  introduction: A little mathematics. A lot of looking around.
   engineering:
     - The site launched in 2005 as a blog of signs on .Text and moved to WordPress in 2007. As other people sent in their own signs it gained rules for play, a scoring system and scoreboards for players and states.
     - In 2011 it moved from a blog to a wiki so players could submit and maintain their own signs.

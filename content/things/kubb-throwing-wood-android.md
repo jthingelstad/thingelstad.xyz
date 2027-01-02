@@ -1,6 +1,6 @@
 ---
 title: 'Kubb: Throwing Wood for Android'
-summary: 'Kubb: Throwing Wood as a native Android app, begun on December 17, 2026, as a port of the iPhone app. It runs the Kubb Engine in Lua with musl’s math built in. Its first preview, an APK to download, went out that night, and Preview 3 followed on December 19. Since that day the same project also builds the game for a desktop, which has not been released. Preview 4, on December 26, is the first of version 4.0, with three more games. It is not in Google Play.'
+summary: 'Kubb: Throwing Wood for Android, begun on December 17, 2026. It’s a preview you download from the game’s site, and it isn’t in Google Play.'
 tagline: 'Kubb: Throwing Wood as a native Android app.'
 collection: Games
 status: active
@@ -34,7 +34,6 @@ connections:
     source: https://github.com/jthingelstad/kubb.thingelstad.xyz/pull/515
 story:
   color: '#2f6b3a'
-  introduction: The same throw, on one more kind of phone.
   engineering:
     - The engine layer embeds Lua 5.4.5 and musl 1.2.5’s math, renamed, in an NDK shared library with no fused multiply-adds. Kotlin calls the engine’s session through JNI.
     - The renderer projects the engine’s poses onto an Android Canvas. A touch’s timestamp determines the swing, so the frame rate never determines a throw.

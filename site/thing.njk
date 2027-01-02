@@ -52,7 +52,6 @@ eleventyComputed:
     <p class="crumbs" data-pagefind-ignore><a href="/things/">Things</a> · <a href="/things/#{{ thing.collection | slugify }}">{{ thing.collection }}</a></p>
     <h1 class="with-sticker">{% include "sticker.njk" %}<span class="p-name">{{ thing.title }}</span></h1>
     <p class="lede p-summary">{{ thing.summary }}</p>
-    {% if thing.story %}<p class="introduction">{{ thing.story.introduction }}</p>{% endif %}
     <p class="thing-status-line" data-pagefind-ignore>
       <span class="status status-{{ thing.status }}">{{ thing.statusLabel }}</span>
       {%- if thing.started or thing.ended %}

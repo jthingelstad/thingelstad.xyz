@@ -62,7 +62,6 @@ artifacts:
     source: https://elixir.poapkings.com/updates/2026-12-06-your-2026-in-elixir
 story:
   color: '#8860d9'
-  introduction: The game does the playing. Elixir is where friends see it.
   engineering:
     - Independent collectors fetch public game observations from machines with allowlisted IP addresses, sharing one rate budget.
     - One recorded history serves the browser application, a remote MCP server, and a versioned JSON API.

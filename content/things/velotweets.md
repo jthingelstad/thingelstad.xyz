@@ -15,7 +15,6 @@ sources:
 connections: []
 story:
   color: '#56779a'
-  introduction: The peloton in its own words, one rider at a time.
   engineering:
     - One Twitter account followed every rider, and a job read its timeline every five minutes.
     - The grid was one query, each rider’s newest tweet from the past seven days, so a rider who posted often still appeared once.

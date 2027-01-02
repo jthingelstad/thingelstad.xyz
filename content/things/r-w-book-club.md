@@ -31,7 +31,6 @@ connections:
     source: https://rwbookclub.com/oliver/
 story:
   color: '#507b68'
-  introduction: Twenty years of reading together, with the record to prove it.
   engineering:
     - The website presents the club’s reading history and members’ commentary.
     - Public llms.txt and llms-full.txt files make the reading record accessible to agents for analysis.

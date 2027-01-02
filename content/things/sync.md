@@ -49,7 +49,6 @@ connections:
     source: https://github.com/jthingelstad/sync.thingelstad.xyz/blob/main/data/flows.json
 story:
   color: '#1a5eb6'
-  introduction: Is the new issue in Thingy yet?
   engineering:
     - One AWS Lambda function on a half-hour EventBridge schedule reads a fact from each system and writes a scriptless HTML page, a status.json and a receipt per kind into a private S3 bucket that CloudFront serves.
     - It reads only what each system already publishes, such as feeds, the metadata on the Librarian’s corpus objects in S3, Thingy’s health check, and Linking Things’ `sync-fact.json`. Until December 5, 2026 it asked the Linking Things MCP server, which was retired that day. A system that publishes nothing shows as “no fact yet” rather than a guess.

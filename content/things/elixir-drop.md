@@ -27,7 +27,6 @@ connections:
     source: https://elixir.poapkings.com/docs/sign-in-with-elixir
 story:
   color: '#6a4fc4'
-  introduction: See a card, name its cost, get quicker.
   engineering:
     - Six modes train one skill, from unranked Practice to the 15-card Surge sprint.
     - Ranked online games deal from a signed server challenge drawn from the complete card catalog.

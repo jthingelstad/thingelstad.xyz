@@ -23,7 +23,7 @@ sources:
 artifacts:
   - file: front-page.png
     title: 'The front page'
-    caption: 'The top of another.thingelstad.com on December 18, 2026. Under the sites strip, where Podcast is in crimson, the show’s name stands beside three dots, two grey and one crimson, over a line that calls it a podcast by Jamie Thingelstad. A dark cover tile carries the name again, with buttons to listen to the latest episode and to subscribe, and the latest episode’s row begins below.'
+    caption: 'The top of another.thingelstad.com on December 18, 2026. Under the sites strip, where Podcast is in crimson, the show’s name stands beside three dots, two gray and one crimson, over a line that calls it a podcast by Jamie Thingelstad. A dark cover tile carries the name again, with buttons to listen to the latest episode and to subscribe, and the latest episode’s row begins below.'
     date: '2026-12-18'
     source: https://another.thingelstad.com/
   - file: first-episode.png
