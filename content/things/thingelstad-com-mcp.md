@@ -61,7 +61,6 @@ connections:
     source: https://github.com/jthingelstad/mcp.thingelstad.com/pull/6
 story:
   color: '#2f5d7c'
-  introduction: The archive, for any AI that speaks MCP.
   engineering:
     - One AWS Lambda function behind CloudFront serves the protocol, the sign-in and the pages, and one DynamoDB table holds the accounts, the connections and the call record.
     - It speaks the 2026-07-28 revision of the Model Context Protocol over Streamable HTTP, and still answers clients that start with initialize on the 2025 revisions.

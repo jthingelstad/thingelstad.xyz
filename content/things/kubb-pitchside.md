@@ -37,7 +37,6 @@ connections:
     source: https://throwingwood.com/changelog/
 story:
   color: '#224f3c'
-  introduction: The score of a real game, kept at the edge of the pitch.
   engineering:
     - A SwiftUI app for iOS 26, with its model in a Swift package, PitchsideKit, beside it.
     - The game’s state is kept by the Kubb Engine’s record mode, in Lua 5.4.5 with musl’s math, from a tagged release that is carried byte for byte and checked by sha256.

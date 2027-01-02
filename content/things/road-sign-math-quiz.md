@@ -26,7 +26,6 @@ connections:
     source: https://roadsignmath.xyz/privacy
 story:
   color: '#006348'
-  introduction: Find the math in a road sign.
   engineering:
     - The pages are drawn on the server with Hono’s JSX, by the same Lambda function as roadsignmath.xyz, behind a CloudFront distribution of its own that caches nothing and keeps its own access log. Each distribution tells the function which front it is with a header CloudFront sets.
     - The keypad holds the sign’s numbers as tiles and keys for the operators, with no digit keys. Every tap is checked in the browser by the same equation checker the server runs, bundled from its TypeScript. Without JavaScript the keypad is a plain text field, and the server checks what is sent.

@@ -1,6 +1,6 @@
 ---
 title: Clash Royale API Agent Reference
-summary: 'Agent-first documentation of how the Clash Royale API actually behaves, with observed response shapes, quirks, and every game mode.'
+summary: Notes on how the Clash Royale API really works, written for AI agents, with its quirks and every game mode.
 collection: Games
 status: active
 url: https://github.com/jthingelstad/cr-agent-api-docs

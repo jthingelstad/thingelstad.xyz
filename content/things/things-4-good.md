@@ -35,7 +35,6 @@ connections:
     source: https://www.thingelstad.com/2021/11/09/things-good-fall.html
 story:
   color: '#dda73f'
-  introduction: Make something small. Do some good.
   engineering:
     - One event dataset records each sale and its allocations to supported organizations.
     - Totals, charts, and other impact figures are calculated from that shared dataset.
@@ -51,7 +50,7 @@ story:
 artifacts:
   - file: home.png
     title: 'The front page, drawn like a label'
-    caption: 'The top of things4good.xyz on December 8, 2026: “Hand-poured candles, 100% for good.” in typewriter letters, black on white with the last line in marigold, beside a photograph of candles in coloured jars with hand-drawn labels. The menu reads Fundraiser, Candles, Impact, Numbers, Maker Night and FAQ, with a square black Order candles button.'
+    caption: 'The top of things4good.xyz on December 8, 2026: “Hand-poured candles, 100% for good.” in typewriter letters, black on white with the last line in marigold, beside a photograph of candles in colored jars with hand-drawn labels. The menu reads Fundraiser, Candles, Impact, Numbers, Maker Night and FAQ, with a square black Order candles button.'
     date: '2026-12-08'
     source: https://things4good.xyz/
   - file: candles.png

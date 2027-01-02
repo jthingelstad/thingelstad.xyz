@@ -43,7 +43,6 @@ connections:
     source: https://thingy.thingelstad.com/about/
 story: # optional; the current site’s richer project page
   color: '#eaa18f'
-  introduction: Curiosity, collected and shared.
   engineering: [...]
   stack: [...]
   related: [...]
@@ -66,7 +65,7 @@ artifacts: # optional; files from the project itself, in content/artifacts/<id>/
 The body is the idea behind the thing, in Markdown.
 ```
 
-Front matter is page text, in Thingy’s voice like the body (see “Voice”): summaries, connection details, story introductions and engineering lines, bundle and artifact titles and captions, and the ledger’s titles and summaries speak of Jamie in the third person, never as Jamie. Quotations stay verbatim, inside quotation marks. The `story.questions` are a reader’s, so they may say “I” or “me”. `tests/quotes.test.ts` checks front matter as it checks bodies.
+Front matter is page text, in Thingy’s voice like the body (see “Voice”): summaries, connection details, story engineering lines, bundle and artifact titles and captions, and the ledger’s titles and summaries speak of Jamie in the third person, never as Jamie. Quotations stay verbatim, inside quotation marks. The `story.questions` are a reader’s, so they may say “I” or “me”. `tests/quotes.test.ts` checks front matter as it checks bodies.
 
 ### Stories
 

@@ -58,7 +58,6 @@ connections:
     source: https://github.com/jthingelstad/librarian-thing
 story:
   color: '#6f8f6a'
-  introduction: Ask the archive, get the sources.
   engineering:
     - A static React app built on assistant-ui, served from a private S3 bucket behind CloudFront.
     - It calls Librarian, its private archive API, streams answers over server-sent events, and renders citations and inline photos.

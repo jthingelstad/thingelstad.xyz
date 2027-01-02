@@ -1,6 +1,6 @@
 ---
 title: Kubb Engine
-summary: 'The rules, physics, notation and session of Kubb: Throwing Wood, as pure Lua. It was taken out of the Playdate game on November 17, 2026, and each release is a tag that the Playdate, web and iPhone games carry byte for byte. Its computer thrower is tuned against 150 tournament games, and since version 1.1.0 it can also keep score of a real game. Since version 2.1.0, on December 8, its major and minor version are the app release that carries it. Since 4.0.0, on December 21, another game can be played on its pitch as a game mode, and since 4.1.8, on December 27, its physics also runs in C.'
+summary: 'The rules, physics and scoring behind Kubb: Throwing Wood. It came out of the Playdate game on November 17, 2026, and every version of the game runs on it.'
 collection: Games
 status: active
 url: https://throwingwood.com/engine/
@@ -27,7 +27,6 @@ connections:
 face: levels.png
 story:
   color: '#8c3510'
-  introduction: One game, three screens, the same throw.
   engineering:
     - Pure Lua 5.4 with no drawing, input, network or file access. A client brings those and talks to the engine through one call, kubbCall, with JSON in and out.
     - 'Three parts: the core (rules, physics, the throw, the computer thrower and the notation), the session (a practice pitch or a match behind that one call) and the room (a shared pitch’s document and who may act in it).'
@@ -37,7 +36,7 @@ story:
     - Record mode, since 1.1.0, uses no physics. It keeps a real game’s state from a list of events a scorer enters, and an edit or an undo plays the list again from the setup.
     - A game may carry several engines, and each match runs on its own. A shared pitch plays on the newest version that the host and every player carry, so an older build can still join.
     - Since 1.13.5 the engine holds each kubb, king, baton and stake as one closed mesh with its paint, as flat arrays of positions, normals and triangles a client can draw as they are. The king’s crown is two V grooves sawn across its top each way, and the physics still plays the king as its flat-topped box. Since 1.13.7 it also holds what each scene paints, and since 1.13.8 the pitch’s lines and the sets’ names.
-    - Since 1.13.11 and 1.13.12 a host can serve the engine a newer release’s name words and the game’s look, the scenes’ colours and the pieces’ paint, as documents. Each is checked strictly and refused whole when it fails, and a served look moves no golden hash.
+    - Since 1.13.11 and 1.13.12 a host can serve the engine a newer release’s name words and the game’s look, the scenes’ colors and the pieces’ paint, as documents. Each is checked strictly and refused whole when it fails, and a served look moves no golden hash.
     - From 2.0 the engine’s major and minor version are the app release that carries it. App 2.0.0 carries engine 1.13.10, so there is no engine 2.0, and a client keeps the last release’s engine beside the new one while older apps are in the App Store.
     - Since 2.1.0 the engine counts badges. It rebuilds a finished match from its log, gives each seat’s facts, and turns stored facts into badges at Beginner, Club and Pro. No match reads a badge, so no hash moves.
     - 'Since 3.0.0 a pitch’s scene, who can join and name are written once, by setPitch, when the pitch is made, and a game’s options stay the host’s. Since 3.0.1 the engine checks the shape of a name a signed-in player types, and since 3.0.2 the form of a tag, # and 8 characters.'

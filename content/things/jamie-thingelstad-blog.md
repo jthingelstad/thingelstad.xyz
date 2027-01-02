@@ -31,7 +31,6 @@ connections:
     source: https://weekly.thingelstad.com/
 story:
   color: '#a36852'
-  introduction: A personal life, written in public.
   engineering:
     - The blog has run on .Text, WordPress, Pelican, Squarespace, Jekyll, and Micro.blog.
     - Micro.blog is the current publishing authority. Thing Hugo is the theme Jamie is building for it.

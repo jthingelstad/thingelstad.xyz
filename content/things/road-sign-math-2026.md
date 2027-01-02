@@ -3,7 +3,7 @@ pull:
   n: 10
   words: 'It’s entirely different because of AI. Without it I could not create the experience I always envisioned.'
 title: Road Sign Math
-summary: 'Road Sign Math rebuilt as an iPhone app that is the whole game: capture a sign, read its numbers, solve it, post it. roadsignmath.xyz shows every sign on a map, no app needed.'
+summary: Road Sign Math as an iPhone app. Photograph a sign, make the math work, and post it. You can see every sign on a map at roadsignmath.xyz.
 tagline: 'Capture a sign, read its numbers, solve it, post it. Every sign on a map.'
 collection: Games
 status: active
@@ -28,7 +28,6 @@ sources:
 connections: []
 story:
   color: '#006348'
-  introduction: Driving + Math = Fun.
   engineering:
     - The iPhone app is the whole game. It reads the numbers on a photo of a sign on the phone, with Apple’s Vision, boxes each one, and turns what it reads into numbers a player can use, so 82nd St is 82 and EXIT 7B is 7.
     - One equation checker is written in TypeScript for the server and ported to Swift for the app, and both pass the same test vectors. A way counts when its math is true and its numbers come from the sign. The math is kept as LaTeX and drawn with MathJax on the website and SwiftMath in the app.

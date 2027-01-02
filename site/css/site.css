@@ -899,15 +899,6 @@ h4:hover > .permalink,
   padding-left: 20px;
 }
 
-/* A thing's one-line introduction, under the lede: weight and the muted ink set it apart, not italics. */
-.introduction {
-  max-width: var(--measure);
-  font-size: 1.125rem;
-  font-weight: 500;
-  color: var(--muted);
-  margin: 0 0 12px;
-}
-
 .facts {
   display: grid;
   grid-template-columns: max-content 1fr;

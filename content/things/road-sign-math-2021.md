@@ -33,7 +33,6 @@ connections:
     source: https://github.com/jthingelstad/roadsignmath.xyz/pull/2
 story:
   color: '#287454'
-  introduction: Just the family’s signs.
   engineering:
     - The blog runs on Micro.blog, with one post per sign, its photo, and the math typeset with MathJax from TeX in the post.
     - The 2021 posts keep their 2021 dates on Micro.blog, though their photos were uploaded there in 2023.
